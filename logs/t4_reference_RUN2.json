@@ -1,0 +1,316 @@
+{
+  "recompute": "independent_python_decimal_from_ods",
+  "batch_id": "T2-20261228-SEED42",
+  "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+  "evidence_label": "模拟",
+  "reference_audit": {
+    "application_rows_raw": 100000,
+    "application_rows_in_scope": 100000,
+    "application_scope_excluded": 0,
+    "sentinel_rows": 18005,
+    "sum_amt_credit": "701970899450.00",
+    "bureau_rows": 257086,
+    "previous_application_rows": 190284,
+    "installments_rows": 827372,
+    "installments_rows_due": 788681,
+    "sum_amt_payment": "89909234717.14"
+  },
+  "reference_segment_audit": {
+    "merged": [],
+    "suppressed": [],
+    "excluded_null": {
+      "AGE_BAND": 0,
+      "INCOME_BAND": 0,
+      "EDUCATION": 0,
+      "REGION_RATING": 0
+    }
+  },
+  "metrics": {
+    "METRIC-001": {
+      "field": "default_rate",
+      "ref": "0.08488000",
+      "spark": "0.08488000",
+      "abs_diff": "0E-8",
+      "pass": true,
+      "tolerance": "0.000001"
+    },
+    "METRIC-002": {
+      "field": "avg_credit_amt",
+      "ref": "7019708.9945",
+      "spark": "7019708.9945",
+      "abs_diff": "0.0000",
+      "pass": true,
+      "tolerance": "0.0001"
+    },
+    "METRIC-003": {
+      "field": "cash_loan_rate",
+      "ref": "0.87990000",
+      "spark": "0.87990000",
+      "abs_diff": "0E-8",
+      "pass": true,
+      "tolerance": "0.000001"
+    },
+    "METRIC-004": {
+      "field": "annuity_income_ratio",
+      "ref": "0.25632460",
+      "spark": "0.25632460",
+      "abs_diff": "0E-8",
+      "pass": true,
+      "tolerance": "0.000001"
+    },
+    "METRIC-005": {
+      "field": "bureau_active_per_client",
+      "ref": "1.282290",
+      "spark": "1.282290",
+      "abs_diff": "0.000000",
+      "pass": true,
+      "tolerance": "0.000001"
+    },
+    "METRIC-006": {
+      "field": "bureau_overdue_client_rate",
+      "ref": "0.14927187",
+      "spark": "0.14927187",
+      "abs_diff": "0E-8",
+      "pass": true,
+      "tolerance": "0.000001"
+    },
+    "METRIC-007": {
+      "field": "instalment_dpd_pos_rate",
+      "ref": "0.18018565",
+      "spark": "0.18018565",
+      "abs_diff": "0E-8",
+      "pass": true,
+      "tolerance": "0.000001"
+    },
+    "METRIC-008": {
+      "field": "instalment_dpd30_rate",
+      "ref": "0.07985104",
+      "spark": "0.07985104",
+      "abs_diff": "0E-8",
+      "pass": true,
+      "tolerance": "0.000001"
+    },
+    "METRIC-009": {
+      "field": "prev_refuse_rate",
+      "ref": "0.20093649",
+      "spark": "0.20093649",
+      "abs_diff": "0E-8",
+      "pass": true,
+      "tolerance": "0.000001"
+    },
+    "METRIC-010": {
+      "field": "dws_risk_segment_d buckets (METRIC-001~011 by 4 dims)",
+      "ref_buckets": 18,
+      "spark_buckets": 18,
+      "missing_in_spark": [],
+      "extra_in_spark": [],
+      "max_abs_diff": "0",
+      "mismatch_count": 0,
+      "mismatches_sample": [],
+      "pass": true
+    },
+    "METRIC-011": {
+      "field": "recon_diff_rate",
+      "ref": "0E-8",
+      "spark": "0E-8",
+      "abs_diff": "0E-8",
+      "all_recon_rows_pass": true,
+      "pass": true
+    },
+    "METRIC-012": {
+      "field": "ads_recon_check_d (6 rows)",
+      "ref_rows": 6,
+      "spark_rows": 6,
+      "mismatch_count": 0,
+      "mismatches": [],
+      "pass": true
+    }
+  },
+  "portfolio_counts": {
+    "apply_cnt": {
+      "ref": 100000,
+      "spark": 100000,
+      "abs_diff": 0,
+      "pass": true
+    },
+    "default_cnt": {
+      "ref": 8488,
+      "spark": 8488,
+      "abs_diff": 0,
+      "pass": true
+    },
+    "bureau_covered_cnt": {
+      "ref": 97922,
+      "spark": 97922,
+      "abs_diff": 0,
+      "pass": true
+    },
+    "due_instalment_cnt": {
+      "ref": 788681,
+      "spark": 788681,
+      "abs_diff": 0,
+      "pass": true
+    },
+    "prev_app_cnt": {
+      "ref": 190284,
+      "spark": 190284,
+      "abs_diff": 0,
+      "pass": true
+    }
+  },
+  "invariants": {
+    "application_rows": {
+      "ods": 100000,
+      "expected": 100000,
+      "pass": true
+    },
+    "application_sum_amt_credit": {
+      "ods": "701970899450.00",
+      "expected": "701970899450.00",
+      "diff": "0.00",
+      "pass": true
+    },
+    "installments_sum_amt_payment": {
+      "ods": "89909234717.14",
+      "expected": "89909234717.14",
+      "diff": "0.00",
+      "pass": true
+    },
+    "dwd_client_wide": {
+      "rows": 100000,
+      "distinct_customers": 100000,
+      "sum_amt_credit": "701970899450.00",
+      "diff_vs_ods": "0.00",
+      "pass": true
+    },
+    "sentinel_days_employed_rows": {
+      "ods_sentinel_rows": 18005,
+      "dwd_sentinel_flag_rows": 18005,
+      "dwd_clean_days_null_rows": 18005,
+      "pass": true
+    }
+  },
+  "dws_suppression": {
+    "min_apply_cnt_in_published": 205,
+    "published_all_ge_50": true,
+    "only_allowed_4_dims": true,
+    "spark_audit": {
+      "min_sample_threshold": 50,
+      "segment_types": [
+        "AGE_BAND",
+        "INCOME_BAND",
+        "EDUCATION",
+        "REGION_RATING"
+      ],
+      "published_rows": 18,
+      "small_buckets_merged": [],
+      "small_buckets_suppressed": [],
+      "merged_apply_cnt": 0,
+      "suppressed_apply_cnt": 0,
+      "summary": {
+        "AGE_BAND": {
+          "bucket_count": 5,
+          "apply_cnt_sum": 100000,
+          "min_apply_cnt": 8613,
+          "buckets": {
+            "55+": 54998,
+            "25-34": 12164,
+            "45-54": 12127,
+            "35-44": 12098,
+            "<25": 8613
+          }
+        },
+        "INCOME_BAND": {
+          "bucket_count": 5,
+          "apply_cnt_sum": 100000,
+          "min_apply_cnt": 4905,
+          "buckets": {
+            ">=300000": 59140,
+            "<100000": 22651,
+            "100000-149999": 6670,
+            "200000-299999": 6634,
+            "150000-199999": 4905
+          }
+        },
+        "EDUCATION": {
+          "bucket_count": 5,
+          "apply_cnt_sum": 100000,
+          "min_apply_cnt": 205,
+          "buckets": {
+            "Secondary / secondary special": 71093,
+            "Higher education": 24882,
+            "Incomplete higher": 3075,
+            "Lower secondary": 745,
+            "Academic degree": 205
+          }
+        },
+        "REGION_RATING": {
+          "bucket_count": 3,
+          "apply_cnt_sum": 100000,
+          "min_apply_cnt": 10060,
+          "buckets": {
+            "2": 74944,
+            "3": 14996,
+            "1": 10060
+          }
+        }
+      },
+      "excluded_from_segments": {
+        "age_band_null": 0,
+        "income_band_null": 0,
+        "education_segment_null": 0,
+        "region_rating_segment_null": 0
+      }
+    }
+  },
+  "reference_portfolio": {
+    "apply_cnt": 100000,
+    "default_cnt": 8488,
+    "default_rate": "0.08488000",
+    "avg_credit_amt": "7019708.9945",
+    "cash_loan_rate": "0.87990000",
+    "annuity_income_ratio": "0.25632460",
+    "bureau_active_per_client": "1.282290",
+    "bureau_covered_cnt": 97922,
+    "bureau_overdue_client_rate": "0.14927187",
+    "due_instalment_cnt": 788681,
+    "instalment_dpd_pos_rate": "0.18018565",
+    "instalment_dpd30_rate": "0.07985104",
+    "prev_app_cnt": 190284,
+    "prev_refuse_rate": "0.20093649",
+    "cash_loan_cnt": 87990,
+    "sum_credit": "701970899450.00",
+    "sum_elig_annuity": "43643678502.41",
+    "sum_elig_income": "170267226700.00",
+    "sum_active_accounts": 128229,
+    "bureau_overdue_clients": 14617,
+    "due_dpd_pos_cnt": 142109,
+    "due_dpd30_cnt": 62977,
+    "prev_refused_cnt": 38235,
+    "elig_cnt": 99211
+  },
+  "spark_portfolio": {
+    "stat_date": "2026-12-28",
+    "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+    "evidence_label": "模拟",
+    "apply_cnt": 100000,
+    "default_cnt": 8488,
+    "default_rate": "0.08488000",
+    "avg_credit_amt": "7019708.9945",
+    "cash_loan_rate": "0.87990000",
+    "annuity_income_ratio": "0.25632460",
+    "bureau_active_per_client": "1.282290",
+    "bureau_overdue_client_rate": "0.14927187",
+    "instalment_dpd_pos_rate": "0.18018565",
+    "instalment_dpd30_rate": "0.07985104",
+    "prev_refuse_rate": "0.20093649",
+    "recon_diff_rate": "0E-8",
+    "bureau_covered_cnt": 97922,
+    "due_instalment_cnt": 788681,
+    "prev_app_cnt": 190284,
+    "as_of_ts": "2026-12-28 14:19:25.141021"
+  },
+  "status": "SUCCEEDED",
+  "errors": [],
+  "duration_sec": 11.19
+}

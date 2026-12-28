@@ -1,0 +1,77 @@
+{
+  "experiment": "fanout_counterexample",
+  "batch_id": "T2-20261228-SEED42",
+  "run_tag": "RUN2",
+  "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+  "evidence_label": "模拟",
+  "children": {
+    "bureau": {
+      "child_rows": 257086,
+      "naive_join_rows": 257086,
+      "naive_join_sum_amt_credit": "1805759033050.00",
+      "naive_row_inflation_x": 2.5709,
+      "naive_amt_inflation_x": 2.5724,
+      "naive_amt_overstatement": "1103788133600.00",
+      "naive_rows_inflated": true,
+      "naive_amt_inflated": true,
+      "preagg_join_rows": 100000,
+      "preagg_join_sum_amt_credit": "701970899450.00",
+      "preagg_rows_equal_truth": true,
+      "preagg_sum_amt_diff": "0.00",
+      "preagg_amt_equal_truth": true
+    },
+    "previous_application": {
+      "child_rows": 190284,
+      "naive_join_rows": 190284,
+      "naive_join_sum_amt_credit": "1338476529750.00",
+      "naive_row_inflation_x": 1.9028,
+      "naive_amt_inflation_x": 1.9067,
+      "naive_amt_overstatement": "636505630300.00",
+      "naive_rows_inflated": true,
+      "naive_amt_inflated": true,
+      "preagg_join_rows": 100000,
+      "preagg_join_sum_amt_credit": "701970899450.00",
+      "preagg_rows_equal_truth": true,
+      "preagg_sum_amt_diff": "0.00",
+      "preagg_amt_equal_truth": true
+    },
+    "installments_payments": {
+      "child_rows": 827372,
+      "naive_join_rows": 827372,
+      "naive_join_sum_amt_credit": "5800740648550.00",
+      "naive_row_inflation_x": 8.2737,
+      "naive_amt_inflation_x": 8.2635,
+      "naive_amt_overstatement": "5098769749100.00",
+      "naive_rows_inflated": true,
+      "naive_amt_inflated": true,
+      "preagg_join_rows": 100000,
+      "preagg_join_sum_amt_credit": "701970899450.00",
+      "preagg_rows_equal_truth": true,
+      "preagg_sum_amt_diff": "0.00",
+      "preagg_amt_equal_truth": true
+    },
+    "channel_events": {
+      "child_rows": 199599,
+      "naive_join_rows": 199599,
+      "naive_join_sum_amt_credit": "1403232141950.00",
+      "naive_row_inflation_x": 1.996,
+      "naive_amt_inflation_x": 1.999,
+      "naive_amt_overstatement": "701261242500.00",
+      "naive_rows_inflated": true,
+      "naive_amt_inflated": true,
+      "preagg_join_rows": 100000,
+      "preagg_join_sum_amt_credit": "701970899450.00",
+      "preagg_rows_equal_truth": true,
+      "preagg_sum_amt_diff": "0.00",
+      "preagg_amt_equal_truth": true
+    }
+  },
+  "truth": {
+    "application_rows": 100000,
+    "application_sum_amt_credit": "701970899450.00",
+    "dwd_client_wide_rows": 100000,
+    "dwd_client_wide_sum_amt_credit": "701970899450.00"
+  },
+  "status": "SUCCEEDED",
+  "duration_sec": 13.06
+}

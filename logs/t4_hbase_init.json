@@ -1,0 +1,41 @@
+{
+  "table": "risk:client_profile_snapshot",
+  "family": "cf",
+  "versions": 1,
+  "salt_buckets": 16,
+  "splits": [
+    "1:",
+    "2:",
+    "3:",
+    "4:",
+    "5:",
+    "6:",
+    "7:",
+    "8:",
+    "9:",
+    "10:",
+    "11:",
+    "12:",
+    "13:",
+    "14:",
+    "15:"
+  ],
+  "actions": [
+    {
+      "action": "drop_existing",
+      "rc": 0
+    },
+    {
+      "action": "create_namespace",
+      "rc": 1
+    },
+    {
+      "action": "create_table",
+      "rc": 0
+    }
+  ],
+  "enabled": true,
+  "has_cf": true,
+  "exists": true,
+  "status": "SUCCEEDED"
+}

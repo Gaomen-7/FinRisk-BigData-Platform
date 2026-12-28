@@ -1,0 +1,8 @@
+{
+  "job": "spark_dwd",
+  "phase": "spark",
+  "status": "STAGED",
+  "stage_spec": "/warehouse_hdfs/_state/_staging/dwd_RUN2_f8829e38/dwd_stage_spec.json",
+  "batch_id": "T2-20261228-SEED42",
+  "run_tag": "RUN2"
+}

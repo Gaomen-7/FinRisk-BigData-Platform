@@ -1,0 +1,3340 @@
+{
+  "evidence_version": "t4_acceptance.v1",
+  "generated_at": "2026-12-28T14:13:57.589120+00:00",
+  "repo_root": "D:\\Project\\Data develop",
+  "batch_id": "T2-20261228-SEED42",
+  "stat_date": "2026-12-28",
+  "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+  "evidence_label": "模拟",
+  "passed": true,
+  "errors": [],
+  "checks": [
+    {
+      "name": "hbase_table_initialized",
+      "passed": true,
+      "table": "risk:client_profile_snapshot",
+      "status": "SUCCEEDED"
+    },
+    {
+      "name": "RUN1_pipeline_succeeded",
+      "passed": true,
+      "rc": 0,
+      "status": "SUCCEEDED",
+      "errors": []
+    },
+    {
+      "name": "RUN1_reference_metrics_succeeded",
+      "passed": true,
+      "rc": 0,
+      "status": "SUCCEEDED",
+      "errors": []
+    },
+    {
+      "name": "RUN2_pipeline_succeeded",
+      "passed": true,
+      "rc": 0,
+      "status": "SUCCEEDED",
+      "errors": []
+    },
+    {
+      "name": "RUN2_reference_metrics_succeeded",
+      "passed": true,
+      "rc": 0,
+      "status": "SUCCEEDED",
+      "errors": []
+    },
+    {
+      "name": "hbase_init_recreate_clean",
+      "passed": true
+    },
+    {
+      "name": "hbase_row_count_equals_profile_clients",
+      "passed": true,
+      "run1": 100000,
+      "run2": 100000,
+      "target": 100000
+    },
+    {
+      "name": "hbase_sample_25_rowkeys_cf_match",
+      "passed": true,
+      "sample_size": 25,
+      "mismatch_fields_total": 0,
+      "labels_ok": true
+    },
+    {
+      "name": "fanout_counterexample_naive_inflated_preagg_exact",
+      "passed": true,
+      "rc": 0,
+      "children": {
+        "bureau": {
+          "naive_rows": 257086,
+          "naive_sum": "1805759033050.00",
+          "preagg_rows": 100000,
+          "preagg_sum": "701970899450.00"
+        },
+        "previous_application": {
+          "naive_rows": 190284,
+          "naive_sum": "1338476529750.00",
+          "preagg_rows": 100000,
+          "preagg_sum": "701970899450.00"
+        },
+        "installments_payments": {
+          "naive_rows": 827372,
+          "naive_sum": "5800740648550.00",
+          "preagg_rows": 100000,
+          "preagg_sum": "701970899450.00"
+        },
+        "channel_events": {
+          "naive_rows": 199599,
+          "naive_sum": "1403232141950.00",
+          "preagg_rows": 100000,
+          "preagg_sum": "701970899450.00"
+        }
+      }
+    },
+    {
+      "name": "tuning_ab_measured_and_equivalent_output",
+      "passed": true,
+      "baseline": {
+        "wall_time_sec": 11.9638,
+        "stage_count_total": 8,
+        "shuffle_write_bytes_total": 9096,
+        "output_parquet_files": 18,
+        "output_rows": 18
+      },
+      "optimized": {
+        "wall_time_sec": 7.4664,
+        "stage_count_total": 8,
+        "shuffle_write_bytes_total": 5826,
+        "output_parquet_files": 1,
+        "output_rows": 18
+      }
+    },
+    {
+      "name": "independent_recompute_12_metrics_match",
+      "passed": true,
+      "failed": []
+    },
+    {
+      "name": "amount_row_invariants_zero_diff",
+      "passed": true,
+      "invariants": {
+        "application_rows": {
+          "ods": 100000,
+          "expected": 100000,
+          "pass": true
+        },
+        "application_sum_amt_credit": {
+          "ods": "701970899450.00",
+          "expected": "701970899450.00",
+          "diff": "0.00",
+          "pass": true
+        },
+        "installments_sum_amt_payment": {
+          "ods": "89909234717.14",
+          "expected": "89909234717.14",
+          "diff": "0.00",
+          "pass": true
+        },
+        "dwd_client_wide": {
+          "rows": 100000,
+          "distinct_customers": 100000,
+          "sum_amt_credit": "701970899450.00",
+          "diff_vs_ods": "0.00",
+          "pass": true
+        },
+        "sentinel_days_employed_rows": {
+          "ods_sentinel_rows": 18005,
+          "dwd_sentinel_flag_rows": 18005,
+          "dwd_clean_days_null_rows": 18005,
+          "pass": true
+        }
+      }
+    },
+    {
+      "name": "sentinel_365243_null_and_flag_audited",
+      "passed": true,
+      "sentinel_rows": 18005,
+      "sentinel_flag_rows": 18005,
+      "clean_null_rows": 18005,
+      "sentinel_leak_rows": 0,
+      "dpd_formula_bad_rows": 0
+    },
+    {
+      "name": "segment_min_sample_50_and_4_allowed_dims",
+      "passed": true,
+      "min_apply_cnt_by_dim": {
+        "AGE_BAND": 8613,
+        "INCOME_BAND": 4905,
+        "EDUCATION": 205,
+        "REGION_RATING": 10060
+      },
+      "suppressed": [],
+      "merged": [],
+      "threshold": 50
+    },
+    {
+      "name": "dwd_fanout_guard_one_row_per_customer",
+      "passed": true,
+      "fanout_guard": {
+        "application_scope_a_rows": 100000,
+        "dwd_client_wide_rows": 100000,
+        "dwd_client_wide_distinct_customers": 100000,
+        "one_row_per_customer": true,
+        "application_sum_amt_credit": "701970899450.00",
+        "dwd_client_wide_sum_amt_credit": "701970899450.00",
+        "sum_amt_credit_diff": "0.00",
+        "sum_amt_credit_equal": true,
+        "child_rows_preaggregated": 1474341,
+        "preagg_rows_total": 360999,
+        "wide_metric_sums": {
+          "default_cnt": 8488,
+          "sum_active_accounts": 128229,
+          "bureau_covered_cnt": 97922,
+          "bureau_overdue_clients": 14617,
+          "due_instalment_cnt": 788681,
+          "due_dpd_pos_cnt": 142109,
+          "due_dpd30_cnt": 62977,
+          "prev_app_cnt": 190284,
+          "prev_refused_cnt": 38235
+        }
+      }
+    },
+    {
+      "name": "run1_run2_idempotent_rows_amounts_logical_hash",
+      "passed": true,
+      "differing": []
+    },
+    {
+      "name": "run1_run2_hbase_count_stable",
+      "passed": true
+    },
+    {
+      "name": "risk_mart_exactly_3_tables_and_untouched_by_t4",
+      "passed": true,
+      "tables": [
+        "ads_portfolio_risk_d",
+        "ads_recon_check_d",
+        "dws_risk_segment_d"
+      ],
+      "counts": {
+        "ads_portfolio_risk_d": 0,
+        "dws_risk_segment_d": 0,
+        "ads_recon_check_d": 0
+      }
+    },
+    {
+      "name": "staging_loaded_with_expected_rows",
+      "passed": true,
+      "staging": {
+        "ads_portfolio_risk_d": {
+          "staging_table": "risk_staging.ads_portfolio_risk_d_stg",
+          "rows": 1,
+          "distinct_run_ids": 1,
+          "min_apply_cnt": 100000
+        },
+        "dws_risk_segment_d": {
+          "staging_table": "risk_staging.dws_risk_segment_d_stg",
+          "rows": 18,
+          "distinct_run_ids": 1,
+          "min_apply_cnt": 205
+        },
+        "ads_recon_check_d": {
+          "staging_table": "risk_staging.ads_recon_check_d_stg",
+          "rows": 6,
+          "distinct_run_ids": 1,
+          "min_apply_cnt": null
+        }
+      }
+    },
+    {
+      "name": "staging_dws_min_apply_cnt_50_only_4_dims",
+      "passed": true,
+      "dims": [
+        "AGE_BAND",
+        "EDUCATION",
+        "INCOME_BAND",
+        "REGION_RATING"
+      ],
+      "below_50": 0
+    },
+    {
+      "name": "staging_recon_all_pass",
+      "passed": true,
+      "non_pass_rows": 0
+    },
+    {
+      "name": "no_customer_identifiers_in_whitelist_or_staging",
+      "passed": true,
+      "skid_like_columns": 0
+    },
+    {
+      "name": "gov_etl_runs_recorded_6_jobs_succeeded",
+      "passed": true,
+      "rows": 6,
+      "statuses": [
+        "SUCCEEDED",
+        "SUCCEEDED",
+        "SUCCEEDED",
+        "SUCCEEDED",
+        "SUCCEEDED",
+        "SUCCEEDED"
+      ]
+    },
+    {
+      "name": "risk_ro_cannot_read_staging_schema",
+      "passed": true
+    },
+    {
+      "name": "fin_etl_memory_peak_below_85pct_of_limit",
+      "passed": true,
+      "effective_peak_bytes": 2915373056,
+      "threshold_bytes": 3194381926,
+      "percent": 77.58
+    },
+    {
+      "name": "no_container_oom_killed_and_all_running",
+      "passed": true,
+      "oom_any": false,
+      "statuses": {
+        "fin-api": "running",
+        "fin-etl": "running",
+        "fin-hbase": "running",
+        "fin-mongo": "running",
+        "fin-mssql": "running",
+        "fin-pg": "running",
+        "fin-web": "running"
+      }
+    },
+    {
+      "name": "no_metastore_db_or_derby_log_residue",
+      "passed": true,
+      "found": [],
+      "host": []
+    },
+    {
+      "name": "ods_partitions_untouched_by_t4",
+      "passed": true
+    },
+    {
+      "name": "warehouse_hdfs_gitignored_and_untracked",
+      "passed": true
+    },
+    {
+      "name": "all_outputs_labelled_synthetic_mock",
+      "passed": true
+    },
+    {
+      "name": "staging_rows_carry_origin_and_label",
+      "passed": true,
+      "rows": [
+        [
+          "SYNTHETIC_HOME_CREDIT_SEED42",
+          "模拟"
+        ]
+      ]
+    },
+    {
+      "name": "pytest_full_suite_green",
+      "passed": true,
+      "rc": 0,
+      "passed_count": 70,
+      "failed_count": 0,
+      "tail": [
+        "......................................................................   [100%]",
+        "70 passed in 3.61s"
+      ]
+    }
+  ],
+  "git_head_before": "1ba4e092673eff7e2758678a7ccbf7552fd583ac",
+  "git_status_before": [
+    "?? logs/t4_acceptance.json",
+    "?? logs/t4_ads_DEV5.json",
+    "?? logs/t4_ads_RUN1.json",
+    "?? logs/t4_ads_RUN2.json",
+    "?? logs/t4_bench_baseline.json",
+    "?? logs/t4_bench_optimized.json",
+    "?? logs/t4_dwd_DEV5.json",
+    "?? logs/t4_dwd_DEV5_spark.json",
+    "?? logs/t4_dwd_RUN1.json",
+    "?? logs/t4_dwd_RUN2.json",
+    "?? logs/t4_fanout_probe.json",
+    "?? logs/t4_hbase_DEV5.json",
+    "?? logs/t4_hbase_RUN1.json",
+    "?? logs/t4_hbase_RUN2.json",
+    "?? logs/t4_hbase_init.json",
+    "?? logs/t4_hbase_verify_RUN2.json",
+    "?? logs/t4_pipeline_DEV5.json",
+    "?? logs/t4_pipeline_RUN1.json",
+    "?? logs/t4_pipeline_RUN2.json",
+    "?? logs/t4_reference_DEV5.json",
+    "?? logs/t4_reference_RUN1.json",
+    "?? logs/t4_reference_RUN2.json",
+    "?? scripts/init_hbase_profile.py",
+    "?? scripts/run_t4_pipeline.py",
+    "?? scripts/sql/",
+    "?? scripts/t4_acceptance.py",
+    "?? scripts/t4_metrics_pure.py",
+    "?? scripts/t4_reference_metrics.py",
+    "?? scripts/t4_verify_hbase.py",
+    "?? spark-jobs/exp_fanout_counterexample.py",
+    "?? spark-jobs/exp_tuning_ab.py",
+    "?? spark-jobs/job_ads.py",
+    "?? spark-jobs/job_dwd.py",
+    "?? spark-jobs/job_hbase_profile.py",
+    "?? spark-jobs/spark_common.py",
+    "?? tests/test_t4_warehouse_contract.py"
+  ],
+  "containers_at_start": {
+    "fin-api": {
+      "status": "running",
+      "running": true,
+      "oom_killed": false,
+      "restart_count": 0,
+      "memory_limit_bytes": 1073741824,
+      "memory_limit_gib": 1.0,
+      "started_at": "2026-12-28T11:30:33.14004242Z",
+      "image": "finrisk/fin-api:1.0.0"
+    },
+    "fin-etl": {
+      "status": "running",
+      "running": true,
+      "oom_killed": false,
+      "restart_count": 0,
+      "memory_limit_bytes": 3758096384,
+      "memory_limit_gib": 3.5,
+      "started_at": "2026-12-28T11:30:33.922635058Z",
+      "image": "finrisk/fin-etl:1.0.0"
+    },
+    "fin-hbase": {
+      "status": "running",
+      "running": true,
+      "oom_killed": false,
+      "restart_count": 0,
+      "memory_limit_bytes": 1610612736,
+      "memory_limit_gib": 1.5,
+      "started_at": "2026-12-28T11:32:52.60890451Z",
+      "image": "finrisk/fin-hbase:2.6.7"
+    },
+    "fin-mongo": {
+      "status": "running",
+      "running": true,
+      "oom_killed": false,
+      "restart_count": 0,
+      "memory_limit_bytes": 858993459,
+      "memory_limit_gib": 0.8,
+      "started_at": "2026-12-28T11:30:34.478859759Z",
+      "image": "mongo:7.0"
+    },
+    "fin-mssql": {
+      "status": "running",
+      "running": true,
+      "oom_killed": false,
+      "restart_count": 0,
+      "memory_limit_bytes": 2147483648,
+      "memory_limit_gib": 2.0,
+      "started_at": "2026-12-28T11:30:34.747681156Z",
+      "image": "mcr.microsoft.com/mssql/server:2022-latest"
+    },
+    "fin-pg": {
+      "status": "running",
+      "running": true,
+      "oom_killed": false,
+      "restart_count": 0,
+      "memory_limit_bytes": 751619276,
+      "memory_limit_gib": 0.7,
+      "started_at": "2026-12-28T11:30:33.46154126Z",
+      "image": "postgres:16"
+    },
+    "fin-web": {
+      "status": "running",
+      "running": true,
+      "oom_killed": false,
+      "restart_count": 0,
+      "memory_limit_bytes": 536870912,
+      "memory_limit_gib": 0.5,
+      "started_at": "2026-12-28T11:30:33.686665289Z",
+      "image": "finrisk/fin-web:1.0.0"
+    }
+  },
+  "risk_mart_row_counts_pre": {
+    "ads_portfolio_risk_d": 0,
+    "dws_risk_segment_d": 0,
+    "ads_recon_check_d": 0
+  },
+  "gov_etl_runs_count_pre": 44,
+  "ods_snapshot_pre": {
+    "file_count": 15,
+    "aggregate_sha256": "b6cfb7d4fac68a1f5f9b9d48d342bda81496465d3b33fe8a385d9ce19f3bbf1f"
+  },
+  "hbase_init": {
+    "table": "risk:client_profile_snapshot",
+    "family": "cf",
+    "versions": 1,
+    "salt_buckets": 16,
+    "splits": [
+      "1:",
+      "2:",
+      "3:",
+      "4:",
+      "5:",
+      "6:",
+      "7:",
+      "8:",
+      "9:",
+      "10:",
+      "11:",
+      "12:",
+      "13:",
+      "14:",
+      "15:"
+    ],
+    "actions": [
+      {
+        "action": "drop_existing",
+        "rc": 0
+      },
+      {
+        "action": "create_namespace",
+        "rc": 1
+      },
+      {
+        "action": "create_table",
+        "rc": 0
+      }
+    ],
+    "enabled": true,
+    "has_cf": true,
+    "exists": true,
+    "status": "SUCCEEDED"
+  },
+  "hbase_count_run1": 100000,
+  "runs": {
+    "RUN1": {
+      "tag": "RUN1",
+      "rc": 0,
+      "duration_sec": 169.34,
+      "reference_rc": 0,
+      "pipeline_json": "logs/t4_pipeline_RUN1.json",
+      "reference_json": "logs/t4_reference_RUN1.json"
+    },
+    "RUN2": {
+      "tag": "RUN2",
+      "rc": 0,
+      "duration_sec": 168.98,
+      "reference_rc": 0,
+      "pipeline_json": "logs/t4_pipeline_RUN2.json",
+      "reference_json": "logs/t4_reference_RUN2.json"
+    }
+  },
+  "hbase_verify": {
+    "check": "hbase_client_profile_snapshot",
+    "table": "risk:client_profile_snapshot",
+    "batch_id": "T2-20261228-SEED42",
+    "dwd_client_wide_rows": 100000,
+    "sample_size": 25,
+    "sample_seed": 20261228,
+    "cf_fields_per_row": 21,
+    "mismatch_fields_total": 0,
+    "labels_ok_in_samples": true,
+    "status": "SUCCEEDED",
+    "sample_rows": [
+      {
+        "rowkey": "3:14dbc5244cf9b5e9e4f647717b4ddb9046f85db4384703330dcb21eb2ccee58d",
+        "salt_bucket": 3,
+        "http_status": 200,
+        "fields_compared": 21,
+        "fields_matched": 21,
+        "mismatch_fields": [],
+        "batch_id": "T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟"
+      },
+      {
+        "rowkey": "12:1f0d4121f0a20441065898fd13fc30bd3d55142844572b6b12d3462f83ad82a4",
+        "salt_bucket": 12,
+        "http_status": 200,
+        "fields_compared": 21,
+        "fields_matched": 21,
+        "mismatch_fields": [],
+        "batch_id": "T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟"
+      },
+      {
+        "rowkey": "0:3cba29117d1e2587872a4d59abb1ca36bb3ea2a902411ef633cef1fb5e2a93a7",
+        "salt_bucket": 0,
+        "http_status": 200,
+        "fields_compared": 21,
+        "fields_matched": 21,
+        "mismatch_fields": [],
+        "batch_id": "T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟"
+      },
+      {
+        "rowkey": "4:5d153c310e1e8601d0a65c48b199508a0d07ba6135369e8bede2beac335a0d35",
+        "salt_bucket": 4,
+        "http_status": 200,
+        "fields_compared": 21,
+        "fields_matched": 21,
+        "mismatch_fields": [],
+        "batch_id": "T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟"
+      },
+      {
+        "rowkey": "9:611e7774bb6aefd847873728752fe3e5adb3bc219ec13c34b79369affb25dfb3",
+        "salt_bucket": 9,
+        "http_status": 200,
+        "fields_compared": 21,
+        "fields_matched": 21,
+        "mismatch_fields": [],
+        "batch_id": "T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟"
+      },
+      {
+        "rowkey": "12:91c0659da207bfc3e7fe7c9060a1a780f4e342c2d9c7eaa8ecf6952a6fdd3fe4",
+        "salt_bucket": 12,
+        "http_status": 200,
+        "fields_compared": 21,
+        "fields_matched": 21,
+        "mismatch_fields": [],
+        "batch_id": "T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟"
+      },
+      {
+        "rowkey": "15:96e348f61caa529f2fc481db8c356b19ae8b220ff91d876c26e267620b833f20",
+        "salt_bucket": 15,
+        "http_status": 200,
+        "fields_compared": 21,
+        "fields_matched": 21,
+        "mismatch_fields": [],
+        "batch_id": "T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟"
+      },
+      {
+        "rowkey": "5:a75d578d6f0d306963d01794159cb60fce5ec62f58492fe62b60d16477a8ac67",
+        "salt_bucket": 5,
+        "http_status": 200,
+        "fields_compared": 21,
+        "fields_matched": 21,
+        "mismatch_fields": [],
+        "batch_id": "T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟"
+      },
+      {
+        "rowkey": "10:b3709c35e0a396857b8c1e8259b1041a666518889cd9cc56f372e0142b6da21a",
+        "salt_bucket": 10,
+        "http_status": 200,
+        "fields_compared": 21,
+        "fields_matched": 21,
+        "mismatch_fields": [],
+        "batch_id": "T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟"
+      },
+      {
+        "rowkey": "9:f8d8d3943ca07d0f35a44d29f68895bffb27e8ccded1bb2119ea3eb55f7ea8e0",
+        "salt_bucket": 9,
+        "http_status": 200,
+        "fields_compared": 21,
+        "fields_matched": 21,
+        "mismatch_fields": [],
+        "batch_id": "T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟"
+      },
+      {
+        "rowkey": "4:fe5cb856d8b2132bdea4fe6cfa106bf5c91ceeb6ae32d040a663a598812d76ee",
+        "salt_bucket": 4,
+        "http_status": 200,
+        "fields_compared": 21,
+        "fields_matched": 21,
+        "mismatch_fields": [],
+        "batch_id": "T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟"
+      },
+      {
+        "rowkey": "10:1ac007c40f2da9cf6b994a9087d6203fbcfeb7958c46ea9dd0e99ce620652112",
+        "salt_bucket": 10,
+        "http_status": 200,
+        "fields_compared": 21,
+        "fields_matched": 21,
+        "mismatch_fields": [],
+        "batch_id": "T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟"
+      },
+      {
+        "rowkey": "6:1ef4485a6059d5fc42efdcea6a4f824e7e28e46757134a715125ae611012365b",
+        "salt_bucket": 6,
+        "http_status": 200,
+        "fields_compared": 21,
+        "fields_matched": 21,
+        "mismatch_fields": [],
+        "batch_id": "T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟"
+      },
+      {
+        "rowkey": "6:26d330e2ccc4b8c5d96beb4b7079be1ccc058a657547e14e61d81ec7f5e3a41c",
+        "salt_bucket": 6,
+        "http_status": 200,
+        "fields_compared": 21,
+        "fields_matched": 21,
+        "mismatch_fields": [],
+        "batch_id": "T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟"
+      },
+      {
+        "rowkey": "0:5b11991976fc08b5efcb0b9825fb961dada65db770d6bb7f7d0963f0f87cce51",
+        "salt_bucket": 0,
+        "http_status": 200,
+        "fields_compared": 21,
+        "fields_matched": 21,
+        "mismatch_fields": [],
+        "batch_id": "T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟"
+      },
+      {
+        "rowkey": "11:60e409af050111555cf34015dc04a9a689e3c6357b98c3576626eb4600eb8a3a",
+        "salt_bucket": 11,
+        "http_status": 200,
+        "fields_compared": 21,
+        "fields_matched": 21,
+        "mismatch_fields": [],
+        "batch_id": "T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟"
+      },
+      {
+        "rowkey": "14:6b6f2d717662205c5043402c994b539ab8bebbf8188129b7073f28d466657267",
+        "salt_bucket": 14,
+        "http_status": 200,
+        "fields_compared": 21,
+        "fields_matched": 21,
+        "mismatch_fields": [],
+        "batch_id": "T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟"
+      },
+      {
+        "rowkey": "12:7a84766ccf4ddbeb737b01a6bad44c27f176e03165e4986d2740f8d922a87260",
+        "salt_bucket": 12,
+        "http_status": 200,
+        "fields_compared": 21,
+        "fields_matched": 21,
+        "mismatch_fields": [],
+        "batch_id": "T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟"
+      },
+      {
+        "rowkey": "5:d3e5a67a5e19955042dd1e5958c00bc80f476836da4f6aaa5fad4c9c5212a3f7",
+        "salt_bucket": 5,
+        "http_status": 200,
+        "fields_compared": 21,
+        "fields_matched": 21,
+        "mismatch_fields": [],
+        "batch_id": "T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟"
+      },
+      {
+        "rowkey": "5:db2eb95b7221226e8bdeddabc54ed52588890970727a03c63bf5e6e6e84d8931",
+        "salt_bucket": 5,
+        "http_status": 200,
+        "fields_compared": 21,
+        "fields_matched": 21,
+        "mismatch_fields": [],
+        "batch_id": "T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟"
+      },
+      {
+        "rowkey": "1:ef0c48477b1e19d609c9a20d58ef8885290d361ca0474def63bf68998d98b2bd",
+        "salt_bucket": 1,
+        "http_status": 200,
+        "fields_compared": 21,
+        "fields_matched": 21,
+        "mismatch_fields": [],
+        "batch_id": "T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟"
+      },
+      {
+        "rowkey": "9:18e6f34618cef064ed58da92d7832d7ebf9e1513a59b4a0f5333caa3675a37a6",
+        "salt_bucket": 9,
+        "http_status": 200,
+        "fields_compared": 21,
+        "fields_matched": 21,
+        "mismatch_fields": [],
+        "batch_id": "T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟"
+      },
+      {
+        "rowkey": "12:376d2cf09fb7ffa27d2afa3595f3fc8c9d8caa5dc39c20c57106d8c3644e5381",
+        "salt_bucket": 12,
+        "http_status": 200,
+        "fields_compared": 21,
+        "fields_matched": 21,
+        "mismatch_fields": [],
+        "batch_id": "T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟"
+      },
+      {
+        "rowkey": "6:a5af363c780a8c6aa2c96117b2cf76a2bb7895a100b47878f2af7c2c8b7b95c7",
+        "salt_bucket": 6,
+        "http_status": 200,
+        "fields_compared": 21,
+        "fields_matched": 21,
+        "mismatch_fields": [],
+        "batch_id": "T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟"
+      },
+      {
+        "rowkey": "13:e0d151b04382708fec4dae5c39f3fa975fe31148da453e568b1cb092346ee9e0",
+        "salt_bucket": 13,
+        "http_status": 200,
+        "fields_compared": 21,
+        "fields_matched": 21,
+        "mismatch_fields": [],
+        "batch_id": "T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟"
+      }
+    ]
+  },
+  "hbase_count_run2": 100000,
+  "fanout_counterexample": {
+    "experiment": "fanout_counterexample",
+    "batch_id": "T2-20261228-SEED42",
+    "run_tag": "RUN2",
+    "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+    "evidence_label": "模拟",
+    "children": {
+      "bureau": {
+        "child_rows": 257086,
+        "naive_join_rows": 257086,
+        "naive_join_sum_amt_credit": "1805759033050.00",
+        "naive_row_inflation_x": 2.5709,
+        "naive_amt_inflation_x": 2.5724,
+        "naive_amt_overstatement": "1103788133600.00",
+        "naive_rows_inflated": true,
+        "naive_amt_inflated": true,
+        "preagg_join_rows": 100000,
+        "preagg_join_sum_amt_credit": "701970899450.00",
+        "preagg_rows_equal_truth": true,
+        "preagg_sum_amt_diff": "0.00",
+        "preagg_amt_equal_truth": true
+      },
+      "previous_application": {
+        "child_rows": 190284,
+        "naive_join_rows": 190284,
+        "naive_join_sum_amt_credit": "1338476529750.00",
+        "naive_row_inflation_x": 1.9028,
+        "naive_amt_inflation_x": 1.9067,
+        "naive_amt_overstatement": "636505630300.00",
+        "naive_rows_inflated": true,
+        "naive_amt_inflated": true,
+        "preagg_join_rows": 100000,
+        "preagg_join_sum_amt_credit": "701970899450.00",
+        "preagg_rows_equal_truth": true,
+        "preagg_sum_amt_diff": "0.00",
+        "preagg_amt_equal_truth": true
+      },
+      "installments_payments": {
+        "child_rows": 827372,
+        "naive_join_rows": 827372,
+        "naive_join_sum_amt_credit": "5800740648550.00",
+        "naive_row_inflation_x": 8.2737,
+        "naive_amt_inflation_x": 8.2635,
+        "naive_amt_overstatement": "5098769749100.00",
+        "naive_rows_inflated": true,
+        "naive_amt_inflated": true,
+        "preagg_join_rows": 100000,
+        "preagg_join_sum_amt_credit": "701970899450.00",
+        "preagg_rows_equal_truth": true,
+        "preagg_sum_amt_diff": "0.00",
+        "preagg_amt_equal_truth": true
+      },
+      "channel_events": {
+        "child_rows": 199599,
+        "naive_join_rows": 199599,
+        "naive_join_sum_amt_credit": "1403232141950.00",
+        "naive_row_inflation_x": 1.996,
+        "naive_amt_inflation_x": 1.999,
+        "naive_amt_overstatement": "701261242500.00",
+        "naive_rows_inflated": true,
+        "naive_amt_inflated": true,
+        "preagg_join_rows": 100000,
+        "preagg_join_sum_amt_credit": "701970899450.00",
+        "preagg_rows_equal_truth": true,
+        "preagg_sum_amt_diff": "0.00",
+        "preagg_amt_equal_truth": true
+      }
+    },
+    "truth": {
+      "application_rows": 100000,
+      "application_sum_amt_credit": "701970899450.00",
+      "dwd_client_wide_rows": 100000,
+      "dwd_client_wide_sum_amt_credit": "701970899450.00"
+    },
+    "status": "SUCCEEDED",
+    "duration_sec": 13.06
+  },
+  "tuning_ab": {
+    "baseline": {
+      "rc": 0,
+      "result": {
+        "experiment": "tuning_ab",
+        "mode": "baseline",
+        "batch_id": "T2-20261228-SEED42",
+        "run_tag": "RUN2",
+        "execution_scope": "local[2] single container (fin-etl, driver 1536m)",
+        "spark_conf": {
+          "spark.sql.adaptive.enabled": "false",
+          "spark.sql.adaptive.coalescePartitions.enabled": "false",
+          "spark.sql.autoBroadcastJoinThreshold": "-1",
+          "spark.sql.shuffle.partitions": "200"
+        },
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟",
+        "status": "SUCCEEDED",
+        "wall_time_sec": 11.9638,
+        "output_dir": "/warehouse_hdfs/_state/bench/RUN2/baseline",
+        "output_rows": 18,
+        "output_parquet_files": 18,
+        "output_total_files": 38,
+        "output_logical_sha256": "d350d28b9350043da0ef6065fda4c48d37f278932c206ed6a9e352ebb9652572",
+        "stage_count_total": 8,
+        "stage_count_completed": 6,
+        "shuffle_write_bytes_total": 9096,
+        "shuffle_read_bytes_total": 14686,
+        "stages": [
+          {
+            "stageId": 7,
+            "name": "parquet at NativeMethodAccessorImpl.java:0",
+            "status": "COMPLETE",
+            "attemptId": 0,
+            "numTasks": 18,
+            "shuffleWriteBytes": 0,
+            "shuffleReadBytes": 3506,
+            "inputRecords": 0,
+            "outputRecords": 18,
+            "outputBytes": 91374,
+            "executorRunTime": 1728
+          },
+          {
+            "stageId": 6,
+            "name": "parquet at NativeMethodAccessorImpl.java:0",
+            "status": "COMPLETE",
+            "attemptId": 0,
+            "numTasks": 200,
+            "shuffleWriteBytes": 3506,
+            "shuffleReadBytes": 5590,
+            "inputRecords": 0,
+            "outputRecords": 0,
+            "outputBytes": 0,
+            "executorRunTime": 881
+          },
+          {
+            "stageId": 5,
+            "name": "parquet at NativeMethodAccessorImpl.java:0",
+            "status": "SKIPPED",
+            "attemptId": 0,
+            "numTasks": 2,
+            "shuffleWriteBytes": 0,
+            "shuffleReadBytes": 0,
+            "inputRecords": 0,
+            "outputRecords": 0,
+            "outputBytes": 0,
+            "executorRunTime": 0
+          },
+          {
+            "stageId": 4,
+            "name": "parquet at NativeMethodAccessorImpl.java:0",
+            "status": "SKIPPED",
+            "attemptId": 0,
+            "numTasks": 2,
+            "shuffleWriteBytes": 0,
+            "shuffleReadBytes": 0,
+            "inputRecords": 0,
+            "outputRecords": 0,
+            "outputBytes": 0,
+            "executorRunTime": 0
+          },
+          {
+            "stageId": 3,
+            "name": "parquet at NativeMethodAccessorImpl.java:0",
+            "status": "COMPLETE",
+            "attemptId": 0,
+            "numTasks": 200,
+            "shuffleWriteBytes": 0,
+            "shuffleReadBytes": 5590,
+            "inputRecords": 0,
+            "outputRecords": 0,
+            "outputBytes": 0,
+            "executorRunTime": 1805
+          },
+          {
+            "stageId": 2,
+            "name": "parquet at NativeMethodAccessorImpl.java:0",
+            "status": "COMPLETE",
+            "attemptId": 0,
+            "numTasks": 2,
+            "shuffleWriteBytes": 3880,
+            "shuffleReadBytes": 0,
+            "inputRecords": 100000,
+            "outputRecords": 0,
+            "outputBytes": 0,
+            "executorRunTime": 986
+          },
+          {
+            "stageId": 1,
+            "name": "parquet at NativeMethodAccessorImpl.java:0",
+            "status": "COMPLETE",
+            "attemptId": 0,
+            "numTasks": 2,
+            "shuffleWriteBytes": 1710,
+            "shuffleReadBytes": 0,
+            "inputRecords": 0,
+            "outputRecords": 0,
+            "outputBytes": 0,
+            "executorRunTime": 1203
+          },
+          {
+            "stageId": 0,
+            "name": "parquet at NativeMethodAccessorImpl.java:0",
+            "status": "COMPLETE",
+            "attemptId": 0,
+            "numTasks": 1,
+            "shuffleWriteBytes": 0,
+            "shuffleReadBytes": 0,
+            "inputRecords": 0,
+            "outputRecords": 0,
+            "outputBytes": 0,
+            "executorRunTime": 223
+          }
+        ],
+        "spark_application_id": "local-1798467678347"
+      }
+    },
+    "optimized": {
+      "rc": 0,
+      "result": {
+        "experiment": "tuning_ab",
+        "mode": "optimized",
+        "batch_id": "T2-20261228-SEED42",
+        "run_tag": "RUN2",
+        "execution_scope": "local[2] single container (fin-etl, driver 1536m)",
+        "spark_conf": {
+          "spark.sql.adaptive.enabled": "true",
+          "spark.sql.adaptive.coalescePartitions.enabled": "true",
+          "spark.sql.autoBroadcastJoinThreshold": "10485760",
+          "spark.sql.shuffle.partitions": "8"
+        },
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟",
+        "status": "SUCCEEDED",
+        "wall_time_sec": 7.4664,
+        "output_dir": "/warehouse_hdfs/_state/bench/RUN2/optimized",
+        "output_rows": 18,
+        "output_parquet_files": 1,
+        "output_total_files": 4,
+        "output_logical_sha256": "d350d28b9350043da0ef6065fda4c48d37f278932c206ed6a9e352ebb9652572",
+        "stage_count_total": 8,
+        "stage_count_completed": 6,
+        "shuffle_write_bytes_total": 5826,
+        "shuffle_read_bytes_total": 5826,
+        "stages": [
+          {
+            "stageId": 7,
+            "name": "parquet at NativeMethodAccessorImpl.java:0",
+            "status": "COMPLETE",
+            "attemptId": 0,
+            "numTasks": 1,
+            "shuffleWriteBytes": 0,
+            "shuffleReadBytes": 2810,
+            "inputRecords": 0,
+            "outputRecords": 18,
+            "outputBytes": 6629,
+            "executorRunTime": 326
+          },
+          {
+            "stageId": 6,
+            "name": "parquet at NativeMethodAccessorImpl.java:0",
+            "status": "SKIPPED",
+            "attemptId": 0,
+            "numTasks": 2,
+            "shuffleWriteBytes": 0,
+            "shuffleReadBytes": 0,
+            "inputRecords": 0,
+            "outputRecords": 0,
+            "outputBytes": 0,
+            "executorRunTime": 0
+          },
+          {
+            "stageId": 5,
+            "name": "parquet at NativeMethodAccessorImpl.java:0",
+            "status": "COMPLETE",
+            "attemptId": 0,
+            "numTasks": 2,
+            "shuffleWriteBytes": 2810,
+            "shuffleReadBytes": 0,
+            "inputRecords": 0,
+            "outputRecords": 0,
+            "outputBytes": 0,
+            "executorRunTime": 133
+          },
+          {
+            "stageId": 4,
+            "name": "parquet at NativeMethodAccessorImpl.java:0",
+            "status": "COMPLETE",
+            "attemptId": 0,
+            "numTasks": 2,
+            "shuffleWriteBytes": 0,
+            "shuffleReadBytes": 0,
+            "inputRecords": 0,
+            "outputRecords": 0,
+            "outputBytes": 0,
+            "executorRunTime": 1054
+          },
+          {
+            "stageId": 3,
+            "name": "$anonfun$withThreadLocalCaptured$1 at FutureTask.java:264",
+            "status": "COMPLETE",
+            "attemptId": 0,
+            "numTasks": 1,
+            "shuffleWriteBytes": 0,
+            "shuffleReadBytes": 3016,
+            "inputRecords": 0,
+            "outputRecords": 0,
+            "outputBytes": 0,
+            "executorRunTime": 92
+          },
+          {
+            "stageId": 2,
+            "name": "parquet at NativeMethodAccessorImpl.java:0",
+            "status": "SKIPPED",
+            "attemptId": 0,
+            "numTasks": 2,
+            "shuffleWriteBytes": 0,
+            "shuffleReadBytes": 0,
+            "inputRecords": 0,
+            "outputRecords": 0,
+            "outputBytes": 0,
+            "executorRunTime": 0
+          },
+          {
+            "stageId": 1,
+            "name": "parquet at NativeMethodAccessorImpl.java:0",
+            "status": "COMPLETE",
+            "attemptId": 0,
+            "numTasks": 2,
+            "shuffleWriteBytes": 3016,
+            "shuffleReadBytes": 0,
+            "inputRecords": 100000,
+            "outputRecords": 0,
+            "outputBytes": 0,
+            "executorRunTime": 1292
+          },
+          {
+            "stageId": 0,
+            "name": "parquet at NativeMethodAccessorImpl.java:0",
+            "status": "COMPLETE",
+            "attemptId": 0,
+            "numTasks": 1,
+            "shuffleWriteBytes": 0,
+            "shuffleReadBytes": 0,
+            "inputRecords": 0,
+            "outputRecords": 0,
+            "outputBytes": 0,
+            "executorRunTime": 236
+          }
+        ],
+        "spark_application_id": "local-1798467695728"
+      }
+    }
+  },
+  "tuning_ab_table": [
+    {
+      "metric": "Wall time (s)",
+      "baseline": 11.9638,
+      "optimized": 7.4664
+    },
+    {
+      "metric": "Spark stages (total)",
+      "baseline": 8,
+      "optimized": 8
+    },
+    {
+      "metric": "Shuffle write (bytes)",
+      "baseline": 9096,
+      "optimized": 5826
+    },
+    {
+      "metric": "Shuffle read (bytes)",
+      "baseline": 14686,
+      "optimized": 5826
+    },
+    {
+      "metric": "Output Parquet files",
+      "baseline": 18,
+      "optimized": 1
+    },
+    {
+      "metric": "Output rows",
+      "baseline": 18,
+      "optimized": 18
+    },
+    {
+      "metric": "Output logical SHA-256",
+      "baseline": "d350d28b9350043da0ef6065fda4c48d37f278932c206ed6a9e352ebb9652572",
+      "optimized": "d350d28b9350043da0ef6065fda4c48d37f278932c206ed6a9e352ebb9652572"
+    }
+  ],
+  "metrics": {
+    "METRIC-001": {
+      "field": "default_rate",
+      "ref": "0.08488000",
+      "spark": "0.08488000",
+      "abs_diff": "0E-8",
+      "pass": true,
+      "tolerance": "0.000001"
+    },
+    "METRIC-002": {
+      "field": "avg_credit_amt",
+      "ref": "7019708.9945",
+      "spark": "7019708.9945",
+      "abs_diff": "0.0000",
+      "pass": true,
+      "tolerance": "0.0001"
+    },
+    "METRIC-003": {
+      "field": "cash_loan_rate",
+      "ref": "0.87990000",
+      "spark": "0.87990000",
+      "abs_diff": "0E-8",
+      "pass": true,
+      "tolerance": "0.000001"
+    },
+    "METRIC-004": {
+      "field": "annuity_income_ratio",
+      "ref": "0.25632460",
+      "spark": "0.25632460",
+      "abs_diff": "0E-8",
+      "pass": true,
+      "tolerance": "0.000001"
+    },
+    "METRIC-005": {
+      "field": "bureau_active_per_client",
+      "ref": "1.282290",
+      "spark": "1.282290",
+      "abs_diff": "0.000000",
+      "pass": true,
+      "tolerance": "0.000001"
+    },
+    "METRIC-006": {
+      "field": "bureau_overdue_client_rate",
+      "ref": "0.14927187",
+      "spark": "0.14927187",
+      "abs_diff": "0E-8",
+      "pass": true,
+      "tolerance": "0.000001"
+    },
+    "METRIC-007": {
+      "field": "instalment_dpd_pos_rate",
+      "ref": "0.18018565",
+      "spark": "0.18018565",
+      "abs_diff": "0E-8",
+      "pass": true,
+      "tolerance": "0.000001"
+    },
+    "METRIC-008": {
+      "field": "instalment_dpd30_rate",
+      "ref": "0.07985104",
+      "spark": "0.07985104",
+      "abs_diff": "0E-8",
+      "pass": true,
+      "tolerance": "0.000001"
+    },
+    "METRIC-009": {
+      "field": "prev_refuse_rate",
+      "ref": "0.20093649",
+      "spark": "0.20093649",
+      "abs_diff": "0E-8",
+      "pass": true,
+      "tolerance": "0.000001"
+    },
+    "METRIC-010": {
+      "field": "dws_risk_segment_d buckets (METRIC-001~011 by 4 dims)",
+      "ref_buckets": 18,
+      "spark_buckets": 18,
+      "missing_in_spark": [],
+      "extra_in_spark": [],
+      "max_abs_diff": "0",
+      "mismatch_count": 0,
+      "mismatches_sample": [],
+      "pass": true
+    },
+    "METRIC-011": {
+      "field": "recon_diff_rate",
+      "ref": "0E-8",
+      "spark": "0E-8",
+      "abs_diff": "0E-8",
+      "all_recon_rows_pass": true,
+      "pass": true
+    },
+    "METRIC-012": {
+      "field": "ads_recon_check_d (6 rows)",
+      "ref_rows": 6,
+      "spark_rows": 6,
+      "mismatch_count": 0,
+      "mismatches": [],
+      "pass": true
+    }
+  },
+  "invariants": {
+    "application_rows": {
+      "ods": 100000,
+      "expected": 100000,
+      "pass": true
+    },
+    "application_sum_amt_credit": {
+      "ods": "701970899450.00",
+      "expected": "701970899450.00",
+      "diff": "0.00",
+      "pass": true
+    },
+    "installments_sum_amt_payment": {
+      "ods": "89909234717.14",
+      "expected": "89909234717.14",
+      "diff": "0.00",
+      "pass": true
+    },
+    "dwd_client_wide": {
+      "rows": 100000,
+      "distinct_customers": 100000,
+      "sum_amt_credit": "701970899450.00",
+      "diff_vs_ods": "0.00",
+      "pass": true
+    },
+    "sentinel_days_employed_rows": {
+      "ods_sentinel_rows": 18005,
+      "dwd_sentinel_flag_rows": 18005,
+      "dwd_clean_days_null_rows": 18005,
+      "pass": true
+    }
+  },
+  "reference_audit": {
+    "application_rows_raw": 100000,
+    "application_rows_in_scope": 100000,
+    "application_scope_excluded": 0,
+    "sentinel_rows": 18005,
+    "sum_amt_credit": "701970899450.00",
+    "bureau_rows": 257086,
+    "previous_application_rows": 190284,
+    "installments_rows": 827372,
+    "installments_rows_due": 788681,
+    "sum_amt_payment": "89909234717.14"
+  },
+  "spark_portfolio": {
+    "stat_date": "2026-12-28",
+    "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+    "evidence_label": "模拟",
+    "apply_cnt": 100000,
+    "default_cnt": 8488,
+    "default_rate": "0.08488000",
+    "avg_credit_amt": "7019708.9945",
+    "cash_loan_rate": "0.87990000",
+    "annuity_income_ratio": "0.25632460",
+    "bureau_active_per_client": "1.282290",
+    "bureau_overdue_client_rate": "0.14927187",
+    "instalment_dpd_pos_rate": "0.18018565",
+    "instalment_dpd30_rate": "0.07985104",
+    "prev_refuse_rate": "0.20093649",
+    "recon_diff_rate": "0E-8",
+    "bureau_covered_cnt": 97922,
+    "due_instalment_cnt": 788681,
+    "prev_app_cnt": 190284,
+    "as_of_ts": "2026-12-28 14:19:25.141021"
+  },
+  "idempotency_hbase_buffer": {
+    "rows_run1": 100000,
+    "rows_run2": 100000,
+    "logical_sha_run1": "d8db95d6bbb866eb850b6b42188f0eb46dba39e8351ce34c9362b0846f1d2224",
+    "logical_sha_run2": "d8db95d6bbb866eb850b6b42188f0eb46dba39e8351ce34c9362b0846f1d2224",
+    "same": true
+  },
+  "idempotency": {
+    "tables": {
+      "dwd_application": {
+        "rows_run1": 100000,
+        "rows_run2": 100000,
+        "logical_sha_run1": "c44ddec43004e547d701687308d3ae9b75a227fdcb4374a2c38c5de7d19839b2",
+        "logical_sha_run2": "c44ddec43004e547d701687308d3ae9b75a227fdcb4374a2c38c5de7d19839b2",
+        "hash_equal": true,
+        "amount_sums_equal": true,
+        "hash_exclude_columns": [],
+        "same": true
+      },
+      "dwd_bureau": {
+        "rows_run1": 257086,
+        "rows_run2": 257086,
+        "logical_sha_run1": "eaf63ff7391ac5b43d2cd037fd607fab845f53a674dfaf352c428d71682ff55e",
+        "logical_sha_run2": "eaf63ff7391ac5b43d2cd037fd607fab845f53a674dfaf352c428d71682ff55e",
+        "hash_equal": true,
+        "amount_sums_equal": true,
+        "hash_exclude_columns": [],
+        "same": true
+      },
+      "dwd_previous_application": {
+        "rows_run1": 190284,
+        "rows_run2": 190284,
+        "logical_sha_run1": "5aac8276a75c74fe42ec4cfefdb482fa22d156fdcd6e81a4e317a854aec714a7",
+        "logical_sha_run2": "5aac8276a75c74fe42ec4cfefdb482fa22d156fdcd6e81a4e317a854aec714a7",
+        "hash_equal": true,
+        "amount_sums_equal": true,
+        "hash_exclude_columns": [],
+        "same": true
+      },
+      "dwd_installments_payments": {
+        "rows_run1": 827372,
+        "rows_run2": 827372,
+        "logical_sha_run1": "a1c63ddd8578e9d751c95de497eb372b709605431a8eeb80e957e3479addbc44",
+        "logical_sha_run2": "a1c63ddd8578e9d751c95de497eb372b709605431a8eeb80e957e3479addbc44",
+        "hash_equal": true,
+        "amount_sums_equal": true,
+        "hash_exclude_columns": [],
+        "same": true
+      },
+      "dwd_channel_events": {
+        "rows_run1": 199599,
+        "rows_run2": 199599,
+        "logical_sha_run1": "1e409e06499944c85ce1987a96b168cb207ef00ff2e8b8fdbf62375e163970bf",
+        "logical_sha_run2": "1e409e06499944c85ce1987a96b168cb207ef00ff2e8b8fdbf62375e163970bf",
+        "hash_equal": true,
+        "amount_sums_equal": true,
+        "hash_exclude_columns": [],
+        "same": true
+      },
+      "dwd_preagg_bureau": {
+        "rows_run1": 97922,
+        "rows_run2": 97922,
+        "logical_sha_run1": "4248784fa15bb5804d958cb872c56602f3ec5e240e0d601dbcbfb5e5adceaf4a",
+        "logical_sha_run2": "4248784fa15bb5804d958cb872c56602f3ec5e240e0d601dbcbfb5e5adceaf4a",
+        "hash_equal": true,
+        "amount_sums_equal": true,
+        "hash_exclude_columns": [],
+        "same": true
+      },
+      "dwd_preagg_previous_application": {
+        "rows_run1": 92040,
+        "rows_run2": 92040,
+        "logical_sha_run1": "9a58c0256dcdf86f9b05305b8f6838c24544614b73f3322962de2d27ccc4c946",
+        "logical_sha_run2": "9a58c0256dcdf86f9b05305b8f6838c24544614b73f3322962de2d27ccc4c946",
+        "hash_equal": true,
+        "amount_sums_equal": true,
+        "hash_exclude_columns": [],
+        "same": true
+      },
+      "dwd_preagg_installments_payments": {
+        "rows_run1": 71037,
+        "rows_run2": 71037,
+        "logical_sha_run1": "f5e3fcd3677a7dbf761a00890584ef85beaf55a58fa06f651d5510a599c3763e",
+        "logical_sha_run2": "f5e3fcd3677a7dbf761a00890584ef85beaf55a58fa06f651d5510a599c3763e",
+        "hash_equal": true,
+        "amount_sums_equal": true,
+        "hash_exclude_columns": [],
+        "same": true
+      },
+      "dwd_preagg_channel_events": {
+        "rows_run1": 100000,
+        "rows_run2": 100000,
+        "logical_sha_run1": "0df910fc7507c36d91fb1ae42a504cd5c0747ba29fb5f9d0de5f82ae173da5f8",
+        "logical_sha_run2": "0df910fc7507c36d91fb1ae42a504cd5c0747ba29fb5f9d0de5f82ae173da5f8",
+        "hash_equal": true,
+        "amount_sums_equal": true,
+        "hash_exclude_columns": [],
+        "same": true
+      },
+      "dwd_client_wide": {
+        "rows_run1": 100000,
+        "rows_run2": 100000,
+        "logical_sha_run1": "bbc6fae4097531bb9c003e74297096be17d52d3fbcf82d30b1600becc4b0cf3d",
+        "logical_sha_run2": "bbc6fae4097531bb9c003e74297096be17d52d3fbcf82d30b1600becc4b0cf3d",
+        "hash_equal": true,
+        "amount_sums_equal": true,
+        "hash_exclude_columns": [],
+        "same": true
+      },
+      "ads_portfolio_risk_d": {
+        "rows_run1": 1,
+        "rows_run2": 1,
+        "logical_sha_run1": "8ff0650768de565c2f61eb98b6c80385b2b9ca95c19b755d2be08177904c1074",
+        "logical_sha_run2": "8ff0650768de565c2f61eb98b6c80385b2b9ca95c19b755d2be08177904c1074",
+        "hash_equal": true,
+        "amount_sums_equal": true,
+        "hash_exclude_columns": [
+          "as_of_ts"
+        ],
+        "same": true
+      },
+      "dws_risk_segment_d": {
+        "rows_run1": 18,
+        "rows_run2": 18,
+        "logical_sha_run1": "9b6c8983e5ff6d2517b13d3de1f3a87ef2557311ab3b57a40a0fe383fa5f88f1",
+        "logical_sha_run2": "9b6c8983e5ff6d2517b13d3de1f3a87ef2557311ab3b57a40a0fe383fa5f88f1",
+        "hash_equal": true,
+        "amount_sums_equal": true,
+        "hash_exclude_columns": [
+          "as_of_ts"
+        ],
+        "same": true
+      },
+      "ads_recon_check_d": {
+        "rows_run1": 6,
+        "rows_run2": 6,
+        "logical_sha_run1": "4a85e2b3c1bc841f58d97eccc1a2f615d639b30b7190ea156e117c86f96daf32",
+        "logical_sha_run2": "4a85e2b3c1bc841f58d97eccc1a2f615d639b30b7190ea156e117c86f96daf32",
+        "hash_equal": true,
+        "amount_sums_equal": true,
+        "hash_exclude_columns": [
+          "as_of_ts"
+        ],
+        "same": true
+      }
+    },
+    "all_same": true,
+    "note": "ADS/DWS logical hash excludes volatile as_of_ts (publication timestamp); as_of_ts differs per run by design and is excluded from the row-level hash."
+  },
+  "pg": {
+    "risk_mart_tables": [
+      "ads_portfolio_risk_d",
+      "ads_recon_check_d",
+      "dws_risk_segment_d"
+    ],
+    "risk_mart_row_counts_after": {
+      "ads_portfolio_risk_d": 0,
+      "dws_risk_segment_d": 0,
+      "ads_recon_check_d": 0
+    },
+    "staging": {
+      "ads_portfolio_risk_d": {
+        "staging_table": "risk_staging.ads_portfolio_risk_d_stg",
+        "rows": 1,
+        "distinct_run_ids": 1,
+        "min_apply_cnt": 100000
+      },
+      "dws_risk_segment_d": {
+        "staging_table": "risk_staging.dws_risk_segment_d_stg",
+        "rows": 18,
+        "distinct_run_ids": 1,
+        "min_apply_cnt": 205
+      },
+      "ads_recon_check_d": {
+        "staging_table": "risk_staging.ads_recon_check_d_stg",
+        "rows": 6,
+        "distinct_run_ids": 1,
+        "min_apply_cnt": null
+      }
+    },
+    "staging_segment_dims": [
+      "AGE_BAND",
+      "EDUCATION",
+      "INCOME_BAND",
+      "REGION_RATING"
+    ],
+    "staging_segment_rows_below_50": 0,
+    "staging_recon_non_pass_rows": 0,
+    "skid_like_columns_in_whitelist_or_staging": 0,
+    "ledger_rows": [
+      {
+        "run_id": "2e9bff7f-d8af-443e-8608-e3c930a201c7",
+        "batch_id": "T2-20261228-SEED42",
+        "job_name": "spark_dwd",
+        "status": "SUCCEEDED",
+        "exit_code": 0,
+        "rows_read": 1574341,
+        "rows_written": 1574341,
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟",
+        "quality_status": null,
+        "config_hash": "e56ef566accb42bc4a33ff01d539abb15bc95a0abf0d7f75ca893527b78a6ff1",
+        "started_at": "2026-12-28 14:14:41.971868+00",
+        "finished_at": "2026-12-28 14:16:16.450773+00"
+      },
+      {
+        "run_id": "e9903997-5a5f-4adc-a625-ab6b37325eb0",
+        "batch_id": "T2-20261228-SEED42",
+        "job_name": "spark_ads",
+        "status": "SUCCEEDED",
+        "exit_code": 0,
+        "rows_read": 100000,
+        "rows_written": 25,
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟",
+        "quality_status": null,
+        "config_hash": "1ef410472c2737cdfa3285171869ed904982e81e530c07c05c644753c1dd44f1",
+        "started_at": "2026-12-28 14:16:16.459693+00",
+        "finished_at": "2026-12-28 14:16:34.939251+00"
+      },
+      {
+        "run_id": "0cfc68f4-4866-409a-a35e-424c51711864",
+        "batch_id": "T2-20261228-SEED42",
+        "job_name": "spark_hbase_profile",
+        "status": "SUCCEEDED",
+        "exit_code": 0,
+        "rows_read": 100000,
+        "rows_written": 100000,
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟",
+        "quality_status": null,
+        "config_hash": "b3dbf2e3ae623e02678a3f5e10b4671f735e0b7f35c42c260b3f5a29aa46cfb0",
+        "started_at": "2026-12-28 14:16:34.942389+00",
+        "finished_at": "2026-12-28 14:17:30.779359+00"
+      },
+      {
+        "run_id": "7b151cba-b8c9-4a3f-94a7-f73df2e785bd",
+        "batch_id": "T2-20261228-SEED42",
+        "job_name": "spark_dwd",
+        "status": "SUCCEEDED",
+        "exit_code": 0,
+        "rows_read": 1574341,
+        "rows_written": 1574341,
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟",
+        "quality_status": null,
+        "config_hash": "6d4c09113d9e7deb70071791c49589ed53aca384b4f2b4f83b7eae5fe2c8fc50",
+        "started_at": "2026-12-28 14:17:48.871711+00",
+        "finished_at": "2026-12-28 14:19:22.021834+00"
+      },
+      {
+        "run_id": "7484371b-973d-453e-b58b-a112d579161c",
+        "batch_id": "T2-20261228-SEED42",
+        "job_name": "spark_ads",
+        "status": "SUCCEEDED",
+        "exit_code": 0,
+        "rows_read": 100000,
+        "rows_written": 25,
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟",
+        "quality_status": null,
+        "config_hash": "dd39d9e9222bd2042f331c695c83fea2dff1494a5da71695c8f42d59fbac4e58",
+        "started_at": "2026-12-28 14:19:22.027654+00",
+        "finished_at": "2026-12-28 14:19:40.23423+00"
+      },
+      {
+        "run_id": "2e577d1f-62b1-4d12-b6ce-fe02059b29e4",
+        "batch_id": "T2-20261228-SEED42",
+        "job_name": "spark_hbase_profile",
+        "status": "SUCCEEDED",
+        "exit_code": 0,
+        "rows_read": 100000,
+        "rows_written": 100000,
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟",
+        "quality_status": null,
+        "config_hash": "f169fe9f174603ab59150e747a5756d683346ea2656be3fbd7713861b7ee150b",
+        "started_at": "2026-12-28 14:19:40.236306+00",
+        "finished_at": "2026-12-28 14:20:37.321088+00"
+      }
+    ]
+  },
+  "role_isolation": {
+    "risk_ro_can_read_risk_mart": true,
+    "risk_ro_staging_denied": true,
+    "risk_ro_staging_error": "ERROR:  permission denied for schema risk_staging\nLINE 1: SELECT count(*) FROM risk_staging.ads_portfolio_risk_d_stg\n                             ^"
+  },
+  "memory": {
+    "fin_etl_mem_limit_bytes": 3758096384,
+    "fin_etl_mem_limit_gib": 3.5,
+    "threshold_85pct_bytes": 3194381926,
+    "threshold_85pct_gib": 2.975,
+    "monitor_samples": 217,
+    "monitor_window": [
+      "2026-12-28T14:14:41.724409+00:00",
+      "2026-12-28T14:20:46.373457+00:00"
+    ],
+    "fin_etl_sampled_peak_working_set_bytes": 2915373056,
+    "fin_etl_sampled_peak_working_set_gib": 2.715,
+    "fin_etl_sampled_peak_working_set_percent_of_limit": 77.58,
+    "fin_etl_sampled_peak_anon_bytes": 2600984576,
+    "fin_etl_sampled_peak_current_incl_file_cache_bytes": 3089043456,
+    "fin_etl_cgroup_memory_peak_lifetime_bytes": 3758096384,
+    "fin_etl_cgroup_memory_peak_lifetime_note": "cgroup v2 memory.peak is container-lifetime high-watermark (read-only inside container) and includes reclaimable page cache (file pages); it was already saturated at the container limit before T4 acceptance started, so the T4 window is judged by sampled working set (current - inactive_file, same definition as docker stats) and anon peak.",
+    "effective_peak_bytes": 2915373056,
+    "effective_peak_gib": 2.715,
+    "effective_peak_percent_of_limit": 77.58,
+    "effective_peak_below_85pct": true,
+    "all_container_peaks_sampled": {
+      "fin-hbase": {
+        "bytes": 1513975971,
+        "human": "1.41GiB",
+        "docker_mem_percent": "93.97%"
+      },
+      "fin-pg": {
+        "bytes": 56780390,
+        "human": "54.15MiB",
+        "docker_mem_percent": "7.55%"
+      },
+      "fin-mongo": {
+        "bytes": 564553318,
+        "human": "538.4MiB",
+        "docker_mem_percent": "65.72%"
+      },
+      "fin-etl": {
+        "bytes": 2896955441,
+        "human": "2.698GiB",
+        "docker_mem_percent": "77.07%"
+      },
+      "fin-web": {
+        "bytes": 20824719,
+        "human": "19.86MiB",
+        "docker_mem_percent": "3.88%"
+      },
+      "fin-api": {
+        "bytes": 116496793,
+        "human": "111.1MiB",
+        "docker_mem_percent": "10.85%"
+      },
+      "fin-mssql": {
+        "bytes": 1699733307,
+        "human": "1.583GiB",
+        "docker_mem_percent": "79.13%"
+      }
+    },
+    "containers_at_end": {
+      "fin-api": {
+        "status": "running",
+        "running": true,
+        "oom_killed": false,
+        "restart_count": 0,
+        "memory_limit_gib": 1.0
+      },
+      "fin-etl": {
+        "status": "running",
+        "running": true,
+        "oom_killed": false,
+        "restart_count": 0,
+        "memory_limit_gib": 3.5
+      },
+      "fin-hbase": {
+        "status": "running",
+        "running": true,
+        "oom_killed": false,
+        "restart_count": 0,
+        "memory_limit_gib": 1.5
+      },
+      "fin-mongo": {
+        "status": "running",
+        "running": true,
+        "oom_killed": false,
+        "restart_count": 0,
+        "memory_limit_gib": 0.8
+      },
+      "fin-mssql": {
+        "status": "running",
+        "running": true,
+        "oom_killed": false,
+        "restart_count": 0,
+        "memory_limit_gib": 2.0
+      },
+      "fin-pg": {
+        "status": "running",
+        "running": true,
+        "oom_killed": false,
+        "restart_count": 0,
+        "memory_limit_gib": 0.7
+      },
+      "fin-web": {
+        "status": "running",
+        "running": true,
+        "oom_killed": false,
+        "restart_count": 0,
+        "memory_limit_gib": 0.5
+      }
+    },
+    "container_limits": {
+      "fin-api": 1073741824,
+      "fin-etl": 3758096384,
+      "fin-hbase": 1610612736,
+      "fin-mongo": 858993459,
+      "fin-mssql": 2147483648,
+      "fin-pg": 751619276,
+      "fin-web": 536870912
+    },
+    "monitor_errors": [],
+    "sample_timeline_fields": [
+      "ts",
+      "current_bytes",
+      "anon_bytes",
+      "inactive_file_bytes",
+      "working_set_bytes"
+    ],
+    "sample_timeline": [
+      [
+        "2026-12-28T14:14:41.724409+00:00",
+        381079552,
+        10424320,
+        75030528,
+        306049024
+      ],
+      [
+        "2026-12-28T14:14:45.051725+00:00",
+        672866304,
+        297545728,
+        75063296,
+        597803008
+      ],
+      [
+        "2026-12-28T14:14:46.215051+00:00",
+        747900928,
+        371892224,
+        75214848,
+        672686080
+      ],
+      [
+        "2026-12-28T14:14:47.362183+00:00",
+        785379328,
+        409415680,
+        75214848,
+        710164480
+      ],
+      [
+        "2026-12-28T14:14:48.504038+00:00",
+        842592256,
+        466198528,
+        75214848,
+        767377408
+      ],
+      [
+        "2026-12-28T14:14:51.829086+00:00",
+        1082892288,
+        694816768,
+        82518016,
+        1000374272
+      ],
+      [
+        "2026-12-28T14:14:52.976138+00:00",
+        1139085312,
+        750981120,
+        82534400,
+        1056550912
+      ],
+      [
+        "2026-12-28T14:14:54.120949+00:00",
+        1281527808,
+        899989504,
+        75218944,
+        1206308864
+      ],
+      [
+        "2026-12-28T14:14:55.252547+00:00",
+        1404796928,
+        1014620160,
+        83292160,
+        1321504768
+      ],
+      [
+        "2026-12-28T14:14:58.559246+00:00",
+        1562329088,
+        1168035840,
+        86302720,
+        1476026368
+      ],
+      [
+        "2026-12-28T14:14:59.727531+00:00",
+        1644498944,
+        1193558016,
+        141312000,
+        1503186944
+      ],
+      [
+        "2026-12-28T14:15:00.862517+00:00",
+        1806032896,
+        1353560064,
+        141586432,
+        1664446464
+      ],
+      [
+        "2026-12-28T14:15:01.992171+00:00",
+        1888686080,
+        1436938240,
+        141586432,
+        1747099648
+      ],
+      [
+        "2026-12-28T14:15:05.317321+00:00",
+        1890234368,
+        1437999104,
+        141586432,
+        1748647936
+      ],
+      [
+        "2026-12-28T14:15:06.467941+00:00",
+        1756225536,
+        1353605120,
+        94240768,
+        1661984768
+      ],
+      [
+        "2026-12-28T14:15:07.606718+00:00",
+        2019004416,
+        1565966336,
+        141619200,
+        1877385216
+      ],
+      [
+        "2026-12-28T14:15:08.732452+00:00",
+        1931358208,
+        1475469312,
+        145133568,
+        1786224640
+      ],
+      [
+        "2026-12-28T14:15:12.040060+00:00",
+        1931649024,
+        1475436544,
+        145125376,
+        1786523648
+      ],
+      [
+        "2026-12-28T14:15:13.176546+00:00",
+        1931288576,
+        1475436544,
+        145125376,
+        1786163200
+      ],
+      [
+        "2026-12-28T14:15:14.324204+00:00",
+        1891438592,
+        1494212608,
+        88420352,
+        1803018240
+      ],
+      [
+        "2026-12-28T14:15:15.458777+00:00",
+        1854058496,
+        1470189568,
+        75493376,
+        1778565120
+      ],
+      [
+        "2026-12-28T14:15:18.751748+00:00",
+        1993691136,
+        1521094656,
+        161161216,
+        1832529920
+      ],
+      [
+        "2026-12-28T14:15:19.895330+00:00",
+        1994240000,
+        1521098752,
+        161161216,
+        1833078784
+      ],
+      [
+        "2026-12-28T14:15:21.048047+00:00",
+        1994190848,
+        1521111040,
+        161161216,
+        1833029632
+      ],
+      [
+        "2026-12-28T14:15:22.192160+00:00",
+        1993392128,
+        1520803840,
+        161161216,
+        1832230912
+      ],
+      [
+        "2026-12-28T14:15:25.483472+00:00",
+        1925038080,
+        1492647936,
+        121876480,
+        1803161600
+      ],
+      [
+        "2026-12-28T14:15:26.624025+00:00",
+        2090934272,
+        1706721280,
+        75493376,
+        2015440896
+      ],
+      [
+        "2026-12-28T14:15:27.774533+00:00",
+        2201436160,
+        1751945216,
+        138088448,
+        2063347712
+      ],
+      [
+        "2026-12-28T14:15:28.915467+00:00",
+        2212986880,
+        1763680256,
+        138100736,
+        2074886144
+      ],
+      [
+        "2026-12-28T14:15:32.205946+00:00",
+        2359738368,
+        1806057472,
+        239009792,
+        2120728576
+      ],
+      [
+        "2026-12-28T14:15:33.347966+00:00",
+        2360102912,
+        1806004224,
+        239009792,
+        2121093120
+      ],
+      [
+        "2026-12-28T14:15:34.492077+00:00",
+        2359132160,
+        1805717504,
+        239009792,
+        2120122368
+      ],
+      [
+        "2026-12-28T14:15:35.640550+00:00",
+        2359382016,
+        1805737984,
+        239009792,
+        2120372224
+      ],
+      [
+        "2026-12-28T14:15:38.919462+00:00",
+        2401685504,
+        1814491136,
+        271704064,
+        2129981440
+      ],
+      [
+        "2026-12-28T14:15:40.065391+00:00",
+        2254577664,
+        1814523904,
+        128614400,
+        2125963264
+      ],
+      [
+        "2026-12-28T14:15:41.201936+00:00",
+        2254266368,
+        1814515712,
+        128614400,
+        2125651968
+      ],
+      [
+        "2026-12-28T14:15:42.374506+00:00",
+        2253922304,
+        1814233088,
+        128606208,
+        2125316096
+      ],
+      [
+        "2026-12-28T14:15:45.658682+00:00",
+        2345418752,
+        1920610304,
+        114024448,
+        2231394304
+      ],
+      [
+        "2026-12-28T14:15:46.818196+00:00",
+        2318811136,
+        1933467648,
+        75530240,
+        2243280896
+      ],
+      [
+        "2026-12-28T14:15:47.972071+00:00",
+        2332274688,
+        1940566016,
+        81412096,
+        2250862592
+      ],
+      [
+        "2026-12-28T14:15:49.102008+00:00",
+        2343731200,
+        1945198592,
+        87846912,
+        2255884288
+      ],
+      [
+        "2026-12-28T14:15:52.407879+00:00",
+        2423881728,
+        1997209600,
+        115138560,
+        2308743168
+      ],
+      [
+        "2026-12-28T14:15:53.535353+00:00",
+        2257985536,
+        1864572928,
+        83238912,
+        2174746624
+      ],
+      [
+        "2026-12-28T14:15:54.682459+00:00",
+        2262888448,
+        1869307904,
+        83238912,
+        2179649536
+      ],
+      [
+        "2026-12-28T14:15:55.822844+00:00",
+        2282000384,
+        1890660352,
+        81125376,
+        2200875008
+      ],
+      [
+        "2026-12-28T14:15:59.136241+00:00",
+        2355527680,
+        1939755008,
+        104996864,
+        2250530816
+      ],
+      [
+        "2026-12-28T14:16:00.282430+00:00",
+        2358145024,
+        1942421504,
+        104448000,
+        2253697024
+      ],
+      [
+        "2026-12-28T14:16:01.421517+00:00",
+        2559320064,
+        2112811008,
+        133996544,
+        2425323520
+      ],
+      [
+        "2026-12-28T14:16:02.570482+00:00",
+        2685669376,
+        2198532096,
+        173678592,
+        2511990784
+      ],
+      [
+        "2026-12-28T14:16:05.898002+00:00",
+        3075342336,
+        2586726400,
+        173678592,
+        2901663744
+      ],
+      [
+        "2026-12-28T14:16:07.046744+00:00",
+        3085783040,
+        2588319744,
+        182804480,
+        2902978560
+      ],
+      [
+        "2026-12-28T14:16:08.187899+00:00",
+        466493440,
+        93646848,
+        75071488,
+        391421952
+      ],
+      [
+        "2026-12-28T14:16:09.320123+00:00",
+        711819264,
+        336044032,
+        75071488,
+        636747776
+      ],
+      [
+        "2026-12-28T14:16:12.620405+00:00",
+        766300160,
+        393154560,
+        75071488,
+        691228672
+      ],
+      [
+        "2026-12-28T14:16:13.765378+00:00",
+        790929408,
+        417316864,
+        75071488,
+        715857920
+      ],
+      [
+        "2026-12-28T14:16:14.901323+00:00",
+        748347392,
+        374521856,
+        75071488,
+        673275904
+      ],
+      [
+        "2026-12-28T14:16:16.039691+00:00",
+        739508224,
+        366030848,
+        75071488,
+        664436736
+      ],
+      [
+        "2026-12-28T14:16:19.338374+00:00",
+        657104896,
+        281919488,
+        75063296,
+        582041600
+      ],
+      [
+        "2026-12-28T14:16:20.492918+00:00",
+        724582400,
+        348741632,
+        75063296,
+        649519104
+      ],
+      [
+        "2026-12-28T14:16:21.636156+00:00",
+        782401536,
+        405962752,
+        75218944,
+        707182592
+      ],
+      [
+        "2026-12-28T14:16:22.779760+00:00",
+        818249728,
+        441769984,
+        75218944,
+        743030784
+      ],
+      [
+        "2026-12-28T14:16:26.139626+00:00",
+        991068160,
+        611917824,
+        75554816,
+        915513344
+      ],
+      [
+        "2026-12-28T14:16:27.275786+00:00",
+        1073033216,
+        693161984,
+        75563008,
+        997470208
+      ],
+      [
+        "2026-12-28T14:16:28.418655+00:00",
+        1179381760,
+        798728192,
+        75563008,
+        1103818752
+      ],
+      [
+        "2026-12-28T14:16:29.553079+00:00",
+        1257840640,
+        876933120,
+        75563008,
+        1182277632
+      ],
+      [
+        "2026-12-28T14:16:32.866322+00:00",
+        1460731904,
+        1058152448,
+        92737536,
+        1367994368
+      ],
+      [
+        "2026-12-28T14:16:34.005697+00:00",
+        1332862976,
+        954998784,
+        75489280,
+        1257373696
+      ],
+      [
+        "2026-12-28T14:16:35.144927+00:00",
+        470913024,
+        97992704,
+        75063296,
+        395849728
+      ],
+      [
+        "2026-12-28T14:16:36.292235+00:00",
+        574726144,
+        201134080,
+        75063296,
+        499662848
+      ],
+      [
+        "2026-12-28T14:16:39.588210+00:00",
+        785293312,
+        408842240,
+        75218944,
+        710074368
+      ],
+      [
+        "2026-12-28T14:16:40.733897+00:00",
+        843493376,
+        466739200,
+        75218944,
+        768274432
+      ],
+      [
+        "2026-12-28T14:16:41.868594+00:00",
+        868851712,
+        491409408,
+        75476992,
+        793374720
+      ],
+      [
+        "2026-12-28T14:16:43.004870+00:00",
+        1060491264,
+        682496000,
+        75489280,
+        985001984
+      ],
+      [
+        "2026-12-28T14:16:46.313248+00:00",
+        1198792704,
+        819818496,
+        75489280,
+        1123303424
+      ],
+      [
+        "2026-12-28T14:16:47.481544+00:00",
+        1198215168,
+        819998720,
+        75489280,
+        1122725888
+      ],
+      [
+        "2026-12-28T14:16:48.638487+00:00",
+        1198305280,
+        819658752,
+        75489280,
+        1122816000
+      ],
+      [
+        "2026-12-28T14:16:49.787086+00:00",
+        1198481408,
+        819765248,
+        75489280,
+        1122992128
+      ],
+      [
+        "2026-12-28T14:16:53.131581+00:00",
+        1199267840,
+        820318208,
+        75489280,
+        1123778560
+      ],
+      [
+        "2026-12-28T14:16:54.285017+00:00",
+        1199407104,
+        820953088,
+        75489280,
+        1123917824
+      ],
+      [
+        "2026-12-28T14:16:55.441887+00:00",
+        1199316992,
+        820707328,
+        75489280,
+        1123827712
+      ],
+      [
+        "2026-12-28T14:16:56.600866+00:00",
+        1199595520,
+        820854784,
+        75489280,
+        1124106240
+      ],
+      [
+        "2026-12-28T14:16:59.939505+00:00",
+        1200705536,
+        821735424,
+        75489280,
+        1125216256
+      ],
+      [
+        "2026-12-28T14:17:01.085589+00:00",
+        1199955968,
+        821751808,
+        75489280,
+        1124466688
+      ],
+      [
+        "2026-12-28T14:17:02.267058+00:00",
+        1200525312,
+        821809152,
+        75489280,
+        1125036032
+      ],
+      [
+        "2026-12-28T14:17:03.421122+00:00",
+        1201078272,
+        822087680,
+        75489280,
+        1125588992
+      ],
+      [
+        "2026-12-28T14:17:06.744916+00:00",
+        1201324032,
+        822398976,
+        75489280,
+        1125834752
+      ],
+      [
+        "2026-12-28T14:17:07.901462+00:00",
+        1201258496,
+        822665216,
+        75489280,
+        1125769216
+      ],
+      [
+        "2026-12-28T14:17:09.059730+00:00",
+        1201455104,
+        822730752,
+        75489280,
+        1125965824
+      ],
+      [
+        "2026-12-28T14:17:10.214622+00:00",
+        1200664576,
+        822571008,
+        75489280,
+        1125175296
+      ],
+      [
+        "2026-12-28T14:17:13.553150+00:00",
+        1201537024,
+        823197696,
+        75489280,
+        1126047744
+      ],
+      [
+        "2026-12-28T14:17:14.720386+00:00",
+        1201696768,
+        822939648,
+        75489280,
+        1126207488
+      ],
+      [
+        "2026-12-28T14:17:15.890243+00:00",
+        1201635328,
+        823234560,
+        75489280,
+        1126146048
+      ],
+      [
+        "2026-12-28T14:17:17.041319+00:00",
+        1201643520,
+        823250944,
+        75489280,
+        1126154240
+      ],
+      [
+        "2026-12-28T14:17:20.368160+00:00",
+        1202278400,
+        823889920,
+        75489280,
+        1126789120
+      ],
+      [
+        "2026-12-28T14:17:21.523281+00:00",
+        1202548736,
+        823988224,
+        75489280,
+        1127059456
+      ],
+      [
+        "2026-12-28T14:17:22.684457+00:00",
+        1202663424,
+        824053760,
+        75489280,
+        1127174144
+      ],
+      [
+        "2026-12-28T14:17:23.835204+00:00",
+        1202880512,
+        824356864,
+        75489280,
+        1127391232
+      ],
+      [
+        "2026-12-28T14:17:27.185302+00:00",
+        1202774016,
+        824045568,
+        75489280,
+        1127284736
+      ],
+      [
+        "2026-12-28T14:17:28.347424+00:00",
+        1203027968,
+        824377344,
+        75489280,
+        1127538688
+      ],
+      [
+        "2026-12-28T14:17:29.503542+00:00",
+        1202061312,
+        824070144,
+        75489280,
+        1126572032
+      ],
+      [
+        "2026-12-28T14:17:30.651554+00:00",
+        1191751680,
+        813559808,
+        75489280,
+        1116262400
+      ],
+      [
+        "2026-12-28T14:17:33.945763+00:00",
+        800866304,
+        428773376,
+        75030528,
+        725835776
+      ],
+      [
+        "2026-12-28T14:17:35.083441+00:00",
+        891666432,
+        520200192,
+        75010048,
+        816656384
+      ],
+      [
+        "2026-12-28T14:17:36.219565+00:00",
+        907575296,
+        535633920,
+        75010048,
+        832565248
+      ],
+      [
+        "2026-12-28T14:17:37.363293+00:00",
+        937861120,
+        565280768,
+        75010048,
+        862851072
+      ],
+      [
+        "2026-12-28T14:17:40.641460+00:00",
+        685391872,
+        313696256,
+        75010048,
+        610381824
+      ],
+      [
+        "2026-12-28T14:17:41.769819+00:00",
+        717414400,
+        344690688,
+        75010048,
+        642404352
+      ],
+      [
+        "2026-12-28T14:17:42.906468+00:00",
+        374063104,
+        4214784,
+        75010048,
+        299053056
+      ],
+      [
+        "2026-12-28T14:17:44.054305+00:00",
+        373972992,
+        4182016,
+        75010048,
+        298962944
+      ],
+      [
+        "2026-12-28T14:17:47.356816+00:00",
+        373575680,
+        3895296,
+        75010048,
+        298565632
+      ],
+      [
+        "2026-12-28T14:17:48.492163+00:00",
+        374120448,
+        4198400,
+        75010048,
+        299110400
+      ],
+      [
+        "2026-12-28T14:17:49.644929+00:00",
+        516812800,
+        144171008,
+        75042816,
+        441769984
+      ],
+      [
+        "2026-12-28T14:17:50.790688+00:00",
+        586375168,
+        211021824,
+        75042816,
+        511332352
+      ],
+      [
+        "2026-12-28T14:17:54.097101+00:00",
+        781557760,
+        405041152,
+        75194368,
+        706363392
+      ],
+      [
+        "2026-12-28T14:17:55.235990+00:00",
+        859959296,
+        482770944,
+        75194368,
+        784764928
+      ],
+      [
+        "2026-12-28T14:17:56.375838+00:00",
+        943607808,
+        564129792,
+        75218944,
+        868388864
+      ],
+      [
+        "2026-12-28T14:17:57.528413+00:00",
+        1027547136,
+        646901760,
+        75198464,
+        952348672
+      ],
+      [
+        "2026-12-28T14:18:00.831119+00:00",
+        1486344192,
+        1097400320,
+        82522112,
+        1403822080
+      ],
+      [
+        "2026-12-28T14:18:01.968853+00:00",
+        1616105472,
+        1217822720,
+        90595328,
+        1525510144
+      ],
+      [
+        "2026-12-28T14:18:03.114436+00:00",
+        1631072256,
+        1233117184,
+        90599424,
+        1540472832
+      ],
+      [
+        "2026-12-28T14:18:04.261524+00:00",
+        1755267072,
+        1344520192,
+        101687296,
+        1653579776
+      ],
+      [
+        "2026-12-28T14:18:07.578868+00:00",
+        1835745280,
+        1384099840,
+        141561856,
+        1694183424
+      ],
+      [
+        "2026-12-28T14:18:08.714991+00:00",
+        1835196416,
+        1383948288,
+        141561856,
+        1693634560
+      ],
+      [
+        "2026-12-28T14:18:09.850220+00:00",
+        1836646400,
+        1384521728,
+        141553664,
+        1695092736
+      ],
+      [
+        "2026-12-28T14:18:10.986501+00:00",
+        1836478464,
+        1384579072,
+        141553664,
+        1694924800
+      ],
+      [
+        "2026-12-28T14:18:14.289656+00:00",
+        1793523712,
+        1337692160,
+        145117184,
+        1648406528
+      ],
+      [
+        "2026-12-28T14:18:15.425790+00:00",
+        1804955648,
+        1349943296,
+        145117184,
+        1659838464
+      ],
+      [
+        "2026-12-28T14:18:16.572417+00:00",
+        1805680640,
+        1349902336,
+        145117184,
+        1660563456
+      ],
+      [
+        "2026-12-28T14:18:17.722455+00:00",
+        1805434880,
+        1349550080,
+        145117184,
+        1660317696
+      ],
+      [
+        "2026-12-28T14:18:21.015998+00:00",
+        1754636288,
+        1356333056,
+        89362432,
+        1665273856
+      ],
+      [
+        "2026-12-28T14:18:22.156225+00:00",
+        1759567872,
+        1360728064,
+        89739264,
+        1669828608
+      ],
+      [
+        "2026-12-28T14:18:23.302220+00:00",
+        1841229824,
+        1365782528,
+        164294656,
+        1676935168
+      ],
+      [
+        "2026-12-28T14:18:24.441896+00:00",
+        1853087744,
+        1380765696,
+        161132544,
+        1691955200
+      ],
+      [
+        "2026-12-28T14:18:27.738022+00:00",
+        1853218816,
+        1380876288,
+        161140736,
+        1692078080
+      ],
+      [
+        "2026-12-28T14:18:28.875812+00:00",
+        1853394944,
+        1380896768,
+        161140736,
+        1692254208
+      ],
+      [
+        "2026-12-28T14:18:30.018943+00:00",
+        1910263808,
+        1434591232,
+        164093952,
+        1746169856
+      ],
+      [
+        "2026-12-28T14:18:31.169544+00:00",
+        1879175168,
+        1447010304,
+        121851904,
+        1757323264
+      ],
+      [
+        "2026-12-28T14:18:34.471690+00:00",
+        2145918976,
+        1696608256,
+        138080256,
+        2007838720
+      ],
+      [
+        "2026-12-28T14:18:35.623088+00:00",
+        2240724992,
+        1710448640,
+        216653824,
+        2024071168
+      ],
+      [
+        "2026-12-28T14:18:36.762227+00:00",
+        2268536832,
+        1715441664,
+        238993408,
+        2029543424
+      ],
+      [
+        "2026-12-28T14:18:37.902078+00:00",
+        2268938240,
+        1715617792,
+        238993408,
+        2029944832
+      ],
+      [
+        "2026-12-28T14:18:41.199556+00:00",
+        2268946432,
+        1715298304,
+        238993408,
+        2029953024
+      ],
+      [
+        "2026-12-28T14:18:42.342184+00:00",
+        2268790784,
+        1715294208,
+        238993408,
+        2029797376
+      ],
+      [
+        "2026-12-28T14:18:43.472798+00:00",
+        2268250112,
+        1715298304,
+        238993408,
+        2029256704
+      ],
+      [
+        "2026-12-28T14:18:44.603343+00:00",
+        2306961408,
+        1738719232,
+        253566976,
+        2053394432
+      ],
+      [
+        "2026-12-28T14:18:47.930511+00:00",
+        2180722688,
+        1741139968,
+        128589824,
+        2052132864
+      ],
+      [
+        "2026-12-28T14:18:49.070894+00:00",
+        2180513792,
+        1741090816,
+        128589824,
+        2051923968
+      ],
+      [
+        "2026-12-28T14:18:50.204235+00:00",
+        2182955008,
+        1743482880,
+        128581632,
+        2054373376
+      ],
+      [
+        "2026-12-28T14:18:51.357993+00:00",
+        2246483968,
+        1821335552,
+        114012160,
+        2132471808
+      ],
+      [
+        "2026-12-28T14:18:54.669901+00:00",
+        2245910528,
+        1856376832,
+        80039936,
+        2165870592
+      ],
+      [
+        "2026-12-28T14:18:55.821590+00:00",
+        2258419712,
+        1866412032,
+        81903616,
+        2176516096
+      ],
+      [
+        "2026-12-28T14:18:56.963772+00:00",
+        2300710912,
+        1873170432,
+        115126272,
+        2185584640
+      ],
+      [
+        "2026-12-28T14:18:58.096678+00:00",
+        2305331200,
+        1878499328,
+        115142656,
+        2190188544
+      ],
+      [
+        "2026-12-28T14:19:01.381611+00:00",
+        2339786752,
+        1906950144,
+        120782848,
+        2219003904
+      ],
+      [
+        "2026-12-28T14:19:02.521335+00:00",
+        2335592448,
+        1909522432,
+        115146752,
+        2220445696
+      ],
+      [
+        "2026-12-28T14:19:03.667177+00:00",
+        2379436032,
+        1928835072,
+        139034624,
+        2240401408
+      ],
+      [
+        "2026-12-28T14:19:04.799981+00:00",
+        2393731072,
+        1942900736,
+        139042816,
+        2254688256
+      ],
+      [
+        "2026-12-28T14:19:08.127368+00:00",
+        2589560832,
+        2102333440,
+        173682688,
+        2415878144
+      ],
+      [
+        "2026-12-28T14:19:09.292668+00:00",
+        2810204160,
+        2322743296,
+        173674496,
+        2636529664
+      ],
+      [
+        "2026-12-28T14:19:10.431447+00:00",
+        3088416768,
+        2600693760,
+        173670400,
+        2914746368
+      ],
+      [
+        "2026-12-28T14:19:11.580246+00:00",
+        3089043456,
+        2600984576,
+        173670400,
+        2915373056
+      ],
+      [
+        "2026-12-28T14:19:14.870428+00:00",
+        719036416,
+        345382912,
+        75026432,
+        644009984
+      ],
+      [
+        "2026-12-28T14:19:16.013924+00:00",
+        727384064,
+        353673216,
+        75026432,
+        652357632
+      ],
+      [
+        "2026-12-28T14:19:17.156204+00:00",
+        747360256,
+        373846016,
+        75026432,
+        672333824
+      ],
+      [
+        "2026-12-28T14:19:18.293102+00:00",
+        784728064,
+        411435008,
+        75026432,
+        709701632
+      ],
+      [
+        "2026-12-28T14:19:21.574744+00:00",
+        738492416,
+        365297664,
+        75010048,
+        663482368
+      ],
+      [
+        "2026-12-28T14:19:22.728298+00:00",
+        512503808,
+        139661312,
+        75042816,
+        437460992
+      ],
+      [
+        "2026-12-28T14:19:23.866039+00:00",
+        585416704,
+        211107840,
+        75042816,
+        510373888
+      ],
+      [
+        "2026-12-28T14:19:25.008867+00:00",
+        654815232,
+        279560192,
+        75042816,
+        579772416
+      ],
+      [
+        "2026-12-28T14:19:28.317563+00:00",
+        841162752,
+        464166912,
+        75194368,
+        765968384
+      ],
+      [
+        "2026-12-28T14:19:29.466621+00:00",
+        902742016,
+        524570624,
+        75517952,
+        827224064
+      ],
+      [
+        "2026-12-28T14:19:30.620911+00:00",
+        964382720,
+        585867264,
+        75493376,
+        888889344
+      ],
+      [
+        "2026-12-28T14:19:31.775899+00:00",
+        1026916352,
+        647692288,
+        75534336,
+        951382016
+      ],
+      [
+        "2026-12-28T14:19:35.090027+00:00",
+        1204764672,
+        823365632,
+        75542528,
+        1129222144
+      ],
+      [
+        "2026-12-28T14:19:36.247234+00:00",
+        1352486912,
+        969281536,
+        75513856,
+        1276973056
+      ],
+      [
+        "2026-12-28T14:19:37.389710+00:00",
+        1427140608,
+        1024933888,
+        92737536,
+        1334403072
+      ],
+      [
+        "2026-12-28T14:19:38.522973+00:00",
+        1501163520,
+        1098797056,
+        92737536,
+        1408425984
+      ],
+      [
+        "2026-12-28T14:19:41.812280+00:00",
+        584253440,
+        210268160,
+        75042816,
+        509210624
+      ],
+      [
+        "2026-12-28T14:19:42.951033+00:00",
+        674836480,
+        299225088,
+        75042816,
+        599793664
+      ],
+      [
+        "2026-12-28T14:19:44.092923+00:00",
+        741969920,
+        365158400,
+        75042816,
+        666927104
+      ],
+      [
+        "2026-12-28T14:19:45.232215+00:00",
+        782221312,
+        405467136,
+        75194368,
+        707026944
+      ],
+      [
+        "2026-12-28T14:19:48.541581+00:00",
+        986923008,
+        609296384,
+        75468800,
+        911454208
+      ],
+      [
+        "2026-12-28T14:19:49.683655+00:00",
+        1018630144,
+        640868352,
+        75468800,
+        943161344
+      ],
+      [
+        "2026-12-28T14:19:50.816481+00:00",
+        1122275328,
+        743878656,
+        75468800,
+        1046806528
+      ],
+      [
+        "2026-12-28T14:19:51.950703+00:00",
+        1194430464,
+        815583232,
+        75468800,
+        1118961664
+      ],
+      [
+        "2026-12-28T14:19:55.276301+00:00",
+        1193517056,
+        815271936,
+        75468800,
+        1118048256
+      ],
+      [
+        "2026-12-28T14:19:56.429467+00:00",
+        1194307584,
+        815824896,
+        75468800,
+        1118838784
+      ],
+      [
+        "2026-12-28T14:19:57.596574+00:00",
+        1193631744,
+        815644672,
+        75468800,
+        1118162944
+      ],
+      [
+        "2026-12-28T14:19:58.752153+00:00",
+        1194659840,
+        816250880,
+        75468800,
+        1119191040
+      ],
+      [
+        "2026-12-28T14:20:02.080658+00:00",
+        1194946560,
+        816246784,
+        75468800,
+        1119477760
+      ],
+      [
+        "2026-12-28T14:20:03.238838+00:00",
+        1193881600,
+        815386624,
+        75468800,
+        1118412800
+      ],
+      [
+        "2026-12-28T14:20:04.399487+00:00",
+        1194070016,
+        815677440,
+        75468800,
+        1118601216
+      ],
+      [
+        "2026-12-28T14:20:05.555678+00:00",
+        1194778624,
+        815849472,
+        75468800,
+        1119309824
+      ],
+      [
+        "2026-12-28T14:20:08.894954+00:00",
+        1194369024,
+        816132096,
+        75468800,
+        1118900224
+      ],
+      [
+        "2026-12-28T14:20:10.076037+00:00",
+        1194606592,
+        816345088,
+        75468800,
+        1119137792
+      ],
+      [
+        "2026-12-28T14:20:11.248225+00:00",
+        1195016192,
+        816422912,
+        75468800,
+        1119547392
+      ],
+      [
+        "2026-12-28T14:20:12.418242+00:00",
+        1194930176,
+        816304128,
+        75468800,
+        1119461376
+      ],
+      [
+        "2026-12-28T14:20:15.766752+00:00",
+        1195290624,
+        816840704,
+        75468800,
+        1119821824
+      ],
+      [
+        "2026-12-28T14:20:16.916865+00:00",
+        1195106304,
+        816533504,
+        75468800,
+        1119637504
+      ],
+      [
+        "2026-12-28T14:20:18.103540+00:00",
+        1194876928,
+        816267264,
+        75468800,
+        1119408128
+      ],
+      [
+        "2026-12-28T14:20:19.270572+00:00",
+        1195409408,
+        816594944,
+        75468800,
+        1119940608
+      ],
+      [
+        "2026-12-28T14:20:22.632735+00:00",
+        1195249664,
+        816549888,
+        75468800,
+        1119780864
+      ],
+      [
+        "2026-12-28T14:20:23.788790+00:00",
+        1194897408,
+        816529408,
+        75468800,
+        1119428608
+      ],
+      [
+        "2026-12-28T14:20:24.937933+00:00",
+        1195511808,
+        816713728,
+        75468800,
+        1120043008
+      ],
+      [
+        "2026-12-28T14:20:26.093702+00:00",
+        1196052480,
+        817070080,
+        75468800,
+        1120583680
+      ],
+      [
+        "2026-12-28T14:20:29.406281+00:00",
+        1196109824,
+        816889856,
+        75468800,
+        1120641024
+      ],
+      [
+        "2026-12-28T14:20:30.567955+00:00",
+        1195618304,
+        816893952,
+        75468800,
+        1120149504
+      ],
+      [
+        "2026-12-28T14:20:31.726576+00:00",
+        1195859968,
+        817233920,
+        75468800,
+        1120391168
+      ],
+      [
+        "2026-12-28T14:20:32.891857+00:00",
+        1196040192,
+        817188864,
+        75468800,
+        1120571392
+      ],
+      [
+        "2026-12-28T14:20:36.253904+00:00",
+        1195573248,
+        817213440,
+        75468800,
+        1120104448
+      ],
+      [
+        "2026-12-28T14:20:37.388121+00:00",
+        434900992,
+        63270912,
+        75010048,
+        359890944
+      ],
+      [
+        "2026-12-28T14:20:38.518172+00:00",
+        552083456,
+        180146176,
+        75001856,
+        477081600
+      ],
+      [
+        "2026-12-28T14:20:39.660062+00:00",
+        676163584,
+        304496640,
+        75001856,
+        601161728
+      ],
+      [
+        "2026-12-28T14:20:42.946357+00:00",
+        928210944,
+        556105728,
+        75001856,
+        853209088
+      ],
+      [
+        "2026-12-28T14:20:44.090331+00:00",
+        929992704,
+        557363200,
+        75001856,
+        854990848
+      ],
+      [
+        "2026-12-28T14:20:45.227977+00:00",
+        956370944,
+        584232960,
+        75001856,
+        881369088
+      ],
+      [
+        "2026-12-28T14:20:46.373457+00:00",
+        688390144,
+        316260352,
+        75001856,
+        613388288
+      ]
+    ]
+  },
+  "derby_residue": {
+    "container_forbidden_found": [],
+    "host_repo_forbidden_found": [],
+    "state_dir_listing": "---STATE---\ntotal 72\ndrwxrwxrwx 1 root root  4096 Dec 28 22:21 .\ndrwxrwxrwx 1 root root  4096 Dec 28 21:27 ..\ndrwxr-xr-x 1 root root  4096 Dec 28 21:11 _cwd\ndrwxr-xr-x 1 root root  4096 Dec 28 22:19 _staging\ndrwxr-xr-x 1 root root  4096 Dec 28 22:19 _trash\ndrwxr-xr-x 1 root root  4096 Dec 28 22:21 bench\ndrwxr-xr-x 1 root root  4096 Dec 28 21:11 derby\n-rwxrwxrwx 1 root root   560 Dec 28 21:20 mem_sampler.sh\n-rwxrwxrwx 1 root root   494 Dec 28 21:41 mem_sampler2.sh\n-rw-r--r-- 1 root root 42136 Dec 28 21:28 mem_trace.log\n-rw-r--r-- 1 root root 27494 Dec 28 22:13 mem_trace2.log\ndrwxr-xr-x 1 root root  4096 Dec 28 21:11 spark-tmp\ndrwxr-xr-x 1 root root  4096 Dec 28 21:11 spark-warehouse\n---DERBY---\ntotal 0\ndrwxr-xr-x 1 root root 4096 Dec 28 21:11 .\ndrwxrwxrwx 1 root root 4096 Dec 28 22:21 ..\n---CWD---\ntotal 0\ndrwxr-xr-x 1 root root 4096 Dec 28 21:11 .\ndrwxrwxrwx 1 root root 4096 Dec 28 22:21 ..\n"
+  },
+  "ods_untouched": {
+    "same": true,
+    "file_count": 15,
+    "aggregate_sha256": "b6cfb7d4fac68a1f5f9b9d48d342bda81496465d3b33fe8a385d9ce19f3bbf1f"
+  },
+  "git_hygiene": {
+    "warehouse_gitignored": true,
+    "tracked_warehouse_files": [],
+    "status_warehouse": ""
+  },
+  "governance_labels": {
+    "all_outputs_synthetic_label": true,
+    "bad": {}
+  },
+  "pytest": {
+    "status": "completed",
+    "rc": 0,
+    "passed_count": 70,
+    "failed_count": 0,
+    "tail": [
+      "......................................................................   [100%]",
+      "70 passed in 3.61s"
+    ]
+  },
+  "finished_at": "2026-12-28T14:21:53.995634+00:00",
+  "elapsed_sec": 476.41
+}

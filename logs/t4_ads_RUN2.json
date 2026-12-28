@@ -1,0 +1,338 @@
+{
+  "job": "spark_ads",
+  "status": "SUCCEEDED",
+  "batch_id": "T2-20261228-SEED42",
+  "stat_date": "2026-12-28",
+  "run_tag": "RUN2",
+  "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+  "evidence_label": "模拟",
+  "as_of_ts": "2026-12-28T14:19:25.141021+00:00",
+  "spark_application_id": "local-1798467564744",
+  "portfolio": {
+    "stat_date": "2026-12-28",
+    "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+    "evidence_label": "模拟",
+    "apply_cnt": 100000,
+    "default_cnt": 8488,
+    "default_rate": "0.08488000",
+    "avg_credit_amt": "7019708.9945",
+    "cash_loan_rate": "0.87990000",
+    "annuity_income_ratio": "0.25632460",
+    "bureau_active_per_client": "1.282290",
+    "bureau_overdue_client_rate": "0.14927187",
+    "instalment_dpd_pos_rate": "0.18018565",
+    "instalment_dpd30_rate": "0.07985104",
+    "prev_refuse_rate": "0.20093649",
+    "recon_diff_rate": "0.00000000",
+    "bureau_covered_cnt": 97922,
+    "due_instalment_cnt": 788681,
+    "prev_app_cnt": 190284,
+    "as_of_ts": "2026-12-28T22:19:25.141021"
+  },
+  "recon": [
+    {
+      "stat_date": "2026-12-28",
+      "source_system": "MSSQL_TO_RAW",
+      "recon_rule_code": "RECON-ROW-CNT",
+      "source_cnt": 100000,
+      "target_cnt": 100000,
+      "cnt_diff": 0,
+      "source_amt": "701970899450.00",
+      "target_amt": "701970899450.00",
+      "amt_diff": "0.00",
+      "recon_status": "PASS",
+      "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+      "evidence_label": "模拟",
+      "as_of_ts": "2026-12-28T14:19:25.141021+00:00"
+    },
+    {
+      "stat_date": "2026-12-28",
+      "source_system": "MSSQL_TO_RAW",
+      "recon_rule_code": "RECON-AMT-CREDIT",
+      "source_cnt": 100000,
+      "target_cnt": 100000,
+      "cnt_diff": 0,
+      "source_amt": "701970899450.00",
+      "target_amt": "701970899450.00",
+      "amt_diff": "0.00",
+      "recon_status": "PASS",
+      "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+      "evidence_label": "模拟",
+      "as_of_ts": "2026-12-28T14:19:25.141021+00:00"
+    },
+    {
+      "stat_date": "2026-12-28",
+      "source_system": "RAW_TO_DWD",
+      "recon_rule_code": "RECON-ROW-CNT",
+      "source_cnt": 100000,
+      "target_cnt": 100000,
+      "cnt_diff": 0,
+      "source_amt": "701970899450.00",
+      "target_amt": "701970899450.00",
+      "amt_diff": "0.00",
+      "recon_status": "PASS",
+      "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+      "evidence_label": "模拟",
+      "as_of_ts": "2026-12-28T14:19:25.141021+00:00"
+    },
+    {
+      "stat_date": "2026-12-28",
+      "source_system": "RAW_TO_DWD",
+      "recon_rule_code": "RECON-AMT-CREDIT",
+      "source_cnt": 100000,
+      "target_cnt": 100000,
+      "cnt_diff": 0,
+      "source_amt": "701970899450.00",
+      "target_amt": "701970899450.00",
+      "amt_diff": "0.00",
+      "recon_status": "PASS",
+      "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+      "evidence_label": "模拟",
+      "as_of_ts": "2026-12-28T14:19:25.141021+00:00"
+    },
+    {
+      "stat_date": "2026-12-28",
+      "source_system": "DWD_TO_ADS",
+      "recon_rule_code": "RECON-ROW-CNT",
+      "source_cnt": 100000,
+      "target_cnt": 100000,
+      "cnt_diff": 0,
+      "source_amt": "701970899450.00",
+      "target_amt": "701970899450.00",
+      "amt_diff": "0.00",
+      "recon_status": "PASS",
+      "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+      "evidence_label": "模拟",
+      "as_of_ts": "2026-12-28T14:19:25.141021+00:00"
+    },
+    {
+      "stat_date": "2026-12-28",
+      "source_system": "DWD_TO_ADS",
+      "recon_rule_code": "RECON-AMT-CREDIT",
+      "source_cnt": 100000,
+      "target_cnt": 100000,
+      "cnt_diff": 0,
+      "source_amt": "701970899450.00",
+      "target_amt": "701970899450.00",
+      "amt_diff": "0.00",
+      "recon_status": "PASS",
+      "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+      "evidence_label": "模拟",
+      "as_of_ts": "2026-12-28T14:19:25.141021+00:00"
+    }
+  ],
+  "recon_diff_rate": "0.00000000",
+  "segments": {
+    "min_sample_threshold": 50,
+    "segment_types": [
+      "AGE_BAND",
+      "INCOME_BAND",
+      "EDUCATION",
+      "REGION_RATING"
+    ],
+    "published_rows": 18,
+    "small_buckets_merged": [],
+    "small_buckets_suppressed": [],
+    "merged_apply_cnt": 0,
+    "suppressed_apply_cnt": 0,
+    "summary": {
+      "AGE_BAND": {
+        "bucket_count": 5,
+        "apply_cnt_sum": 100000,
+        "min_apply_cnt": 8613,
+        "buckets": {
+          "55+": 54998,
+          "25-34": 12164,
+          "45-54": 12127,
+          "35-44": 12098,
+          "<25": 8613
+        }
+      },
+      "INCOME_BAND": {
+        "bucket_count": 5,
+        "apply_cnt_sum": 100000,
+        "min_apply_cnt": 4905,
+        "buckets": {
+          ">=300000": 59140,
+          "<100000": 22651,
+          "100000-149999": 6670,
+          "200000-299999": 6634,
+          "150000-199999": 4905
+        }
+      },
+      "EDUCATION": {
+        "bucket_count": 5,
+        "apply_cnt_sum": 100000,
+        "min_apply_cnt": 205,
+        "buckets": {
+          "Secondary / secondary special": 71093,
+          "Higher education": 24882,
+          "Incomplete higher": 3075,
+          "Lower secondary": 745,
+          "Academic degree": 205
+        }
+      },
+      "REGION_RATING": {
+        "bucket_count": 3,
+        "apply_cnt_sum": 100000,
+        "min_apply_cnt": 10060,
+        "buckets": {
+          "2": 74944,
+          "3": 14996,
+          "1": 10060
+        }
+      }
+    },
+    "excluded_from_segments": {
+      "age_band_null": 0,
+      "income_band_null": 0,
+      "education_segment_null": 0,
+      "region_rating_segment_null": 0
+    }
+  },
+  "outputs": {
+    "ads_portfolio_risk_d": {
+      "manifest_version": "warehouse_partition_manifest.v1",
+      "layer": "ADS",
+      "table": "ads_portfolio_risk_d",
+      "batch_id": "T2-20261228-SEED42",
+      "stat_date": "2026-12-28",
+      "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+      "evidence_label": "模拟",
+      "run_tag": "RUN2",
+      "spark_application_id": "local-1798467564744",
+      "rows": 1,
+      "columns": [
+        "stat_date",
+        "data_origin",
+        "evidence_label",
+        "apply_cnt",
+        "default_cnt",
+        "default_rate",
+        "avg_credit_amt",
+        "cash_loan_rate",
+        "annuity_income_ratio",
+        "bureau_active_per_client",
+        "bureau_overdue_client_rate",
+        "instalment_dpd_pos_rate",
+        "instalment_dpd30_rate",
+        "prev_refuse_rate",
+        "recon_diff_rate",
+        "bureau_covered_cnt",
+        "due_instalment_cnt",
+        "prev_app_cnt"
+      ],
+      "column_count": 18,
+      "file_count": 1,
+      "logical_content_sha256": "8ff0650768de565c2f61eb98b6c80385b2b9ca95c19b755d2be08177904c1074",
+      "hash_exclude_columns": [
+        "as_of_ts"
+      ],
+      "amount_sums": {
+        "avg_credit_amt": "7019708.99"
+      },
+      "target": "/warehouse_hdfs/ads/ads_portfolio_risk_d/stat_date=2026-12-28/batch_id=T2-20261228-SEED42",
+      "replaced_existing_partition": true,
+      "published_at": "2026-12-28T14:19:39.593924+00:00"
+    },
+    "ads_recon_check_d": {
+      "manifest_version": "warehouse_partition_manifest.v1",
+      "layer": "ADS",
+      "table": "ads_recon_check_d",
+      "batch_id": "T2-20261228-SEED42",
+      "stat_date": "2026-12-28",
+      "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+      "evidence_label": "模拟",
+      "run_tag": "RUN2",
+      "spark_application_id": "local-1798467564744",
+      "rows": 6,
+      "columns": [
+        "stat_date",
+        "source_system",
+        "recon_rule_code",
+        "source_cnt",
+        "target_cnt",
+        "cnt_diff",
+        "source_amt",
+        "target_amt",
+        "amt_diff",
+        "recon_status",
+        "data_origin",
+        "evidence_label"
+      ],
+      "column_count": 12,
+      "file_count": 1,
+      "logical_content_sha256": "4a85e2b3c1bc841f58d97eccc1a2f615d639b30b7190ea156e117c86f96daf32",
+      "hash_exclude_columns": [
+        "as_of_ts"
+      ],
+      "amount_sums": {},
+      "target": "/warehouse_hdfs/ads/ads_recon_check_d/stat_date=2026-12-28/batch_id=T2-20261228-SEED42",
+      "replaced_existing_partition": true,
+      "published_at": "2026-12-28T14:19:39.638414+00:00"
+    },
+    "dws_risk_segment_d": {
+      "manifest_version": "warehouse_partition_manifest.v1",
+      "layer": "DWS",
+      "table": "dws_risk_segment_d",
+      "batch_id": "T2-20261228-SEED42",
+      "stat_date": "2026-12-28",
+      "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+      "evidence_label": "模拟",
+      "run_tag": "RUN2",
+      "spark_application_id": "local-1798467564744",
+      "rows": 18,
+      "columns": [
+        "stat_date",
+        "segment_type",
+        "segment_value",
+        "data_origin",
+        "evidence_label",
+        "apply_cnt",
+        "default_cnt",
+        "default_rate",
+        "avg_credit_amt",
+        "cash_loan_rate",
+        "annuity_income_ratio",
+        "bureau_active_per_client",
+        "bureau_overdue_client_rate",
+        "instalment_dpd_pos_rate",
+        "instalment_dpd30_rate",
+        "prev_refuse_rate",
+        "bureau_covered_cnt",
+        "due_instalment_cnt",
+        "prev_app_cnt"
+      ],
+      "column_count": 19,
+      "file_count": 1,
+      "logical_content_sha256": "9b6c8983e5ff6d2517b13d3de1f3a87ef2557311ab3b57a40a0fe383fa5f88f1",
+      "hash_exclude_columns": [
+        "as_of_ts"
+      ],
+      "amount_sums": {
+        "avg_credit_amt": "107114765.83"
+      },
+      "target": "/warehouse_hdfs/dws/dws_risk_segment_d/stat_date=2026-12-28/batch_id=T2-20261228-SEED42",
+      "replaced_existing_partition": true,
+      "published_at": "2026-12-28T14:19:39.683389+00:00"
+    },
+    "dws_segment_suppression_audit": {
+      "rows": 0,
+      "target": "/warehouse_hdfs/dws/_audit/dws_segment_suppression_audit/stat_date=2026-12-28/batch_id=T2-20261228-SEED42",
+      "logical_content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "columns": [
+        "stat_date",
+        "segment_type",
+        "segment_value",
+        "apply_cnt",
+        "action"
+      ],
+      "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+      "evidence_label": "模拟",
+      "batch_id": "T2-20261228-SEED42",
+      "stat_date": "2026-12-28"
+    }
+  },
+  "errors": [],
+  "duration_sec": 15.76
+}
