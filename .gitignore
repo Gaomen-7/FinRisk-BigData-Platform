@@ -1,0 +1,69 @@
+# --- Secrets & local environment (never commit) ---
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.secret
+secrets/
+.secrets/
+credentials.json
+credentials*.json
+service-account*.json
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+.ssh/
+
+# --- Local data lake / warehouse / metastore (large or generated state) ---
+warehouse_hdfs/
+spark-warehouse/
+metastore_db/
+derby.log
+*.csv
+*.csv.gz
+*.csv.zip
+*.tsv
+*.parquet
+
+# --- Vector index / RAG local persistence ---
+chroma_db/
+*.chroma
+
+# --- Wheels, packages & build artifacts ---
+*.whl
+*.egg-info/
+build/
+dist/
+target/
+node_modules/
+
+# --- Logs & runtime PID/state ---
+logs/*
+!logs/.gitkeep
+*.log
+*.out
+*.pid
+hs_err_pid*
+
+# --- Python / Spark local caches & environments ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# --- OS / IDE noise ---
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
