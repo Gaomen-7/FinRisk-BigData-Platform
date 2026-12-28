@@ -1,0 +1,873 @@
+{
+  "evidence_version": "t2_acceptance.v1",
+  "generated_at": "2026-12-28T12:24:58.808319+00:00",
+  "repo_root": "D:\\Project\\Data develop",
+  "git_head": "0ec1eeba5dbb391fe6db496421b700a32c63ed38",
+  "batch_id": "T2-20261228-SEED42",
+  "requested_applications": 100000,
+  "seed": 42,
+  "source_detection": {
+    "csv_dir": null,
+    "found": false,
+    "reason": "csv_dir_not_configured"
+  },
+  "generator": {
+    "cmd": [
+      "C:\\Users\\admin\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe",
+      "D:\\Project\\Data develop\\scripts\\generate_home_credit.py",
+      "--output-dir",
+      "D:\\Project\\Data develop\\warehouse_hdfs\\landing\\home_credit\\T2-20261228-SEED42",
+      "--batch-id",
+      "T2-20261228-SEED42",
+      "--applications",
+      "100000",
+      "--seed",
+      "42",
+      "--drill-sandbox",
+      "D:\\Project\\Data develop\\warehouse_hdfs\\drill_sandbox\\t2_faults"
+    ],
+    "exit_code": 0,
+    "stdout_line_count": 8,
+    "first_line": "[generate_home_credit] data_origin=SYNTHETIC_HOME_CREDIT_SEED42 evidence_label=模拟 seed=42 batch_id=T2-20261228-SEED42 applications=100000 start",
+    "last_line": "[generate_home_credit] data_origin=SYNTHETIC_HOME_CREDIT_SEED42 evidence_label=模拟 done",
+    "stderr_tail": "",
+    "elapsed_line": "[generate_home_credit] manifest=D:\\Project\\Data develop\\warehouse_hdfs\\landing\\home_credit\\T2-20261228-SEED42\\manifest.json rows_total=1574341 elapsed=42.86s"
+  },
+  "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+  "evidence_label": "模拟",
+  "source_manifest_path": "D:\\Project\\Data develop\\warehouse_hdfs\\landing\\home_credit\\T2-20261228-SEED42\\manifest.json",
+  "source_manifest": {
+    "batch_id": "T2-20261228-SEED42",
+    "seed": 42,
+    "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+    "evidence_label": "模拟",
+    "schema_hash": "6a17bc3223c3da6488504db9a7e832168fc38cad0d19e2d997930efb7ca1a349",
+    "input_manifest_hash": "6c1eb225099c5416480b9255ff52101170832531608720a571f0864dc2f9274c",
+    "applications": 100000,
+    "tables": {
+      "application": {
+        "file": "application.csv",
+        "rows": 100000,
+        "bytes": 57170234,
+        "file_sha256": "54b147d522e8270f9e85a3c7a667a7a8040065d1223b06f2aed87f8b2d6896e0",
+        "content_sha256": "3eb3ab517767ca3489eda84e2ac6c1a7b5b58adb45bc034b7fc2ed7c334e8a9e",
+        "amount_sums": {
+          "AMT_CREDIT": "701970899450.00",
+          "AMT_ANNUITY": "43643678502.41",
+          "AMT_INCOME_TOTAL": "171589800450.00",
+          "AMT_GOODS_PRICE": "596330877145.05"
+        }
+      },
+      "bureau": {
+        "file": "bureau.csv",
+        "rows": 257086,
+        "bytes": 28847604,
+        "file_sha256": "8bbbc71920ab92313ce72a251097b25d0bd766f2930c81efd9d7aec0c83b3ee0",
+        "content_sha256": "ad9aa03ebadbd35d90e44eabafcbd112968629f76bb762d06cfe513813e157d1",
+        "amount_sums": {
+          "AMT_CREDIT_SUM": "263390144239.28",
+          "AMT_CREDIT_SUM_DEBT": "69539398460.33",
+          "AMT_CREDIT_SUM_LIMIT": "65695271609.99",
+          "AMT_CREDIT_SUM_OVERDUE": "159560249.00",
+          "AMT_CREDIT_MAX_OVERDUE": "662108782.00",
+          "AMT_ANNUITY": "2990095506.00"
+        }
+      },
+      "previous_application": {
+        "file": "previous_application.csv",
+        "rows": 190284,
+        "bytes": 56857620,
+        "file_sha256": "11c3b04d296c91b07dcccf70820532cb241590547cae870118925e703010c549",
+        "content_sha256": "41b4db1bfe8394b8e327db6d92ce9e8ab455c90651819824dee59b2d037e3946",
+        "amount_sums": {
+          "AMT_ANNUITY": "16777067105.48",
+          "AMT_APPLICATION": "290601626225.00",
+          "AMT_CREDIT": "191070429285.00",
+          "AMT_DOWN_PAYMENT": "23603803668.26",
+          "AMT_GOODS_PRICE": "278978389216.00"
+        }
+      },
+      "installments_payments": {
+        "file": "installments_payments.csv",
+        "rows": 827372,
+        "bytes": 42835428,
+        "file_sha256": "9ee33cac2460207c8c09f441f97a4e2f72129d7c5901c57dfdcb7bef8c8d6f05",
+        "content_sha256": "0edddaf55936fa19ad6d4f02963b0e5dbb3f6de9f46a78f30edf0022b6daa5ed",
+        "amount_sums": {
+          "AMT_INSTALMENT": "102950855450.30",
+          "AMT_PAYMENT": "89909234717.14"
+        }
+      }
+    },
+    "channel_events": {
+      "file": "channel_events.jsonl",
+      "rows": 199599,
+      "bytes": 69151299,
+      "file_sha256": "a24b5b583b9168ca2b4372f842d7cfeb79574ed5fe5bb9bf59420c167422b051",
+      "content_sha256": "e266e4c2a53fc9390c4d85f7311050d9fb14db3621b3bfc20ab54b8b356fcd3a"
+    }
+  },
+  "gitignore_csv_blocked": true,
+  "drill_sandbox": {
+    "path": "D:\\Project\\Data develop\\warehouse_hdfs\\drill_sandbox\\t2_faults",
+    "sandbox_only": true,
+    "data_origin": "DRILL_FAULT_SAMPLE",
+    "evidence_label": "模拟",
+    "files": [
+      "application_faults.csv",
+      "bureau_orphan_faults.csv",
+      "drill_fault_manifest.json"
+    ],
+    "fault_case_count": 7,
+    "loaded_into_main_batch": false
+  },
+  "determinism": {
+    "checked": true,
+    "same_seed_twice_identical": true,
+    "exit_code": 0,
+    "second_dir": "D:\\Project\\Data develop\\warehouse_hdfs\\_t2_determinism_check\\T2-20261228-SEED42",
+    "table_content_equal": {
+      "application": true,
+      "bureau": true,
+      "previous_application": true,
+      "installments_payments": true
+    },
+    "channel_events_content_equal": true,
+    "manifest_hash_equal": true,
+    "different_seed_changes_hash": true
+  },
+  "runs": {
+    "RUN1": {
+      "exit_code": 0,
+      "stdout_tail": "e\": \"load_start\", \"msg\": \"T2 three-source load start\", \"data_origin\": \"SYNTHETIC_HOME_CREDIT_SEED42\", \"evidence_label\": \"模拟\", \"batch_id\": \"T2-20261228-SEED42\", \"run_tag\": \"RUN1\"}\n{\"ts\": \"2026-12-28T12:26:53.525216+00:00\", \"stage\": \"mssql_load\", \"msg\": \"table application loaded\", \"table\": \"application\", \"batch_id\": \"T2-20261228-SEED42\", \"rows_written\": 100000, \"elapsed_sec\": 12.54}\n{\"ts\": \"2026-12-28T12:27:00.938654+00:00\", \"stage\": \"mssql_load\", \"msg\": \"table bureau loaded\", \"table\": \"bureau\", \"batch_id\": \"T2-20261228-SEED42\", \"rows_written\": 257086, \"elapsed_sec\": 7.41}\n{\"ts\": \"2026-12-28T12:27:12.937907+00:00\", \"stage\": \"mssql_load\", \"msg\": \"table previous_application loaded\", \"table\": \"previous_application\", \"batch_id\": \"T2-20261228-SEED42\", \"rows_written\": 190284, \"elapsed_sec\": 11.99}\n{\"ts\": \"2026-12-28T12:27:28.043357+00:00\", \"stage\": \"mssql_load\", \"msg\": \"table installments_payments loaded\", \"table\": \"installments_payments\", \"batch_id\": \"T2-20261228-SEED42\", \"rows_written\": 827372, \"elapsed_sec\": 15.1}\n{\"ts\": \"2026-12-28T12:27:36.665701+00:00\", \"stage\": \"mongo_load\", \"msg\": \"channel_events inserted\", \"batch_id\": \"T2-20261228-SEED42\", \"rows_written\": 199599, \"elapsed_sec\": 5.83}\n{\"ts\": \"2026-12-28T12:27:37.751034+00:00\", \"stage\": \"load_done\", \"msg\": \"T2 three-source load finished\", \"passed\": true, \"data_origin\": \"SYNTHETIC_HOME_CREDIT_SEED42\", \"evidence_label\": \"模拟\", \"batch_id\": \"T2-20261228-SEED42\", \"elapsed_sec\": 71.84, \"result_out\": \"/logs/t2_load_result_RUN1.json\"}\n",
+      "stderr_tail": "",
+      "result": {
+        "run_tag": "RUN1",
+        "started_at": "2026-12-28T12:26:25.900237+00:00",
+        "batch_id": "T2-20261228-SEED42",
+        "input_dir": "/warehouse_hdfs/landing/home_credit/T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟",
+        "schema_hash": "6a17bc3223c3da6488504db9a7e832168fc38cad0d19e2d997930efb7ca1a349",
+        "input_manifest_hash": "6c1eb225099c5416480b9255ff52101170832531608720a571f0864dc2f9274c",
+        "seed": 42,
+        "errors": [],
+        "passed": true,
+        "input": {
+          "tables": {
+            "application": {
+              "file": "application.csv",
+              "file_sha256": "54b147d522e8270f9e85a3c7a667a7a8040065d1223b06f2aed87f8b2d6896e0",
+              "rows": 100000,
+              "amount_sums": {
+                "AMT_CREDIT": "701970899450.00",
+                "AMT_ANNUITY": "43643678502.41",
+                "AMT_INCOME_TOTAL": "171589800450.00",
+                "AMT_GOODS_PRICE": "596330877145.05"
+              }
+            },
+            "bureau": {
+              "file": "bureau.csv",
+              "file_sha256": "8bbbc71920ab92313ce72a251097b25d0bd766f2930c81efd9d7aec0c83b3ee0",
+              "rows": 257086,
+              "amount_sums": {
+                "AMT_CREDIT_SUM": "263390144239.28",
+                "AMT_CREDIT_SUM_DEBT": "69539398460.33",
+                "AMT_CREDIT_SUM_LIMIT": "65695271609.99",
+                "AMT_CREDIT_SUM_OVERDUE": "159560249.00",
+                "AMT_CREDIT_MAX_OVERDUE": "662108782.00",
+                "AMT_ANNUITY": "2990095506.00"
+              }
+            },
+            "previous_application": {
+              "file": "previous_application.csv",
+              "file_sha256": "11c3b04d296c91b07dcccf70820532cb241590547cae870118925e703010c549",
+              "rows": 190284,
+              "amount_sums": {
+                "AMT_ANNUITY": "16777067105.48",
+                "AMT_APPLICATION": "290601626225.00",
+                "AMT_CREDIT": "191070429285.00",
+                "AMT_DOWN_PAYMENT": "23603803668.26",
+                "AMT_GOODS_PRICE": "278978389216.00"
+              }
+            },
+            "installments_payments": {
+              "file": "installments_payments.csv",
+              "file_sha256": "9ee33cac2460207c8c09f441f97a4e2f72129d7c5901c57dfdcb7bef8c8d6f05",
+              "rows": 827372,
+              "amount_sums": {
+                "AMT_INSTALMENT": "102950855450.30",
+                "AMT_PAYMENT": "89909234717.14"
+              }
+            }
+          },
+          "channel_events": {
+            "file": "channel_events.jsonl",
+            "file_sha256": "a24b5b583b9168ca2b4372f842d7cfeb79574ed5fe5bb9bf59420c167422b051",
+            "rows": 199599,
+            "orphan_sk_id_curr": 0
+          }
+        },
+        "pg": {
+          "run_id": "3803a27e-e725-4013-a775-35e16b3187ce",
+          "job_name": "seed_source",
+          "status": "SUCCEEDED",
+          "exit_code": 0,
+          "rows_read": 1574341,
+          "rows_written": 1574341
+        },
+        "mssql_load": {
+          "application": {
+            "rows_written": 100000,
+            "elapsed_sec": 12.54
+          },
+          "bureau": {
+            "rows_written": 257086,
+            "elapsed_sec": 7.41
+          },
+          "previous_application": {
+            "rows_written": 190284,
+            "elapsed_sec": 11.99
+          },
+          "installments_payments": {
+            "rows_written": 827372,
+            "elapsed_sec": 15.1
+          }
+        },
+        "mssql_reconciliation": {
+          "application": {
+            "input_rows": 100000,
+            "loaded_rows": 100000,
+            "row_diff": 0,
+            "pk_unique_loaded": true,
+            "label_mismatch_rows": 0,
+            "amounts": {
+              "AMT_CREDIT": {
+                "input_sum": "701970899450.00",
+                "db_sum": "701970899450.00",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_ANNUITY": {
+                "input_sum": "43643678502.41",
+                "db_sum": "43643678502.41",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_INCOME_TOTAL": {
+                "input_sum": "171589800450.00",
+                "db_sum": "171589800450.00",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_GOODS_PRICE": {
+                "input_sum": "596330877145.05",
+                "db_sum": "596330877145.05",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              }
+            },
+            "invalid_target_or_credit_rows": 0
+          },
+          "bureau": {
+            "input_rows": 257086,
+            "loaded_rows": 257086,
+            "row_diff": 0,
+            "pk_unique_loaded": true,
+            "label_mismatch_rows": 0,
+            "amounts": {
+              "AMT_CREDIT_SUM": {
+                "input_sum": "263390144239.28",
+                "db_sum": "263390144239.28",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_CREDIT_SUM_DEBT": {
+                "input_sum": "69539398460.33",
+                "db_sum": "69539398460.33",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_CREDIT_SUM_LIMIT": {
+                "input_sum": "65695271609.99",
+                "db_sum": "65695271609.99",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_CREDIT_SUM_OVERDUE": {
+                "input_sum": "159560249.00",
+                "db_sum": "159560249.00",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_CREDIT_MAX_OVERDUE": {
+                "input_sum": "662108782.00",
+                "db_sum": "662108782.00",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_ANNUITY": {
+                "input_sum": "2990095506.00",
+                "db_sum": "2990095506.00",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              }
+            }
+          },
+          "previous_application": {
+            "input_rows": 190284,
+            "loaded_rows": 190284,
+            "row_diff": 0,
+            "pk_unique_loaded": true,
+            "label_mismatch_rows": 0,
+            "amounts": {
+              "AMT_ANNUITY": {
+                "input_sum": "16777067105.48",
+                "db_sum": "16777067105.48",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_APPLICATION": {
+                "input_sum": "290601626225.00",
+                "db_sum": "290601626225.00",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_CREDIT": {
+                "input_sum": "191070429285.00",
+                "db_sum": "191070429285.00",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_DOWN_PAYMENT": {
+                "input_sum": "23603803668.26",
+                "db_sum": "23603803668.26",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_GOODS_PRICE": {
+                "input_sum": "278978389216.00",
+                "db_sum": "278978389216.00",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              }
+            }
+          },
+          "installments_payments": {
+            "input_rows": 827372,
+            "loaded_rows": 827372,
+            "row_diff": 0,
+            "pk_unique_loaded": true,
+            "label_mismatch_rows": 0,
+            "amounts": {
+              "AMT_INSTALMENT": {
+                "input_sum": "102950855450.30",
+                "db_sum": "102950855450.30",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_PAYMENT": {
+                "input_sum": "89909234717.14",
+                "db_sum": "89909234717.14",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              }
+            }
+          }
+        },
+        "mongo_reconciliation": {
+          "database": "fin_channel",
+          "collection": "channel_events",
+          "input_docs": 199599,
+          "loaded_docs": 199599,
+          "row_diff": 0,
+          "distinct_event_ids": 199599,
+          "unique_index_name": "ux_channel_events_event_id",
+          "unique_index_ok": true,
+          "orphan_sk_id_curr": 0,
+          "label_mismatch_docs": 0,
+          "elapsed_sec": 5.83
+        },
+        "amount_reconciliation": {
+          "credit_amount": {
+            "table": "application",
+            "field": "AMT_CREDIT",
+            "input_sum": "701970899450.00",
+            "db_sum": "701970899450.00",
+            "diff": "0.00",
+            "abs_diff": "0.00",
+            "match": true
+          },
+          "repayment_amount": {
+            "table": "installments_payments",
+            "field": "AMT_PAYMENT",
+            "input_sum": "89909234717.14",
+            "db_sum": "89909234717.14",
+            "diff": "0.00",
+            "abs_diff": "0.00",
+            "match": true
+          }
+        },
+        "finished_at": "2026-12-28T12:27:37.744804+00:00",
+        "elapsed_sec": 71.84
+      }
+    },
+    "RUN2": {
+      "exit_code": 0,
+      "stdout_tail": "\": \"load_start\", \"msg\": \"T2 three-source load start\", \"data_origin\": \"SYNTHETIC_HOME_CREDIT_SEED42\", \"evidence_label\": \"模拟\", \"batch_id\": \"T2-20261228-SEED42\", \"run_tag\": \"RUN2\"}\n{\"ts\": \"2026-12-28T12:28:05.153479+00:00\", \"stage\": \"mssql_load\", \"msg\": \"table application loaded\", \"table\": \"application\", \"batch_id\": \"T2-20261228-SEED42\", \"rows_written\": 100000, \"elapsed_sec\": 12.15}\n{\"ts\": \"2026-12-28T12:28:13.093595+00:00\", \"stage\": \"mssql_load\", \"msg\": \"table bureau loaded\", \"table\": \"bureau\", \"batch_id\": \"T2-20261228-SEED42\", \"rows_written\": 257086, \"elapsed_sec\": 7.49}\n{\"ts\": \"2026-12-28T12:28:25.340424+00:00\", \"stage\": \"mssql_load\", \"msg\": \"table previous_application loaded\", \"table\": \"previous_application\", \"batch_id\": \"T2-20261228-SEED42\", \"rows_written\": 190284, \"elapsed_sec\": 11.72}\n{\"ts\": \"2026-12-28T12:28:41.428522+00:00\", \"stage\": \"mssql_load\", \"msg\": \"table installments_payments loaded\", \"table\": \"installments_payments\", \"batch_id\": \"T2-20261228-SEED42\", \"rows_written\": 827372, \"elapsed_sec\": 14.82}\n{\"ts\": \"2026-12-28T12:28:51.438860+00:00\", \"stage\": \"mongo_load\", \"msg\": \"channel_events inserted\", \"batch_id\": \"T2-20261228-SEED42\", \"rows_written\": 199599, \"elapsed_sec\": 5.91}\n{\"ts\": \"2026-12-28T12:28:52.406592+00:00\", \"stage\": \"load_done\", \"msg\": \"T2 three-source load finished\", \"passed\": true, \"data_origin\": \"SYNTHETIC_HOME_CREDIT_SEED42\", \"evidence_label\": \"模拟\", \"batch_id\": \"T2-20261228-SEED42\", \"elapsed_sec\": 74.33, \"result_out\": \"/logs/t2_load_result_RUN2.json\"}\n",
+      "stderr_tail": "",
+      "result": {
+        "run_tag": "RUN2",
+        "started_at": "2026-12-28T12:27:38.072334+00:00",
+        "batch_id": "T2-20261228-SEED42",
+        "input_dir": "/warehouse_hdfs/landing/home_credit/T2-20261228-SEED42",
+        "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+        "evidence_label": "模拟",
+        "schema_hash": "6a17bc3223c3da6488504db9a7e832168fc38cad0d19e2d997930efb7ca1a349",
+        "input_manifest_hash": "6c1eb225099c5416480b9255ff52101170832531608720a571f0864dc2f9274c",
+        "seed": 42,
+        "errors": [],
+        "passed": true,
+        "input": {
+          "tables": {
+            "application": {
+              "file": "application.csv",
+              "file_sha256": "54b147d522e8270f9e85a3c7a667a7a8040065d1223b06f2aed87f8b2d6896e0",
+              "rows": 100000,
+              "amount_sums": {
+                "AMT_CREDIT": "701970899450.00",
+                "AMT_ANNUITY": "43643678502.41",
+                "AMT_INCOME_TOTAL": "171589800450.00",
+                "AMT_GOODS_PRICE": "596330877145.05"
+              }
+            },
+            "bureau": {
+              "file": "bureau.csv",
+              "file_sha256": "8bbbc71920ab92313ce72a251097b25d0bd766f2930c81efd9d7aec0c83b3ee0",
+              "rows": 257086,
+              "amount_sums": {
+                "AMT_CREDIT_SUM": "263390144239.28",
+                "AMT_CREDIT_SUM_DEBT": "69539398460.33",
+                "AMT_CREDIT_SUM_LIMIT": "65695271609.99",
+                "AMT_CREDIT_SUM_OVERDUE": "159560249.00",
+                "AMT_CREDIT_MAX_OVERDUE": "662108782.00",
+                "AMT_ANNUITY": "2990095506.00"
+              }
+            },
+            "previous_application": {
+              "file": "previous_application.csv",
+              "file_sha256": "11c3b04d296c91b07dcccf70820532cb241590547cae870118925e703010c549",
+              "rows": 190284,
+              "amount_sums": {
+                "AMT_ANNUITY": "16777067105.48",
+                "AMT_APPLICATION": "290601626225.00",
+                "AMT_CREDIT": "191070429285.00",
+                "AMT_DOWN_PAYMENT": "23603803668.26",
+                "AMT_GOODS_PRICE": "278978389216.00"
+              }
+            },
+            "installments_payments": {
+              "file": "installments_payments.csv",
+              "file_sha256": "9ee33cac2460207c8c09f441f97a4e2f72129d7c5901c57dfdcb7bef8c8d6f05",
+              "rows": 827372,
+              "amount_sums": {
+                "AMT_INSTALMENT": "102950855450.30",
+                "AMT_PAYMENT": "89909234717.14"
+              }
+            }
+          },
+          "channel_events": {
+            "file": "channel_events.jsonl",
+            "file_sha256": "a24b5b583b9168ca2b4372f842d7cfeb79574ed5fe5bb9bf59420c167422b051",
+            "rows": 199599,
+            "orphan_sk_id_curr": 0
+          }
+        },
+        "pg": {
+          "run_id": "06df0838-b604-403e-bba7-433151cff192",
+          "job_name": "seed_source",
+          "status": "SUCCEEDED",
+          "exit_code": 0,
+          "rows_read": 1574341,
+          "rows_written": 1574341
+        },
+        "mssql_load": {
+          "application": {
+            "rows_written": 100000,
+            "elapsed_sec": 12.15
+          },
+          "bureau": {
+            "rows_written": 257086,
+            "elapsed_sec": 7.49
+          },
+          "previous_application": {
+            "rows_written": 190284,
+            "elapsed_sec": 11.72
+          },
+          "installments_payments": {
+            "rows_written": 827372,
+            "elapsed_sec": 14.82
+          }
+        },
+        "mssql_reconciliation": {
+          "application": {
+            "input_rows": 100000,
+            "loaded_rows": 100000,
+            "row_diff": 0,
+            "pk_unique_loaded": true,
+            "label_mismatch_rows": 0,
+            "amounts": {
+              "AMT_CREDIT": {
+                "input_sum": "701970899450.00",
+                "db_sum": "701970899450.00",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_ANNUITY": {
+                "input_sum": "43643678502.41",
+                "db_sum": "43643678502.41",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_INCOME_TOTAL": {
+                "input_sum": "171589800450.00",
+                "db_sum": "171589800450.00",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_GOODS_PRICE": {
+                "input_sum": "596330877145.05",
+                "db_sum": "596330877145.05",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              }
+            },
+            "invalid_target_or_credit_rows": 0
+          },
+          "bureau": {
+            "input_rows": 257086,
+            "loaded_rows": 257086,
+            "row_diff": 0,
+            "pk_unique_loaded": true,
+            "label_mismatch_rows": 0,
+            "amounts": {
+              "AMT_CREDIT_SUM": {
+                "input_sum": "263390144239.28",
+                "db_sum": "263390144239.28",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_CREDIT_SUM_DEBT": {
+                "input_sum": "69539398460.33",
+                "db_sum": "69539398460.33",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_CREDIT_SUM_LIMIT": {
+                "input_sum": "65695271609.99",
+                "db_sum": "65695271609.99",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_CREDIT_SUM_OVERDUE": {
+                "input_sum": "159560249.00",
+                "db_sum": "159560249.00",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_CREDIT_MAX_OVERDUE": {
+                "input_sum": "662108782.00",
+                "db_sum": "662108782.00",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_ANNUITY": {
+                "input_sum": "2990095506.00",
+                "db_sum": "2990095506.00",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              }
+            }
+          },
+          "previous_application": {
+            "input_rows": 190284,
+            "loaded_rows": 190284,
+            "row_diff": 0,
+            "pk_unique_loaded": true,
+            "label_mismatch_rows": 0,
+            "amounts": {
+              "AMT_ANNUITY": {
+                "input_sum": "16777067105.48",
+                "db_sum": "16777067105.48",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_APPLICATION": {
+                "input_sum": "290601626225.00",
+                "db_sum": "290601626225.00",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_CREDIT": {
+                "input_sum": "191070429285.00",
+                "db_sum": "191070429285.00",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_DOWN_PAYMENT": {
+                "input_sum": "23603803668.26",
+                "db_sum": "23603803668.26",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_GOODS_PRICE": {
+                "input_sum": "278978389216.00",
+                "db_sum": "278978389216.00",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              }
+            }
+          },
+          "installments_payments": {
+            "input_rows": 827372,
+            "loaded_rows": 827372,
+            "row_diff": 0,
+            "pk_unique_loaded": true,
+            "label_mismatch_rows": 0,
+            "amounts": {
+              "AMT_INSTALMENT": {
+                "input_sum": "102950855450.30",
+                "db_sum": "102950855450.30",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              },
+              "AMT_PAYMENT": {
+                "input_sum": "89909234717.14",
+                "db_sum": "89909234717.14",
+                "diff": "0.00",
+                "abs_diff": "0.00",
+                "match": true
+              }
+            }
+          }
+        },
+        "mongo_reconciliation": {
+          "database": "fin_channel",
+          "collection": "channel_events",
+          "input_docs": 199599,
+          "loaded_docs": 199599,
+          "row_diff": 0,
+          "distinct_event_ids": 199599,
+          "unique_index_name": "ux_channel_events_event_id",
+          "unique_index_ok": true,
+          "orphan_sk_id_curr": 0,
+          "label_mismatch_docs": 0,
+          "elapsed_sec": 5.91
+        },
+        "amount_reconciliation": {
+          "credit_amount": {
+            "table": "application",
+            "field": "AMT_CREDIT",
+            "input_sum": "701970899450.00",
+            "db_sum": "701970899450.00",
+            "diff": "0.00",
+            "abs_diff": "0.00",
+            "match": true
+          },
+          "repayment_amount": {
+            "table": "installments_payments",
+            "field": "AMT_PAYMENT",
+            "input_sum": "89909234717.14",
+            "db_sum": "89909234717.14",
+            "diff": "0.00",
+            "abs_diff": "0.00",
+            "match": true
+          }
+        },
+        "finished_at": "2026-12-28T12:28:52.403499+00:00",
+        "elapsed_sec": 74.33
+      }
+    }
+  },
+  "rerun_consistency": {
+    "row_counts_consistent": true,
+    "amount_sums_consistent": true,
+    "mongo_docs_consistent": true,
+    "pg_two_attempts_tracked": true,
+    "rows_by_table_run1": {
+      "application": 100000,
+      "bureau": 257086,
+      "previous_application": 190284,
+      "installments_payments": 827372
+    },
+    "rows_by_table_run2": {
+      "application": 100000,
+      "bureau": 257086,
+      "previous_application": 190284,
+      "installments_payments": 827372
+    },
+    "credit_amount_run1": {
+      "table": "application",
+      "field": "AMT_CREDIT",
+      "input_sum": "701970899450.00",
+      "db_sum": "701970899450.00",
+      "diff": "0.00",
+      "abs_diff": "0.00",
+      "match": true
+    },
+    "credit_amount_run2": {
+      "table": "application",
+      "field": "AMT_CREDIT",
+      "input_sum": "701970899450.00",
+      "db_sum": "701970899450.00",
+      "diff": "0.00",
+      "abs_diff": "0.00",
+      "match": true
+    },
+    "repayment_amount_run1": {
+      "table": "installments_payments",
+      "field": "AMT_PAYMENT",
+      "input_sum": "89909234717.14",
+      "db_sum": "89909234717.14",
+      "diff": "0.00",
+      "abs_diff": "0.00",
+      "match": true
+    },
+    "repayment_amount_run2": {
+      "table": "installments_payments",
+      "field": "AMT_PAYMENT",
+      "input_sum": "89909234717.14",
+      "db_sum": "89909234717.14",
+      "diff": "0.00",
+      "abs_diff": "0.00",
+      "match": true
+    }
+  },
+  "reconciliation_summary": {
+    "tables": {
+      "application": {
+        "input_rows": 100000,
+        "loaded_rows": 100000,
+        "row_diff": 0,
+        "all_amount_diffs_zero": true,
+        "amount_sums_db": {
+          "AMT_CREDIT": "701970899450.00",
+          "AMT_ANNUITY": "43643678502.41",
+          "AMT_INCOME_TOTAL": "171589800450.00",
+          "AMT_GOODS_PRICE": "596330877145.05"
+        }
+      },
+      "bureau": {
+        "input_rows": 257086,
+        "loaded_rows": 257086,
+        "row_diff": 0,
+        "all_amount_diffs_zero": true,
+        "amount_sums_db": {
+          "AMT_CREDIT_SUM": "263390144239.28",
+          "AMT_CREDIT_SUM_DEBT": "69539398460.33",
+          "AMT_CREDIT_SUM_LIMIT": "65695271609.99",
+          "AMT_CREDIT_SUM_OVERDUE": "159560249.00",
+          "AMT_CREDIT_MAX_OVERDUE": "662108782.00",
+          "AMT_ANNUITY": "2990095506.00"
+        }
+      },
+      "previous_application": {
+        "input_rows": 190284,
+        "loaded_rows": 190284,
+        "row_diff": 0,
+        "all_amount_diffs_zero": true,
+        "amount_sums_db": {
+          "AMT_ANNUITY": "16777067105.48",
+          "AMT_APPLICATION": "290601626225.00",
+          "AMT_CREDIT": "191070429285.00",
+          "AMT_DOWN_PAYMENT": "23603803668.26",
+          "AMT_GOODS_PRICE": "278978389216.00"
+        }
+      },
+      "installments_payments": {
+        "input_rows": 827372,
+        "loaded_rows": 827372,
+        "row_diff": 0,
+        "all_amount_diffs_zero": true,
+        "amount_sums_db": {
+          "AMT_INSTALMENT": "102950855450.30",
+          "AMT_PAYMENT": "89909234717.14"
+        }
+      }
+    },
+    "mongo": {
+      "database": "fin_channel",
+      "collection": "channel_events",
+      "input_docs": 199599,
+      "loaded_docs": 199599,
+      "row_diff": 0,
+      "distinct_event_ids": 199599,
+      "unique_index_name": "ux_channel_events_event_id",
+      "unique_index_ok": true,
+      "orphan_sk_id_curr": 0,
+      "label_mismatch_docs": 0
+    },
+    "pg": {
+      "run_id": "06df0838-b604-403e-bba7-433151cff192",
+      "job_name": "seed_source",
+      "status": "SUCCEEDED",
+      "exit_code": 0,
+      "rows_read": 1574341,
+      "rows_written": 1574341
+    },
+    "credit_amount": {
+      "table": "application",
+      "field": "AMT_CREDIT",
+      "input_sum": "701970899450.00",
+      "db_sum": "701970899450.00",
+      "diff": "0.00",
+      "abs_diff": "0.00",
+      "match": true
+    },
+    "repayment_amount": {
+      "table": "installments_payments",
+      "field": "AMT_PAYMENT",
+      "input_sum": "89909234717.14",
+      "db_sum": "89909234717.14",
+      "diff": "0.00",
+      "abs_diff": "0.00",
+      "match": true
+    }
+  },
+  "finished_at": "2026-12-28T12:28:52.736682+00:00",
+  "errors": [],
+  "passed": true
+}

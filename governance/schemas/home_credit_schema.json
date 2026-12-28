@@ -1,0 +1,1790 @@
+{
+  "schema_id": "finrisk.home_credit.schema.v1",
+  "version": "v1.0.0-T2",
+  "dataset": "Kaggle Home Credit Default Risk (application_train aliased as application)",
+  "data_origins": {
+    "KAGGLE_HOME_CREDIT": {
+      "evidence_label": "实测",
+      "mode": "real_kaggle_csv"
+    },
+    "SYNTHETIC_HOME_CREDIT_SEED42": {
+      "evidence_label": "模拟",
+      "mode": "deterministic_generator",
+      "seed": 42
+    }
+  },
+  "source_ownership": {
+    "fin-mssql": {
+      "database": "fin_core",
+      "schema": "core",
+      "tables": [
+        "application",
+        "bureau",
+        "previous_application",
+        "installments_payments"
+      ],
+      "note": "HLD 4.1/5.1 S0: 推荐 T3 将四张主表全部引导入 MSSQL，Mongo 存补充渠道事件"
+    },
+    "fin-mongo": {
+      "database": "fin_channel",
+      "collection": "channel_events",
+      "business_key": "event_id",
+      "unique_index": "ux_channel_events_event_id",
+      "join_key": "SK_ID_CURR",
+      "note": "HLD 4.1: 渠道行为/进件事件文档，文档主键 _id + 业务键 event_id；仿真事件一律标 模拟"
+    },
+    "fin-pg": {
+      "database": "fin_gov",
+      "schema": "public",
+      "ledger_table": "gov_etl_runs",
+      "whitelist_schema": "risk_mart",
+      "note": "PG 是治理账本与白名单汇总事实源；T2 仅写 gov_etl_runs(seed_source) 批次账本，不写白名单生产表"
+    }
+  },
+  "channel_events": {
+    "input_filename": "channel_events.jsonl",
+    "collection": "channel_events",
+    "business_key": "event_id",
+    "join_key": "SK_ID_CURR",
+    "fields": [
+      "event_id",
+      "SK_ID_CURR",
+      "batch_id",
+      "channel",
+      "event_type",
+      "status",
+      "event_day_offset",
+      "event_ts",
+      "device_type",
+      "prelim_score",
+      "data_origin",
+      "evidence_label"
+    ],
+    "enums": {
+      "channel": [
+        "APP",
+        "WEB",
+        "PARTNER",
+        "BRANCH",
+        "CALL_CENTER"
+      ],
+      "event_type": [
+        "APPLICATION_STARTED",
+        "DOC_UPLOAD",
+        "PRE_APPROVAL",
+        "APPLICATION_SUBMITTED"
+      ],
+      "status": [
+        "SUCCESS",
+        "PENDING",
+        "ABANDONED"
+      ]
+    }
+  },
+  "tables": {
+    "application": {
+      "csv_filename": "application.csv",
+      "kaggle_source_filename": "application_train.csv",
+      "primary_key": [
+        "SK_ID_CURR"
+      ],
+      "unique_keys": [
+        [
+          "SK_ID_CURR"
+        ]
+      ],
+      "foreign_keys": [],
+      "amount_fields": [
+        "AMT_CREDIT",
+        "AMT_ANNUITY",
+        "AMT_INCOME_TOTAL",
+        "AMT_GOODS_PRICE"
+      ],
+      "credit_amount_field": "AMT_CREDIT",
+      "columns": [
+        {
+          "name": "SK_ID_CURR",
+          "kaggle_dtype": "int64",
+          "sql_type": "BIGINT",
+          "nullable": false,
+          "unit": "id"
+        },
+        {
+          "name": "TARGET",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "target",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "NAME_CONTRACT_TYPE",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(32)",
+          "nullable": false,
+          "unit": "category",
+          "enum": [
+            "Cash loans",
+            "Revolving loans"
+          ]
+        },
+        {
+          "name": "CODE_GENDER",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(8)",
+          "nullable": false,
+          "unit": "category",
+          "enum": [
+            "M",
+            "F",
+            "XNA"
+          ]
+        },
+        {
+          "name": "FLAG_OWN_CAR",
+          "kaggle_dtype": "object",
+          "sql_type": "CHAR(1)",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            "Y",
+            "N"
+          ]
+        },
+        {
+          "name": "FLAG_OWN_REALTY",
+          "kaggle_dtype": "object",
+          "sql_type": "CHAR(1)",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            "Y",
+            "N"
+          ]
+        },
+        {
+          "name": "CNT_CHILDREN",
+          "kaggle_dtype": "int64",
+          "sql_type": "INT",
+          "nullable": false,
+          "unit": "count"
+        },
+        {
+          "name": "AMT_INCOME_TOTAL",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(18,2)",
+          "nullable": false,
+          "unit": "amount"
+        },
+        {
+          "name": "AMT_CREDIT",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(18,2)",
+          "nullable": false,
+          "unit": "amount"
+        },
+        {
+          "name": "AMT_ANNUITY",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(18,2)",
+          "nullable": true,
+          "unit": "amount"
+        },
+        {
+          "name": "AMT_GOODS_PRICE",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(18,2)",
+          "nullable": true,
+          "unit": "amount"
+        },
+        {
+          "name": "NAME_TYPE_SUITE",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(32)",
+          "nullable": true,
+          "unit": "category",
+          "enum": [
+            "Unaccompanied",
+            "Family",
+            "Spouse, partner",
+            "Children",
+            "Other_A",
+            "Other_B",
+            "Group of people"
+          ]
+        },
+        {
+          "name": "NAME_INCOME_TYPE",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(48)",
+          "nullable": false,
+          "unit": "category",
+          "enum": [
+            "Working",
+            "State servant",
+            "Commercial associate",
+            "Pensioner",
+            "Unemployed",
+            "Student",
+            "Businessman",
+            "Maternity leave"
+          ]
+        },
+        {
+          "name": "NAME_EDUCATION_TYPE",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(40)",
+          "nullable": false,
+          "unit": "category",
+          "enum": [
+            "Secondary / secondary special",
+            "Higher education",
+            "Incomplete higher",
+            "Lower secondary",
+            "Academic degree"
+          ]
+        },
+        {
+          "name": "NAME_FAMILY_STATUS",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(32)",
+          "nullable": false,
+          "unit": "category",
+          "enum": [
+            "Married",
+            "Single / not married",
+            "Civil marriage",
+            "Separated",
+            "Widow"
+          ]
+        },
+        {
+          "name": "NAME_HOUSING_TYPE",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(40)",
+          "nullable": false,
+          "unit": "category",
+          "enum": [
+            "House / apartment",
+            "With parents",
+            "Municipal apartment",
+            "Rented apartment",
+            "Office apartment",
+            "Co-op apartment"
+          ]
+        },
+        {
+          "name": "REGION_POPULATION_RELATIVE",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(9,6)",
+          "nullable": false,
+          "unit": "ratio"
+        },
+        {
+          "name": "DAYS_BIRTH",
+          "kaggle_dtype": "int64",
+          "sql_type": "INT",
+          "nullable": false,
+          "unit": "days"
+        },
+        {
+          "name": "DAYS_EMPLOYED",
+          "kaggle_dtype": "int64",
+          "sql_type": "INT",
+          "nullable": false,
+          "unit": "days"
+        },
+        {
+          "name": "DAYS_REGISTRATION",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(12,1)",
+          "nullable": false,
+          "unit": "days"
+        },
+        {
+          "name": "DAYS_ID_PUBLISH",
+          "kaggle_dtype": "int64",
+          "sql_type": "INT",
+          "nullable": false,
+          "unit": "days"
+        },
+        {
+          "name": "OWN_CAR_AGE",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(6,1)",
+          "nullable": true,
+          "unit": "days"
+        },
+        {
+          "name": "FLAG_MOBIL",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "FLAG_EMP_PHONE",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "FLAG_WORK_PHONE",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "FLAG_CONT_MOBILE",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "FLAG_PHONE",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "FLAG_EMAIL",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "OCCUPATION_TYPE",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(40)",
+          "nullable": true,
+          "unit": "category"
+        },
+        {
+          "name": "CNT_FAM_MEMBERS",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(6,1)",
+          "nullable": true,
+          "unit": "count"
+        },
+        {
+          "name": "REGION_RATING_CLIENT",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "code",
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "REGION_RATING_CLIENT_W_CITY",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "code",
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "WEEKDAY_APPR_PROCESS_START",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(12)",
+          "nullable": false,
+          "unit": "category",
+          "enum": [
+            "MONDAY",
+            "TUESDAY",
+            "WEDNESDAY",
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY",
+            "SUNDAY"
+          ]
+        },
+        {
+          "name": "HOUR_APPR_PROCESS_START",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "code"
+        },
+        {
+          "name": "REG_REGION_NOT_LIVE_REGION",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "REG_REGION_NOT_WORK_REGION",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "LIVE_REGION_NOT_WORK_REGION",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "REG_CITY_NOT_LIVE_CITY",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "REG_CITY_NOT_WORK_CITY",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "LIVE_CITY_NOT_WORK_CITY",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "ORGANIZATION_TYPE",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(48)",
+          "nullable": false,
+          "unit": "category"
+        },
+        {
+          "name": "EXT_SOURCE_1",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "score"
+        },
+        {
+          "name": "EXT_SOURCE_2",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "score"
+        },
+        {
+          "name": "EXT_SOURCE_3",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "score"
+        },
+        {
+          "name": "APARTMENTS_AVG",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "APARTMENTS_MODE",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "APARTMENTS_MEDI",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "BASEMENTAREA_AVG",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "BASEMENTAREA_MODE",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "BASEMENTAREA_MEDI",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "YEARS_BEGINEXPLUATATION_AVG",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "YEARS_BEGINEXPLUATATION_MODE",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "YEARS_BEGINEXPLUATATION_MEDI",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "YEARS_BUILD_AVG",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "YEARS_BUILD_MODE",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "YEARS_BUILD_MEDI",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "COMMONAREA_AVG",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "COMMONAREA_MODE",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "COMMONAREA_MEDI",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "ELEVATORS_AVG",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "ELEVATORS_MODE",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "ELEVATORS_MEDI",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "ENTRANCES_AVG",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "ENTRANCES_MODE",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "ENTRANCES_MEDI",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "FLOORSMAX_AVG",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "FLOORSMAX_MODE",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "FLOORSMAX_MEDI",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "FLOORSMIN_AVG",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "FLOORSMIN_MODE",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "FLOORSMIN_MEDI",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "LANDAREA_AVG",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "LANDAREA_MODE",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "LANDAREA_MEDI",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "LIVINGAPARTMENTS_AVG",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "LIVINGAPARTMENTS_MODE",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "LIVINGAPARTMENTS_MEDI",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "LIVINGAREA_AVG",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "LIVINGAREA_MODE",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "LIVINGAREA_MEDI",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "NONLIVINGAPARTMENTS_AVG",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "NONLIVINGAPARTMENTS_MODE",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "NONLIVINGAPARTMENTS_MEDI",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "NONLIVINGAREA_AVG",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "NONLIVINGAREA_MODE",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "NONLIVINGAREA_MEDI",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "FONDKAPREMONT_MODE",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(48)",
+          "nullable": true,
+          "unit": "category"
+        },
+        {
+          "name": "HOUSETYPE_MODE",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(48)",
+          "nullable": true,
+          "unit": "category"
+        },
+        {
+          "name": "TOTALAREA_MODE",
+          "kaggle_dtype": "float64",
+          "sql_type": "FLOAT",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "WALLSMATERIAL_MODE",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(48)",
+          "nullable": true,
+          "unit": "category"
+        },
+        {
+          "name": "EMERGENCYSTATE_MODE",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "unit": "category"
+        },
+        {
+          "name": "OBS_30_CNT_SOCIAL_CIRCLE",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(8,1)",
+          "nullable": true,
+          "unit": "count"
+        },
+        {
+          "name": "DEF_30_CNT_SOCIAL_CIRCLE",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(8,1)",
+          "nullable": true,
+          "unit": "count"
+        },
+        {
+          "name": "OBS_60_CNT_SOCIAL_CIRCLE",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(8,1)",
+          "nullable": true,
+          "unit": "count"
+        },
+        {
+          "name": "DEF_60_CNT_SOCIAL_CIRCLE",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(8,1)",
+          "nullable": true,
+          "unit": "count"
+        },
+        {
+          "name": "DAYS_LAST_PHONE_CHANGE",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(12,1)",
+          "nullable": true,
+          "unit": "days"
+        },
+        {
+          "name": "FLAG_DOCUMENT_2",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "FLAG_DOCUMENT_3",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "FLAG_DOCUMENT_4",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "FLAG_DOCUMENT_5",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "FLAG_DOCUMENT_6",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "FLAG_DOCUMENT_7",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "FLAG_DOCUMENT_8",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "FLAG_DOCUMENT_9",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "FLAG_DOCUMENT_10",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "FLAG_DOCUMENT_11",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "FLAG_DOCUMENT_12",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "FLAG_DOCUMENT_13",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "FLAG_DOCUMENT_14",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "FLAG_DOCUMENT_15",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "FLAG_DOCUMENT_16",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "FLAG_DOCUMENT_17",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "FLAG_DOCUMENT_18",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "FLAG_DOCUMENT_19",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "FLAG_DOCUMENT_20",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "FLAG_DOCUMENT_21",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "AMT_REQ_CREDIT_BUREAU_HOUR",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(8,1)",
+          "nullable": true,
+          "unit": "count"
+        },
+        {
+          "name": "AMT_REQ_CREDIT_BUREAU_DAY",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(8,1)",
+          "nullable": true,
+          "unit": "count"
+        },
+        {
+          "name": "AMT_REQ_CREDIT_BUREAU_WEEK",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(8,1)",
+          "nullable": true,
+          "unit": "count"
+        },
+        {
+          "name": "AMT_REQ_CREDIT_BUREAU_MON",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(8,1)",
+          "nullable": true,
+          "unit": "count"
+        },
+        {
+          "name": "AMT_REQ_CREDIT_BUREAU_QRT",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(8,1)",
+          "nullable": true,
+          "unit": "count"
+        },
+        {
+          "name": "AMT_REQ_CREDIT_BUREAU_YEAR",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(8,1)",
+          "nullable": true,
+          "unit": "count"
+        }
+      ]
+    },
+    "bureau": {
+      "csv_filename": "bureau.csv",
+      "kaggle_source_filename": "bureau.csv",
+      "primary_key": [
+        "SK_ID_BUREAU"
+      ],
+      "unique_keys": [
+        [
+          "SK_ID_BUREAU"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "SK_ID_CURR"
+          ],
+          "references_table": "application",
+          "references_columns": [
+            "SK_ID_CURR"
+          ]
+        }
+      ],
+      "amount_fields": [
+        "AMT_CREDIT_SUM",
+        "AMT_CREDIT_SUM_DEBT",
+        "AMT_CREDIT_SUM_LIMIT",
+        "AMT_CREDIT_SUM_OVERDUE",
+        "AMT_CREDIT_MAX_OVERDUE",
+        "AMT_ANNUITY"
+      ],
+      "columns": [
+        {
+          "name": "SK_ID_CURR",
+          "kaggle_dtype": "int64",
+          "sql_type": "BIGINT",
+          "nullable": false,
+          "unit": "id"
+        },
+        {
+          "name": "SK_ID_BUREAU",
+          "kaggle_dtype": "int64",
+          "sql_type": "BIGINT",
+          "nullable": false,
+          "unit": "id"
+        },
+        {
+          "name": "CREDIT_ACTIVE",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "unit": "category",
+          "enum": [
+            "Active",
+            "Closed",
+            "Sold",
+            "Bad debt"
+          ]
+        },
+        {
+          "name": "CREDIT_CURRENCY",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "unit": "category",
+          "enum": [
+            "currency 1",
+            "currency 2",
+            "currency 3",
+            "currency 4"
+          ]
+        },
+        {
+          "name": "DAYS_CREDIT",
+          "kaggle_dtype": "int64",
+          "sql_type": "INT",
+          "nullable": false,
+          "unit": "days"
+        },
+        {
+          "name": "CREDIT_DAY_OVERDUE",
+          "kaggle_dtype": "int64",
+          "sql_type": "INT",
+          "nullable": false,
+          "unit": "days"
+        },
+        {
+          "name": "DAYS_CREDIT_ENDDATE",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(12,1)",
+          "nullable": true,
+          "unit": "days"
+        },
+        {
+          "name": "DAYS_ENDDATE_FACT",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(12,1)",
+          "nullable": true,
+          "unit": "days"
+        },
+        {
+          "name": "AMT_CREDIT_MAX_OVERDUE",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(18,2)",
+          "nullable": true,
+          "unit": "amount"
+        },
+        {
+          "name": "CNT_CREDIT_PROLONG",
+          "kaggle_dtype": "int64",
+          "sql_type": "INT",
+          "nullable": false,
+          "unit": "count"
+        },
+        {
+          "name": "AMT_CREDIT_SUM",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(18,2)",
+          "nullable": true,
+          "unit": "amount"
+        },
+        {
+          "name": "AMT_CREDIT_SUM_DEBT",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(18,2)",
+          "nullable": true,
+          "unit": "amount"
+        },
+        {
+          "name": "AMT_CREDIT_SUM_LIMIT",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(18,2)",
+          "nullable": true,
+          "unit": "amount"
+        },
+        {
+          "name": "AMT_CREDIT_SUM_OVERDUE",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(18,2)",
+          "nullable": true,
+          "unit": "amount"
+        },
+        {
+          "name": "CREDIT_TYPE",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(48)",
+          "nullable": false,
+          "unit": "category",
+          "enum": [
+            "Consumer credit",
+            "Credit card",
+            "Car loan",
+            "Mortgage",
+            "Microloan",
+            "Loan for business development",
+            "Another type of loan",
+            "Loan for working capital replenishment",
+            "Cash loan (non-earmarked)",
+            "Real estate loan",
+            "Unknown type of loan",
+            "Loan for the purchase of equipment",
+            "Loan for the purchase of a car"
+          ]
+        },
+        {
+          "name": "DAYS_CREDIT_UPDATE",
+          "kaggle_dtype": "int64",
+          "sql_type": "INT",
+          "nullable": false,
+          "unit": "days"
+        },
+        {
+          "name": "AMT_ANNUITY",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(18,2)",
+          "nullable": true,
+          "unit": "amount"
+        }
+      ]
+    },
+    "previous_application": {
+      "csv_filename": "previous_application.csv",
+      "kaggle_source_filename": "previous_application.csv",
+      "primary_key": [
+        "SK_ID_PREV"
+      ],
+      "unique_keys": [
+        [
+          "SK_ID_PREV"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "SK_ID_CURR"
+          ],
+          "references_table": "application",
+          "references_columns": [
+            "SK_ID_CURR"
+          ]
+        }
+      ],
+      "amount_fields": [
+        "AMT_ANNUITY",
+        "AMT_APPLICATION",
+        "AMT_CREDIT",
+        "AMT_DOWN_PAYMENT",
+        "AMT_GOODS_PRICE"
+      ],
+      "columns": [
+        {
+          "name": "SK_ID_PREV",
+          "kaggle_dtype": "int64",
+          "sql_type": "BIGINT",
+          "nullable": false,
+          "unit": "id"
+        },
+        {
+          "name": "SK_ID_CURR",
+          "kaggle_dtype": "int64",
+          "sql_type": "BIGINT",
+          "nullable": false,
+          "unit": "id"
+        },
+        {
+          "name": "NAME_CONTRACT_TYPE",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(32)",
+          "nullable": false,
+          "unit": "category",
+          "enum": [
+            "Cash loans",
+            "Consumer loans",
+            "Revolving loans"
+          ]
+        },
+        {
+          "name": "AMT_ANNUITY",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(18,2)",
+          "nullable": true,
+          "unit": "amount"
+        },
+        {
+          "name": "AMT_APPLICATION",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(18,2)",
+          "nullable": false,
+          "unit": "amount"
+        },
+        {
+          "name": "AMT_CREDIT",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(18,2)",
+          "nullable": true,
+          "unit": "amount"
+        },
+        {
+          "name": "AMT_DOWN_PAYMENT",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(18,2)",
+          "nullable": true,
+          "unit": "amount"
+        },
+        {
+          "name": "AMT_GOODS_PRICE",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(18,2)",
+          "nullable": true,
+          "unit": "amount"
+        },
+        {
+          "name": "WEEKDAY_APPR_PROCESS_START",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(12)",
+          "nullable": false,
+          "unit": "category",
+          "enum": [
+            "MONDAY",
+            "TUESDAY",
+            "WEDNESDAY",
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY",
+            "SUNDAY"
+          ]
+        },
+        {
+          "name": "HOUR_APPR_PROCESS_START",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "code"
+        },
+        {
+          "name": "FLAG_LAST_APPL_PER_CONTRACT",
+          "kaggle_dtype": "object",
+          "sql_type": "CHAR(1)",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            "Y",
+            "N"
+          ]
+        },
+        {
+          "name": "NFLAG_LAST_APPL_IN_DAY",
+          "kaggle_dtype": "int64",
+          "sql_type": "TINYINT",
+          "nullable": false,
+          "unit": "flag",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "RATE_DOWN_PAYMENT",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(12,6)",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "RATE_INTEREST_PRIMARY",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(12,6)",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "RATE_INTEREST_PRIVILEGED",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(12,6)",
+          "nullable": true,
+          "unit": "ratio"
+        },
+        {
+          "name": "NAME_CASH_LOAN_PURPOSE",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(64)",
+          "nullable": true,
+          "unit": "category"
+        },
+        {
+          "name": "NAME_CONTRACT_STATUS",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "unit": "category",
+          "enum": [
+            "Approved",
+            "Refused",
+            "Canceled",
+            "Unused offer"
+          ]
+        },
+        {
+          "name": "DAYS_DECISION",
+          "kaggle_dtype": "int64",
+          "sql_type": "INT",
+          "nullable": false,
+          "unit": "days"
+        },
+        {
+          "name": "NAME_PAYMENT_TYPE",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(48)",
+          "nullable": false,
+          "unit": "category"
+        },
+        {
+          "name": "CODE_REJECT_REASON",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "unit": "category"
+        },
+        {
+          "name": "NAME_TYPE_SUITE",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(32)",
+          "nullable": true,
+          "unit": "category"
+        },
+        {
+          "name": "NAME_CLIENT_TYPE",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "unit": "category",
+          "enum": [
+            "New",
+            "Repeater",
+            "Refreshed"
+          ]
+        },
+        {
+          "name": "NAME_GOODS_CATEGORY",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(48)",
+          "nullable": true,
+          "unit": "category"
+        },
+        {
+          "name": "NAME_PORTFOLIO",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "unit": "category",
+          "enum": [
+            "POS",
+            "Cash",
+            "Cards",
+            "XNA"
+          ]
+        },
+        {
+          "name": "NAME_PRODUCT_TYPE",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "unit": "category",
+          "enum": [
+            "x-sell",
+            "walk-in",
+            "XNA"
+          ]
+        },
+        {
+          "name": "CHANNEL_TYPE",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(48)",
+          "nullable": true,
+          "unit": "category"
+        },
+        {
+          "name": "SELLERPLACE_AREA",
+          "kaggle_dtype": "int64",
+          "sql_type": "INT",
+          "nullable": false,
+          "unit": "code"
+        },
+        {
+          "name": "NAME_SELLER_INDUSTRY",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(48)",
+          "nullable": true,
+          "unit": "category"
+        },
+        {
+          "name": "CNT_PAYMENT",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(8,1)",
+          "nullable": true,
+          "unit": "count"
+        },
+        {
+          "name": "NAME_YIELD_GROUP",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "unit": "category",
+          "enum": [
+            "low_normal",
+            "middle",
+            "high",
+            "XNA"
+          ]
+        },
+        {
+          "name": "PRODUCT_COMBINATION",
+          "kaggle_dtype": "object",
+          "sql_type": "VARCHAR(48)",
+          "nullable": true,
+          "unit": "category"
+        },
+        {
+          "name": "DAYS_FIRST_DRAWING",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(12,1)",
+          "nullable": true,
+          "unit": "days"
+        },
+        {
+          "name": "DAYS_FIRST_DUE",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(12,1)",
+          "nullable": true,
+          "unit": "days"
+        },
+        {
+          "name": "DAYS_LAST_DUE_1ST_VERSION",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(12,1)",
+          "nullable": true,
+          "unit": "days"
+        },
+        {
+          "name": "DAYS_LAST_DUE",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(12,1)",
+          "nullable": true,
+          "unit": "days"
+        },
+        {
+          "name": "DAYS_TERMINATION",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(12,1)",
+          "nullable": true,
+          "unit": "days"
+        },
+        {
+          "name": "NFLAG_INSURED_ON_APPROVAL",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(8,1)",
+          "nullable": true,
+          "unit": "flag"
+        }
+      ]
+    },
+    "installments_payments": {
+      "csv_filename": "installments_payments.csv",
+      "kaggle_source_filename": "installments_payments.csv",
+      "primary_key": [
+        "SK_ID_PREV",
+        "NUM_INSTALMENT_NUMBER",
+        "NUM_INSTALMENT_VERSION"
+      ],
+      "unique_keys": [
+        [
+          "SK_ID_PREV",
+          "NUM_INSTALMENT_NUMBER",
+          "NUM_INSTALMENT_VERSION"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "SK_ID_CURR"
+          ],
+          "references_table": "application",
+          "references_columns": [
+            "SK_ID_CURR"
+          ]
+        },
+        {
+          "columns": [
+            "SK_ID_PREV"
+          ],
+          "references_table": "previous_application",
+          "references_columns": [
+            "SK_ID_PREV"
+          ]
+        }
+      ],
+      "amount_fields": [
+        "AMT_INSTALMENT",
+        "AMT_PAYMENT"
+      ],
+      "repayment_amount_field": "AMT_PAYMENT",
+      "columns": [
+        {
+          "name": "SK_ID_PREV",
+          "kaggle_dtype": "int64",
+          "sql_type": "BIGINT",
+          "nullable": false,
+          "unit": "id"
+        },
+        {
+          "name": "SK_ID_CURR",
+          "kaggle_dtype": "int64",
+          "sql_type": "BIGINT",
+          "nullable": false,
+          "unit": "id"
+        },
+        {
+          "name": "NUM_INSTALMENT_VERSION",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(8,1)",
+          "nullable": false,
+          "unit": "code"
+        },
+        {
+          "name": "NUM_INSTALMENT_NUMBER",
+          "kaggle_dtype": "int64",
+          "sql_type": "INT",
+          "nullable": false,
+          "unit": "count"
+        },
+        {
+          "name": "DAYS_INSTALMENT",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(12,1)",
+          "nullable": false,
+          "unit": "days"
+        },
+        {
+          "name": "DAYS_ENTRY_PAYMENT",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(12,1)",
+          "nullable": true,
+          "unit": "days"
+        },
+        {
+          "name": "AMT_INSTALMENT",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(18,2)",
+          "nullable": true,
+          "unit": "amount"
+        },
+        {
+          "name": "AMT_PAYMENT",
+          "kaggle_dtype": "float64",
+          "sql_type": "DECIMAL(18,2)",
+          "nullable": true,
+          "unit": "amount"
+        }
+      ]
+    }
+  }
+}
