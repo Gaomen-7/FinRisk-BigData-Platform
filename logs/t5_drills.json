@@ -1,0 +1,1740 @@
+{
+  "result_version": "t5-drills-v1",
+  "batch_id": "T2-20261228-SEED42",
+  "stat_date": "2026-12-28",
+  "drill_count": 14,
+  "all_ok": true,
+  "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+  "evidence_label": "模拟",
+  "generated_at": "2026-12-28T15:31:15.033223+00:00",
+  "duration_sec": 225.987,
+  "drills": [
+    {
+      "name": "COM-ROW-MISMATCH",
+      "desc": "landing source manifest expected rows mismatch ODS physical rows",
+      "kind": "com_row_mismatch",
+      "expected_rule_id": "GOV-COM-001",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "ok": true,
+      "matched_expected_rule": true,
+      "drill_ledger_batch_id": "DRILL-COM-ROW-MISMATCH-20261228",
+      "staging_schema": "risk_staging_drill_com_row_mismatch",
+      "sandbox_warehouse_root": "/warehouse_hdfs/drill_sandbox/t5_drills/com_row_mismatch/warehouse",
+      "run_tag": "DR_COM_ROW_MISMATCH",
+      "quality_status": "BLOCKED",
+      "failed_rule_ids": [
+        "GOV-COM-001",
+        "GOV-CON-002"
+      ],
+      "failed_p0_rule_ids": [
+        "GOV-COM-001",
+        "GOV-CON-002"
+      ],
+      "failed_p1_rule_ids": [],
+      "expected_rule_observed": {
+        "passed": false,
+        "observed_value": {
+          "tables": {
+            "application": {
+              "expected_rows": 100001,
+              "ods_rows": 100000,
+              "diff": -1
+            },
+            "bureau": {
+              "expected_rows": 257086,
+              "ods_rows": 257086,
+              "diff": 0
+            },
+            "previous_application": {
+              "expected_rows": 190284,
+              "ods_rows": 190284,
+              "diff": 0
+            },
+            "installments_payments": {
+              "expected_rows": 827372,
+              "ods_rows": 827372,
+              "diff": 0
+            }
+          },
+          "violations": 1
+        },
+        "threshold": "od_source_row_diff=0; all four tables non-empty for main batch",
+        "sample_evidence_hash": "de1b520b8259617e63e9a7d756908817af076396a2d999f8e6c80360b4c5d6cd"
+      },
+      "pipeline_status": "QUALITY_BLOCKED",
+      "ledger_rows": [
+        {
+          "run_id": "361e1559-35a2-4812-b081-ddc85356663d",
+          "job_name": "run_pipeline_drill",
+          "status": "QUALITY_BLOCKED",
+          "exit_code": 2,
+          "quality_status": "BLOCKED",
+          "failed_rule_ids": [
+            "GOV-COM-001",
+            "GOV-CON-002"
+          ],
+          "error_summary": "QUALITY_BLOCKED failed_rule_ids=[\"GOV-COM-001\", \"GOV-CON-002\"]"
+        },
+        {
+          "run_id": "13f00ff3-3d3d-44e7-8d86-cb575aeaa8cf",
+          "job_name": "quality_gate_drill",
+          "status": "QUALITY_BLOCKED",
+          "exit_code": 2,
+          "quality_status": "BLOCKED",
+          "failed_rule_ids": [
+            "GOV-COM-001",
+            "GOV-CON-002"
+          ],
+          "error_summary": "QUALITY_BLOCKED failed_rule_ids=GOV-COM-001,GOV-CON-002"
+        }
+      ],
+      "quality_results_rows": 24,
+      "publish_journal_rows_for_drill": 0,
+      "publish_ledger_rows_for_drill": 0,
+      "mart_before": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_after": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_unchanged": true,
+      "prepare": {
+        "mutation": "sandbox landing manifest application rows 100000 -> 100001",
+        "hardlinked_files": 42
+      },
+      "stderr_tail": [
+        "[GOV] GOV-TIM-004 P0 PASS dim=TIMELINESS",
+        "[GOV] GOV-SEC-001 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-002 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-003 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-004 P0 PASS dim=COMPLIANCE"
+      ],
+      "duration_sec": 16.504
+    },
+    {
+      "name": "DUP-PK",
+      "desc": "DWD application duplicate primary key row",
+      "kind": "dup_pk",
+      "expected_rule_id": "GOV-UNQ-001",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "ok": true,
+      "matched_expected_rule": true,
+      "drill_ledger_batch_id": "DRILL-DUP-PK-20261228",
+      "staging_schema": "risk_staging_drill_dup_pk",
+      "sandbox_warehouse_root": "/warehouse_hdfs/drill_sandbox/t5_drills/dup_pk/warehouse",
+      "run_tag": "DR_DUP_PK",
+      "quality_status": "BLOCKED",
+      "failed_rule_ids": [
+        "GOV-UNQ-001",
+        "GOV-CON-002",
+        "GOV-CON-003"
+      ],
+      "failed_p0_rule_ids": [
+        "GOV-UNQ-001",
+        "GOV-CON-002",
+        "GOV-CON-003"
+      ],
+      "failed_p1_rule_ids": [],
+      "expected_rule_observed": {
+        "passed": false,
+        "observed_value": {
+          "table": "dwd_application",
+          "rows": 100001,
+          "distinct_keys": 100000,
+          "duplicate_groups": 1,
+          "duplicate_rows": 1
+        },
+        "threshold": "duplicate_groups=0",
+        "sample_evidence_hash": "c12685ef70d2eec21cd9c3e20bd2a1e581a77988e195eb370bd18f320760b90b"
+      },
+      "pipeline_status": "QUALITY_BLOCKED",
+      "ledger_rows": [
+        {
+          "run_id": "ef321a10-8226-4d09-bd71-f95eb4cf5a75",
+          "job_name": "run_pipeline_drill",
+          "status": "QUALITY_BLOCKED",
+          "exit_code": 2,
+          "quality_status": "BLOCKED",
+          "failed_rule_ids": [
+            "GOV-UNQ-001",
+            "GOV-CON-002",
+            "GOV-CON-003"
+          ],
+          "error_summary": "QUALITY_BLOCKED failed_rule_ids=[\"GOV-UNQ-001\", \"GOV-CON-002\", \"GOV-CON-003\"]"
+        },
+        {
+          "run_id": "43ef1c3f-2e09-4b8c-844a-e1d9477bf7d8",
+          "job_name": "quality_gate_drill",
+          "status": "QUALITY_BLOCKED",
+          "exit_code": 2,
+          "quality_status": "BLOCKED",
+          "failed_rule_ids": [
+            "GOV-UNQ-001",
+            "GOV-CON-002",
+            "GOV-CON-003"
+          ],
+          "error_summary": "QUALITY_BLOCKED failed_rule_ids=GOV-UNQ-001,GOV-CON-002,GOV-CON-003"
+        }
+      ],
+      "quality_results_rows": 24,
+      "publish_journal_rows_for_drill": 0,
+      "publish_ledger_rows_for_drill": 0,
+      "mart_before": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_after": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_unchanged": true,
+      "prepare": {
+        "mutation": "rewrote sandbox dwd_application: rows=100001, file=part-00000-df32b2fd-5943-4a03-b7a2-9932fa208a14-c000.snappy.parquet",
+        "hardlinked_files": 42
+      },
+      "stderr_tail": [
+        "[GOV] GOV-TIM-004 P0 PASS dim=TIMELINESS",
+        "[GOV] GOV-SEC-001 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-002 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-003 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-004 P0 PASS dim=COMPLIANCE"
+      ],
+      "duration_sec": 17.754
+    },
+    {
+      "name": "ORPHAN",
+      "desc": "DWD bureau orphan SK_ID_CURR not in application",
+      "kind": "orphan",
+      "expected_rule_id": "GOV-CON-001",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "ok": true,
+      "matched_expected_rule": true,
+      "drill_ledger_batch_id": "DRILL-ORPHAN-20261228",
+      "staging_schema": "risk_staging_drill_orphan",
+      "sandbox_warehouse_root": "/warehouse_hdfs/drill_sandbox/t5_drills/orphan/warehouse",
+      "run_tag": "DR_ORPHAN",
+      "quality_status": "BLOCKED",
+      "failed_rule_ids": [
+        "GOV-CON-001"
+      ],
+      "failed_p0_rule_ids": [
+        "GOV-CON-001"
+      ],
+      "failed_p1_rule_ids": [],
+      "expected_rule_observed": {
+        "passed": false,
+        "observed_value": {
+          "orphans": {
+            "bureau_to_application": 1,
+            "previous_to_application": 0,
+            "installments_to_application": 0,
+            "installments_to_previous": 0
+          },
+          "unexplained_orphans": 1,
+          "declared_exclusions": 0
+        },
+        "threshold": "unexplained_orphans=0",
+        "sample_evidence_hash": "031d3263b6f153159bfee1cbc617cf9f6069cfae86f98c1767567441734e33cb"
+      },
+      "pipeline_status": "QUALITY_BLOCKED",
+      "ledger_rows": [
+        {
+          "run_id": "cda39a52-94ad-4cc1-a692-46b17c9e6603",
+          "job_name": "run_pipeline_drill",
+          "status": "QUALITY_BLOCKED",
+          "exit_code": 2,
+          "quality_status": "BLOCKED",
+          "failed_rule_ids": [
+            "GOV-CON-001"
+          ],
+          "error_summary": "QUALITY_BLOCKED failed_rule_ids=[\"GOV-CON-001\"]"
+        },
+        {
+          "run_id": "380be7b0-1e55-4372-86e1-d2a832310eef",
+          "job_name": "quality_gate_drill",
+          "status": "QUALITY_BLOCKED",
+          "exit_code": 2,
+          "quality_status": "BLOCKED",
+          "failed_rule_ids": [
+            "GOV-CON-001"
+          ],
+          "error_summary": "QUALITY_BLOCKED failed_rule_ids=GOV-CON-001"
+        }
+      ],
+      "quality_results_rows": 24,
+      "publish_journal_rows_for_drill": 0,
+      "publish_ledger_rows_for_drill": 0,
+      "mart_before": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_after": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_unchanged": true,
+      "prepare": {
+        "mutation": "rewrote sandbox dwd_bureau: rows=257086, file=part-00000-f320b408-055b-4582-876f-868a10841d04-c000.snappy.parquet",
+        "hardlinked_files": 42
+      },
+      "stderr_tail": [
+        "[GOV] GOV-TIM-004 P0 PASS dim=TIMELINESS",
+        "[GOV] GOV-SEC-001 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-002 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-003 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-004 P0 PASS dim=COMPLIANCE"
+      ],
+      "duration_sec": 17.815
+    },
+    {
+      "name": "AMT-TAMPER",
+      "desc": "staging recon target_amt tampered (reconciliation imbalance)",
+      "kind": "amt_tamper",
+      "expected_rule_id": "GOV-CON-003",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "ok": true,
+      "matched_expected_rule": true,
+      "drill_ledger_batch_id": "DRILL-AMT-TAMPER-20261228",
+      "staging_schema": "risk_staging_drill_amt_tamper",
+      "sandbox_warehouse_root": "/warehouse_hdfs/drill_sandbox/t5_drills/amt_tamper/warehouse",
+      "run_tag": "DR_AMT_TAMPER",
+      "quality_status": "BLOCKED",
+      "failed_rule_ids": [
+        "GOV-CON-003",
+        "GOV-CON-004"
+      ],
+      "failed_p0_rule_ids": [
+        "GOV-CON-003",
+        "GOV-CON-004"
+      ],
+      "failed_p1_rule_ids": [],
+      "expected_rule_observed": {
+        "passed": false,
+        "observed_value": {
+          "source_amt_sum": "701970899450.00",
+          "ods_amt_sum": "701970899450.00",
+          "dwd_amt_sum": "701970899450.00",
+          "ads_target_amt": "701970898450.00",
+          "ads_amt_diff_field": "1000.00",
+          "diffs": {
+            "ods_minus_source": "0.00",
+            "dwd_minus_source": "0.00",
+            "ads_minus_source": "1000.00",
+            "ads_self_amt_diff": "1000.00"
+          },
+          "tolerance_abs": "0.01",
+          "relative_tolerance_reference": "701970.89945000",
+          "violated_layers": [
+            "ads_minus_source",
+            "ads_self_amt_diff"
+          ]
+        },
+        "threshold": "amt_diff_abs<=0.01 (main application without dedup exclusion); general doc floor max(0.01, 1e-6*source_amt)",
+        "sample_evidence_hash": "a188a7aef85f66628d911a852a32e654b252f75d9ad524a7e69379137ab23066"
+      },
+      "pipeline_status": "QUALITY_BLOCKED",
+      "ledger_rows": [
+        {
+          "run_id": "41ca96b9-8a18-43be-bb02-b90c6e4dc192",
+          "job_name": "run_pipeline_drill",
+          "status": "QUALITY_BLOCKED",
+          "exit_code": 2,
+          "quality_status": "BLOCKED",
+          "failed_rule_ids": [
+            "GOV-CON-003",
+            "GOV-CON-004"
+          ],
+          "error_summary": "QUALITY_BLOCKED failed_rule_ids=[\"GOV-CON-003\", \"GOV-CON-004\"]"
+        },
+        {
+          "run_id": "676372e7-4fe3-4535-b4be-36258b63ea6a",
+          "job_name": "quality_gate_drill",
+          "status": "QUALITY_BLOCKED",
+          "exit_code": 2,
+          "quality_status": "BLOCKED",
+          "failed_rule_ids": [
+            "GOV-CON-003",
+            "GOV-CON-004"
+          ],
+          "error_summary": "QUALITY_BLOCKED failed_rule_ids=GOV-CON-003,GOV-CON-004"
+        }
+      ],
+      "quality_results_rows": 24,
+      "publish_journal_rows_for_drill": 0,
+      "publish_ledger_rows_for_drill": 0,
+      "mart_before": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_after": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_unchanged": true,
+      "prepare": {
+        "mutation": "recon stg tampered target_amt by -1000.00 on 1 row(s)",
+        "hardlinked_files": 42
+      },
+      "stderr_tail": [
+        "[GOV] GOV-TIM-004 P0 PASS dim=TIMELINESS",
+        "[GOV] GOV-SEC-001 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-002 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-003 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-004 P0 PASS dim=COMPLIANCE"
+      ],
+      "duration_sec": 16.639
+    },
+    {
+      "name": "SENTINEL-LEAK",
+      "desc": "sentinel 365243 leaked into DWD clean_days_employed",
+      "kind": "sentinel_leak",
+      "expected_rule_id": "GOV-ACC-003",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "ok": true,
+      "matched_expected_rule": true,
+      "drill_ledger_batch_id": "DRILL-SENTINEL-LEAK-20261228",
+      "staging_schema": "risk_staging_drill_sentinel_leak",
+      "sandbox_warehouse_root": "/warehouse_hdfs/drill_sandbox/t5_drills/sentinel_leak/warehouse",
+      "run_tag": "DR_SENTINEL_LEAK",
+      "quality_status": "BLOCKED",
+      "failed_rule_ids": [
+        "GOV-ACC-003"
+      ],
+      "failed_p0_rule_ids": [
+        "GOV-ACC-003"
+      ],
+      "failed_p1_rule_ids": [],
+      "expected_rule_observed": {
+        "passed": false,
+        "observed_value": {
+          "age_invalid_rows": 0,
+          "sentinel_rows_ods": 18005,
+          "dwd_sentinel_flag_rows": 18005,
+          "sentinel_leak_rows": 1,
+          "non_sentinel_positive_days_employed": 0,
+          "dwd_non_sentinel_clean_out_of_range": 1,
+          "ods_keys_missing_in_dwd": 0,
+          "violations": 2
+        },
+        "threshold": "age in [-36525,-6570]; sentinel 365243 cleaned to NULL with flag=1; violations=0",
+        "sample_evidence_hash": "a9544080619f9e88b5a48852b9725e45c033ba4474dc1818356ddd19b024b876"
+      },
+      "pipeline_status": "QUALITY_BLOCKED",
+      "ledger_rows": [
+        {
+          "run_id": "c2423fd7-c791-4fda-886c-179f9e1f7253",
+          "job_name": "run_pipeline_drill",
+          "status": "QUALITY_BLOCKED",
+          "exit_code": 2,
+          "quality_status": "BLOCKED",
+          "failed_rule_ids": [
+            "GOV-ACC-003"
+          ],
+          "error_summary": "QUALITY_BLOCKED failed_rule_ids=[\"GOV-ACC-003\"]"
+        },
+        {
+          "run_id": "af0dea42-69a9-457a-93fa-70d59c800ff0",
+          "job_name": "quality_gate_drill",
+          "status": "QUALITY_BLOCKED",
+          "exit_code": 2,
+          "quality_status": "BLOCKED",
+          "failed_rule_ids": [
+            "GOV-ACC-003"
+          ],
+          "error_summary": "QUALITY_BLOCKED failed_rule_ids=GOV-ACC-003"
+        }
+      ],
+      "quality_results_rows": 24,
+      "publish_journal_rows_for_drill": 0,
+      "publish_ledger_rows_for_drill": 0,
+      "mart_before": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_after": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_unchanged": true,
+      "prepare": {
+        "mutation": "rewrote sandbox dwd_application: rows=100000, file=part-00000-df32b2fd-5943-4a03-b7a2-9932fa208a14-c000.snappy.parquet",
+        "hardlinked_files": 42
+      },
+      "stderr_tail": [
+        "[GOV] GOV-TIM-004 P0 PASS dim=TIMELINESS",
+        "[GOV] GOV-SEC-001 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-002 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-003 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-004 P0 PASS dim=COMPLIANCE"
+      ],
+      "duration_sec": 17.397
+    },
+    {
+      "name": "DPD-SIGN",
+      "desc": "DWD installment dpd_days sign flipped (DPD abnormal)",
+      "kind": "dpd_sign",
+      "expected_rule_id": "GOV-ACC-004",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "ok": true,
+      "matched_expected_rule": true,
+      "drill_ledger_batch_id": "DRILL-DPD-SIGN-20261228",
+      "staging_schema": "risk_staging_drill_dpd_sign",
+      "sandbox_warehouse_root": "/warehouse_hdfs/drill_sandbox/t5_drills/dpd_sign/warehouse",
+      "run_tag": "DR_DPD_SIGN",
+      "quality_status": "BLOCKED",
+      "failed_rule_ids": [
+        "GOV-ACC-004"
+      ],
+      "failed_p0_rule_ids": [
+        "GOV-ACC-004"
+      ],
+      "failed_p1_rule_ids": [],
+      "expected_rule_observed": {
+        "passed": false,
+        "observed_value": {
+          "rows": 827372,
+          "non_finite": 0,
+          "dpd_formula_bad_rows": 25,
+          "is_due_mismatch_rows": 0,
+          "dpd_pos_flag_violations": 25,
+          "dpd30_flag_violations": 9,
+          "dpd30_missing_flag_rows": 0,
+          "violations": 59
+        },
+        "threshold": "dpd_days=COALESCE(entry,0)-instalment; flag set inclusion violations=0",
+        "sample_evidence_hash": "e256df2b898ef5fa49238c2d4ea76eeb8e9e50711c82fd53b1d2fcf557a1f143"
+      },
+      "pipeline_status": "QUALITY_BLOCKED",
+      "ledger_rows": [
+        {
+          "run_id": "b27da54e-9a87-484b-8597-830be842ed88",
+          "job_name": "run_pipeline_drill",
+          "status": "QUALITY_BLOCKED",
+          "exit_code": 2,
+          "quality_status": "BLOCKED",
+          "failed_rule_ids": [
+            "GOV-ACC-004"
+          ],
+          "error_summary": "QUALITY_BLOCKED failed_rule_ids=[\"GOV-ACC-004\"]"
+        },
+        {
+          "run_id": "a2aab123-8a4f-4d72-87d6-c29a38b6744f",
+          "job_name": "quality_gate_drill",
+          "status": "QUALITY_BLOCKED",
+          "exit_code": 2,
+          "quality_status": "BLOCKED",
+          "failed_rule_ids": [
+            "GOV-ACC-004"
+          ],
+          "error_summary": "QUALITY_BLOCKED failed_rule_ids=GOV-ACC-004"
+        }
+      ],
+      "quality_results_rows": 24,
+      "publish_journal_rows_for_drill": 0,
+      "publish_ledger_rows_for_drill": 0,
+      "mart_before": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_after": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_unchanged": true,
+      "prepare": {
+        "mutation": "rewrote sandbox dwd_installments_payments: rows=827372, file=part-00000-57bf2e50-026e-4cc8-8274-47e1bbaaacef-c000.snappy.parquet",
+        "hardlinked_files": 42
+      },
+      "stderr_tail": [
+        "[GOV] GOV-TIM-004 P0 PASS dim=TIMELINESS",
+        "[GOV] GOV-SEC-001 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-002 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-003 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-004 P0 PASS dim=COMPLIANCE"
+      ],
+      "duration_sec": 18.755
+    },
+    {
+      "name": "SMALL-BUCKET",
+      "desc": "segment apply_cnt=49 below minimum 50",
+      "kind": "small_bucket",
+      "expected_rule_id": "GOV-SEC-002",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "ok": true,
+      "matched_expected_rule": true,
+      "drill_ledger_batch_id": "DRILL-SMALL-BUCKET-20261228",
+      "staging_schema": "risk_staging_drill_small_bucket",
+      "sandbox_warehouse_root": "/warehouse_hdfs/drill_sandbox/t5_drills/small_bucket/warehouse",
+      "run_tag": "DR_SMALL_BUCKET",
+      "quality_status": "BLOCKED",
+      "failed_rule_ids": [
+        "GOV-CON-002",
+        "GOV-CON-004",
+        "GOV-SEC-002"
+      ],
+      "failed_p0_rule_ids": [
+        "GOV-CON-002",
+        "GOV-CON-004",
+        "GOV-SEC-002"
+      ],
+      "failed_p1_rule_ids": [],
+      "expected_rule_observed": {
+        "passed": false,
+        "observed_value": {
+          "buckets": 18,
+          "dimensions_present": [
+            "AGE_BAND",
+            "EDUCATION",
+            "INCOME_BAND",
+            "REGION_RATING"
+          ],
+          "missing_dimensions": [],
+          "invalid_dimensions": [],
+          "small_buckets": [
+            "EDUCATION:Academic degree=49"
+          ],
+          "invalid_enum_values": [],
+          "categorical_cross_pipe": [],
+          "violations": 1
+        },
+        "threshold": "apply_cnt>=50; only 4 allowed dimensions; controlled enum values only",
+        "sample_evidence_hash": "5a3e416b985d838185288c1d942525d1ff3052b0d7a82fd27cc51f3017355284"
+      },
+      "pipeline_status": "QUALITY_BLOCKED",
+      "ledger_rows": [
+        {
+          "run_id": "615d6c44-4a4e-41fd-bc67-0f9d4c3db483",
+          "job_name": "run_pipeline_drill",
+          "status": "QUALITY_BLOCKED",
+          "exit_code": 2,
+          "quality_status": "BLOCKED",
+          "failed_rule_ids": [
+            "GOV-CON-002",
+            "GOV-CON-004",
+            "GOV-SEC-002"
+          ],
+          "error_summary": "QUALITY_BLOCKED failed_rule_ids=[\"GOV-CON-002\", \"GOV-CON-004\", \"GOV-SEC-002\"]"
+        },
+        {
+          "run_id": "e2165446-f9c0-4b5c-bbab-d350a5dc162e",
+          "job_name": "quality_gate_drill",
+          "status": "QUALITY_BLOCKED",
+          "exit_code": 2,
+          "quality_status": "BLOCKED",
+          "failed_rule_ids": [
+            "GOV-CON-002",
+            "GOV-CON-004",
+            "GOV-SEC-002"
+          ],
+          "error_summary": "QUALITY_BLOCKED failed_rule_ids=GOV-CON-002,GOV-CON-004,GOV-SEC-002"
+        }
+      ],
+      "quality_results_rows": 24,
+      "publish_journal_rows_for_drill": 0,
+      "publish_ledger_rows_for_drill": 0,
+      "mart_before": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_after": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_unchanged": true,
+      "prepare": {
+        "mutation": "dws stg EDUCATION/Academic degree set apply_cnt=49 on 1 row(s)",
+        "hardlinked_files": 42
+      },
+      "stderr_tail": [
+        "[GOV] GOV-TIM-004 P0 PASS dim=TIMELINESS",
+        "[GOV] GOV-SEC-001 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-002 P0 FAIL dim=COMPLIANCE",
+        "[GOV] GOV-SEC-003 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-004 P0 PASS dim=COMPLIANCE"
+      ],
+      "duration_sec": 16.425
+    },
+    {
+      "name": "PII-LEAK",
+      "desc": "phone-like plaintext leaked into staging segment_value",
+      "kind": "pii_leak",
+      "expected_rule_id": "GOV-SEC-001",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "ok": true,
+      "matched_expected_rule": true,
+      "drill_ledger_batch_id": "DRILL-PII-LEAK-20261228",
+      "staging_schema": "risk_staging_drill_pii_leak",
+      "sandbox_warehouse_root": "/warehouse_hdfs/drill_sandbox/t5_drills/pii_leak/warehouse",
+      "run_tag": "DR_PII_LEAK",
+      "quality_status": "BLOCKED",
+      "failed_rule_ids": [
+        "GOV-SEC-001",
+        "GOV-SEC-002"
+      ],
+      "failed_p0_rule_ids": [
+        "GOV-SEC-001",
+        "GOV-SEC-002"
+      ],
+      "failed_p1_rule_ids": [],
+      "expected_rule_observed": {
+        "passed": false,
+        "observed_value": {
+          "column_diff": {
+            "ads_portfolio_risk_d": {
+              "missing": [],
+              "extra": [],
+              "actual_count": 19,
+              "expected_count": 19
+            },
+            "dws_risk_segment_d": {
+              "missing": [],
+              "extra": [],
+              "actual_count": 20,
+              "expected_count": 20
+            },
+            "ads_recon_check_d": {
+              "missing": [],
+              "extra": [],
+              "actual_count": 13,
+              "expected_count": 13
+            }
+          },
+          "extra_tables": [],
+          "pii_column_hits": [],
+          "sensitive_content_hits": 1,
+          "scanned_distinct_text_values": 27,
+          "violations": 1
+        },
+        "threshold": "exactly 3 whitelist tables, exact controlled columns, PII column/content hits=0",
+        "sample_evidence_hash": "630cb8770cf1e43097972b18fa9bbb01c11d727bc97d174afd1443cfae23c04b"
+      },
+      "pipeline_status": "QUALITY_BLOCKED",
+      "ledger_rows": [
+        {
+          "run_id": "4ef11ce7-bbdb-4621-8aa0-77427d6fde5e",
+          "job_name": "run_pipeline_drill",
+          "status": "QUALITY_BLOCKED",
+          "exit_code": 2,
+          "quality_status": "BLOCKED",
+          "failed_rule_ids": [
+            "GOV-SEC-001",
+            "GOV-SEC-002"
+          ],
+          "error_summary": "QUALITY_BLOCKED failed_rule_ids=[\"GOV-SEC-001\", \"GOV-SEC-002\"]"
+        },
+        {
+          "run_id": "3c75e7dc-1654-4258-be0c-32b186342e5b",
+          "job_name": "quality_gate_drill",
+          "status": "QUALITY_BLOCKED",
+          "exit_code": 2,
+          "quality_status": "BLOCKED",
+          "failed_rule_ids": [
+            "GOV-SEC-001",
+            "GOV-SEC-002"
+          ],
+          "error_summary": "QUALITY_BLOCKED failed_rule_ids=GOV-SEC-001,GOV-SEC-002"
+        }
+      ],
+      "quality_results_rows": 24,
+      "publish_journal_rows_for_drill": 0,
+      "publish_ledger_rows_for_drill": 0,
+      "mart_before": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_after": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_unchanged": true,
+      "prepare": {
+        "mutation": "dws stg segment_value replaced with phone-like 13800138000 on 1 row(s)",
+        "hardlinked_files": 42
+      },
+      "stderr_tail": [
+        "[GOV] GOV-TIM-004 P0 PASS dim=TIMELINESS",
+        "[GOV] GOV-SEC-001 P0 FAIL dim=COMPLIANCE",
+        "[GOV] GOV-SEC-002 P0 FAIL dim=COMPLIANCE",
+        "[GOV] GOV-SEC-003 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-004 P0 PASS dim=COMPLIANCE"
+      ],
+      "duration_sec": 16.438
+    },
+    {
+      "name": "LABEL-FORGERY",
+      "desc": "data_origin/evidence_label forged inconsistent with manifest",
+      "kind": "label_forgery",
+      "expected_rule_id": "GOV-SEC-003",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "ok": true,
+      "matched_expected_rule": true,
+      "drill_ledger_batch_id": "DRILL-LABEL-FORGERY-20261228",
+      "staging_schema": "risk_staging_drill_label_forgery",
+      "sandbox_warehouse_root": "/warehouse_hdfs/drill_sandbox/t5_drills/label_forgery/warehouse",
+      "run_tag": "DR_LABEL_FORGERY",
+      "quality_status": "BLOCKED",
+      "failed_rule_ids": [
+        "GOV-SEC-003"
+      ],
+      "failed_p0_rule_ids": [
+        "GOV-SEC-003"
+      ],
+      "failed_p1_rule_ids": [],
+      "expected_rule_observed": {
+        "passed": false,
+        "observed_value": {
+          "landing_manifest": {
+            "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+            "evidence_label": "模拟",
+            "seed": 42
+          },
+          "landing_issues": [],
+          "ods_issues": [],
+          "staging_pair_rows": [
+            {
+              "data_origin": "KAGGLE_HOME_CREDIT",
+              "evidence_label": "模拟",
+              "rows": 1
+            },
+            {
+              "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+              "evidence_label": "模拟",
+              "rows": 18
+            },
+            {
+              "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+              "evidence_label": "模拟",
+              "rows": 6
+            }
+          ],
+          "staging_invalid_pair_rows": 1,
+          "staging_bad_domain_rows": 0,
+          "staging_manifest_mismatch_rows": 1,
+          "mart_bad_label_rows": 0,
+          "violations": 2
+        },
+        "threshold": "ORIGIN<->LABEL mapping truthful in manifests, staging and mart; violations=0",
+        "sample_evidence_hash": "21835bfc8bfc2aa4535a639aebbcf60b7ed1ac9c24c979ce57cbe303e8ad980a"
+      },
+      "pipeline_status": "QUALITY_BLOCKED",
+      "ledger_rows": [
+        {
+          "run_id": "538879ae-1ed1-4449-80c8-6d61571e27cd",
+          "job_name": "run_pipeline_drill",
+          "status": "QUALITY_BLOCKED",
+          "exit_code": 2,
+          "quality_status": "BLOCKED",
+          "failed_rule_ids": [
+            "GOV-SEC-003"
+          ],
+          "error_summary": "QUALITY_BLOCKED failed_rule_ids=[\"GOV-SEC-003\"]"
+        },
+        {
+          "run_id": "7ce18467-ea5f-41af-a540-03507b00f151",
+          "job_name": "quality_gate_drill",
+          "status": "QUALITY_BLOCKED",
+          "exit_code": 2,
+          "quality_status": "BLOCKED",
+          "failed_rule_ids": [
+            "GOV-SEC-003"
+          ],
+          "error_summary": "QUALITY_BLOCKED failed_rule_ids=GOV-SEC-003"
+        }
+      ],
+      "quality_results_rows": 24,
+      "publish_journal_rows_for_drill": 0,
+      "publish_ledger_rows_for_drill": 0,
+      "mart_before": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_after": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_unchanged": true,
+      "prepare": {
+        "mutation": "portfolio stg label forged to KAGGLE_HOME_CREDIT/模拟 on 1 row(s)",
+        "hardlinked_files": 42
+      },
+      "stderr_tail": [
+        "[GOV] GOV-TIM-004 P0 PASS dim=TIMELINESS",
+        "[GOV] GOV-SEC-001 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-002 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-003 P0 FAIL dim=COMPLIANCE",
+        "[GOV] GOV-SEC-004 P0 PASS dim=COMPLIANCE"
+      ],
+      "duration_sec": 16.654
+    },
+    {
+      "name": "STALE-WATERMARK",
+      "desc": "stale source watermark vs declared expected cutoff",
+      "kind": "stale_watermark",
+      "expected_rule_id": "GOV-TIM-002",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "ok": true,
+      "matched_expected_rule": true,
+      "drill_ledger_batch_id": "DRILL-STALE-WATERMARK-20261228",
+      "staging_schema": "risk_staging_drill_stale_watermark",
+      "sandbox_warehouse_root": "/warehouse_hdfs/drill_sandbox/t5_drills/stale_watermark/warehouse",
+      "run_tag": "DR_STALE_WATERMARK",
+      "quality_status": "BLOCKED",
+      "failed_rule_ids": [
+        "GOV-TIM-002"
+      ],
+      "failed_p0_rule_ids": [
+        "GOV-TIM-002"
+      ],
+      "failed_p1_rule_ids": [],
+      "expected_rule_observed": {
+        "passed": false,
+        "observed_value": {
+          "mode": "historical",
+          "source_watermark": "batch:T2-20261228-SEED42:manifest:6c1eb225099c5416",
+          "expected_token": "batch:T2-20261228-SEED42:manifest:6c1eb225099c5416",
+          "token_match": true,
+          "hash_chain_ok": true,
+          "snapshot_published_at": "2026-12-28T12:52:56.979794+00:00",
+          "expected_cutoff_ts": "2026-12-29T00:00:00+00:00",
+          "stat_date": "2026-12-28",
+          "date_match": true,
+          "window_error_minutes": 667.0503,
+          "basis": "explicit_expected_cutoff_ts"
+        },
+        "threshold": "watermark token matched manifest boundary; window_error<=5min / daily lag<=24h",
+        "sample_evidence_hash": "adc55de6ed1cf59da8b1ba53673c23cf062180473c810482e1df589fafa8ca3a"
+      },
+      "pipeline_status": "QUALITY_BLOCKED",
+      "ledger_rows": [
+        {
+          "run_id": "ff59fce7-4502-4884-bd07-b0c99b9e7434",
+          "job_name": "run_pipeline_drill",
+          "status": "QUALITY_BLOCKED",
+          "exit_code": 2,
+          "quality_status": "BLOCKED",
+          "failed_rule_ids": [
+            "GOV-TIM-002"
+          ],
+          "error_summary": "QUALITY_BLOCKED failed_rule_ids=[\"GOV-TIM-002\"]"
+        },
+        {
+          "run_id": "f1b09637-3e5f-4f0d-a2c7-98dab510103b",
+          "job_name": "quality_gate_drill",
+          "status": "QUALITY_BLOCKED",
+          "exit_code": 2,
+          "quality_status": "BLOCKED",
+          "failed_rule_ids": [
+            "GOV-TIM-002"
+          ],
+          "error_summary": "QUALITY_BLOCKED failed_rule_ids=GOV-TIM-002"
+        }
+      ],
+      "quality_results_rows": 24,
+      "publish_journal_rows_for_drill": 0,
+      "publish_ledger_rows_for_drill": 0,
+      "mart_before": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_after": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_unchanged": true,
+      "prepare": {
+        "mutation": "no data mutation; gate called with historical expected-cutoff-ts 2026-12-29T00:00:00Z",
+        "hardlinked_files": 42
+      },
+      "stderr_tail": [
+        "[GOV] GOV-TIM-004 P0 PASS dim=TIMELINESS",
+        "[GOV] GOV-SEC-001 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-002 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-003 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-004 P0 PASS dim=COMPLIANCE"
+      ],
+      "duration_sec": 16.652
+    },
+    {
+      "name": "FUTURE-ASOF",
+      "desc": "as_of_ts in the future (>5min drift)",
+      "kind": "future_asof",
+      "expected_rule_id": "GOV-TIM-004",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "ok": true,
+      "matched_expected_rule": true,
+      "drill_ledger_batch_id": "DRILL-FUTURE-ASOF-20261228",
+      "staging_schema": "risk_staging_drill_future_asof",
+      "sandbox_warehouse_root": "/warehouse_hdfs/drill_sandbox/t5_drills/future_asof/warehouse",
+      "run_tag": "DR_FUTURE_ASOF",
+      "quality_status": "BLOCKED",
+      "failed_rule_ids": [
+        "GOV-TIM-004"
+      ],
+      "failed_p0_rule_ids": [
+        "GOV-TIM-004"
+      ],
+      "failed_p1_rule_ids": [],
+      "expected_rule_observed": {
+        "passed": false,
+        "observed_value": {
+          "checked_at": "2026-12-28T15:30:38.283828+00:00",
+          "details": {
+            "staging": {
+              "rows": 1,
+              "null_as_of_ts": 0,
+              "future_drift_violations": 1,
+              "stale_truth_violations": 0,
+              "max_age_hours": -1.9956,
+              "min_age_hours": -1.9956
+            },
+            "risk_mart": {
+              "rows": 1,
+              "null_as_of_ts": 0,
+              "future_drift_violations": 0,
+              "stale_truth_violations": 0,
+              "max_age_hours": 0.0587,
+              "min_age_hours": 0.0587
+            }
+          },
+          "freshness_contract": "stale = age_hours > 24; future drift tolerance 5 minutes",
+          "violations": 1
+        },
+        "threshold": "missing_or_future_as_of_ts=0; stale flag equals age_hours>24",
+        "sample_evidence_hash": "7ddc2f333b1dbb2265588d7018ccc48289aa2e59bb23e14b49f6f1343bc3e201"
+      },
+      "pipeline_status": "QUALITY_BLOCKED",
+      "ledger_rows": [
+        {
+          "run_id": "5795c850-b4fb-4971-ae1c-21bc582bd1ff",
+          "job_name": "run_pipeline_drill",
+          "status": "QUALITY_BLOCKED",
+          "exit_code": 2,
+          "quality_status": "BLOCKED",
+          "failed_rule_ids": [
+            "GOV-TIM-004"
+          ],
+          "error_summary": "QUALITY_BLOCKED failed_rule_ids=[\"GOV-TIM-004\"]"
+        },
+        {
+          "run_id": "5d0a5720-423e-480f-9402-314b811a9ab9",
+          "job_name": "quality_gate_drill",
+          "status": "QUALITY_BLOCKED",
+          "exit_code": 2,
+          "quality_status": "BLOCKED",
+          "failed_rule_ids": [
+            "GOV-TIM-004"
+          ],
+          "error_summary": "QUALITY_BLOCKED failed_rule_ids=GOV-TIM-004"
+        }
+      ],
+      "quality_results_rows": 24,
+      "publish_journal_rows_for_drill": 0,
+      "publish_ledger_rows_for_drill": 0,
+      "mart_before": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_after": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_unchanged": true,
+      "prepare": {
+        "mutation": "portfolio stg as_of_ts set to now()+2h on 1 row(s)",
+        "hardlinked_files": 42
+      },
+      "stderr_tail": [
+        "[GOV] GOV-TIM-004 P0 FAIL dim=TIMELINESS",
+        "[GOV] GOV-SEC-001 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-002 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-003 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-004 P0 PASS dim=COMPLIANCE"
+      ],
+      "duration_sec": 17.184
+    },
+    {
+      "name": "CONCURRENT-WRITER",
+      "desc": "concurrent RUNNING publisher simulated",
+      "kind": "concurrent_writer",
+      "expected_rule_id": "GOV-TIM-003",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "ok": true,
+      "matched_expected_rule": true,
+      "drill_ledger_batch_id": "DRILL-CONCURRENT-WRITER-20261228",
+      "staging_schema": "risk_staging_drill_concurrent_writer",
+      "sandbox_warehouse_root": "/warehouse_hdfs/drill_sandbox/t5_drills/concurrent_writer/warehouse",
+      "run_tag": "DR_CONCURRENT_WRITER",
+      "quality_status": "BLOCKED",
+      "failed_rule_ids": [
+        "GOV-UNQ-004",
+        "GOV-TIM-003"
+      ],
+      "failed_p0_rule_ids": [
+        "GOV-UNQ-004",
+        "GOV-TIM-003"
+      ],
+      "failed_p1_rule_ids": [],
+      "expected_rule_observed": {
+        "passed": false,
+        "observed_value": {
+          "zombies_marked_timeout": 0,
+          "remaining_zombies": 0,
+          "conflict_journal_writers": 1,
+          "conflict_ledger_writers": 0,
+          "conflict_writers": 1,
+          "violations": 1
+        },
+        "threshold": "remaining_zombies=0; active_concurrent_writers=0",
+        "sample_evidence_hash": "31115a2e6f0e31d054569c0ff506608540765b409592988e316c059e8c9a290a"
+      },
+      "pipeline_status": "QUALITY_BLOCKED",
+      "ledger_rows": [
+        {
+          "run_id": "115d90fa-9c10-487b-8d89-0ece0b3923ad",
+          "job_name": "run_pipeline_drill",
+          "status": "QUALITY_BLOCKED",
+          "exit_code": 2,
+          "quality_status": "BLOCKED",
+          "failed_rule_ids": [
+            "GOV-UNQ-004",
+            "GOV-TIM-003"
+          ],
+          "error_summary": "QUALITY_BLOCKED failed_rule_ids=[\"GOV-UNQ-004\", \"GOV-TIM-003\"]"
+        },
+        {
+          "run_id": "c128f8b4-e6ba-440c-a045-9b0d269b9ac5",
+          "job_name": "quality_gate_drill",
+          "status": "QUALITY_BLOCKED",
+          "exit_code": 2,
+          "quality_status": "BLOCKED",
+          "failed_rule_ids": [
+            "GOV-UNQ-004",
+            "GOV-TIM-003"
+          ],
+          "error_summary": "QUALITY_BLOCKED failed_rule_ids=GOV-UNQ-004,GOV-TIM-003"
+        }
+      ],
+      "quality_results_rows": 24,
+      "publish_journal_rows_for_drill": 0,
+      "publish_ledger_rows_for_drill": 0,
+      "mart_before": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_after": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_unchanged": true,
+      "prepare": {
+        "dummy_publish_id": "d4510947-b005-4752-bfae-159afd294959",
+        "dummy_run_id": "7a554bdb-20e2-41ea-9826-12d6e0b72ad0",
+        "mutation": "inserted RUNNING gov_publish_journal row simulating concurrent publisher",
+        "hardlinked_files": 42
+      },
+      "stderr_tail": [
+        "[GOV] GOV-TIM-004 P0 PASS dim=TIMELINESS",
+        "[GOV] GOV-SEC-001 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-002 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-003 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-004 P0 PASS dim=COMPLIANCE"
+      ],
+      "duration_sec": 16.421
+    },
+    {
+      "name": "P1-SLA-WARN",
+      "desc": "P1 batch SLA warning only: exit 0, WARN, DEGRADED, never blocks",
+      "kind": "p1_sla_warn",
+      "expected_rule_id": "GOV-TIM-001",
+      "expected_exit_code": 0,
+      "actual_exit_code": 0,
+      "ok": true,
+      "matched_expected_rule": true,
+      "drill_ledger_batch_id": "DRILL-P1-SLA-WARN-20261228",
+      "staging_schema": "risk_staging_drill_p1_sla_warn",
+      "sandbox_warehouse_root": "/warehouse_hdfs/drill_sandbox/t5_drills/p1_sla_warn/warehouse",
+      "run_tag": "DR_P1_SLA_WARN",
+      "quality_status": "WARN",
+      "failed_rule_ids": [
+        "GOV-TIM-001"
+      ],
+      "failed_p0_rule_ids": [],
+      "failed_p1_rule_ids": [
+        "GOV-TIM-001"
+      ],
+      "expected_rule_observed": {
+        "passed": false,
+        "observed_value": {
+          "window_start": "2026-12-28T15:30:57.254980+00:00",
+          "checked_at": "2026-12-28T15:31:11.661913+00:00",
+          "duration_minutes": 0.240116,
+          "sla_minutes": 1e-06,
+          "stage_ledger_rows_in_window": 2,
+          "scope": "current orchestration run of this batch (orchestrator row when provided)"
+        },
+        "threshold": "duration_minutes<=1e-06",
+        "sample_evidence_hash": "bdc6ac404099f33a0e38f1ba9f878c5a6878bf37fd93271b18e47f857d1da757"
+      },
+      "pipeline_status": "DEGRADED",
+      "ledger_rows": [
+        {
+          "run_id": "682d4e46-2686-4094-b410-155a6375ede5",
+          "job_name": "run_pipeline_drill",
+          "status": "DEGRADED",
+          "exit_code": 0,
+          "quality_status": "WARN",
+          "failed_rule_ids": [
+            "GOV-TIM-001"
+          ],
+          "error_summary": null
+        },
+        {
+          "run_id": "24a6b61f-ce3a-4c37-a825-7580f602040e",
+          "job_name": "quality_gate_drill",
+          "status": "DEGRADED",
+          "exit_code": 0,
+          "quality_status": "WARN",
+          "failed_rule_ids": [
+            "GOV-TIM-001"
+          ],
+          "error_summary": "P1_WARN failed_rule_ids=GOV-TIM-001"
+        }
+      ],
+      "quality_results_rows": 24,
+      "publish_journal_rows_for_drill": 0,
+      "publish_ledger_rows_for_drill": 0,
+      "mart_before": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_after": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_unchanged": true,
+      "prepare": {
+        "mutation": "no data mutation; gate called with --sla-minutes 0.000001 to exercise P1 WARN branch",
+        "hardlinked_files": 42
+      },
+      "stderr_tail": [
+        "[GOV] GOV-TIM-004 P0 PASS dim=TIMELINESS",
+        "[GOV] GOV-SEC-001 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-002 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-003 P0 PASS dim=COMPLIANCE",
+        "[GOV] GOV-SEC-004 P0 PASS dim=COMPLIANCE"
+      ],
+      "duration_sec": 16.664
+    },
+    {
+      "name": "INFRA-DB-PORT",
+      "desc": "gate DB endpoint unreachable (simulated source port down): exit 1 FAILED, no publish",
+      "kind": "clean",
+      "expected_rule_id": null,
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "ok": true,
+      "matched_expected_rule": true,
+      "drill_ledger_batch_id": "DRILL-INFRA-DB-PORT-20261228",
+      "staging_schema": "risk_staging_drill_infra_db_port",
+      "sandbox_warehouse_root": "/warehouse_hdfs/drill_sandbox/t5_drills/infra_db_port/warehouse",
+      "run_tag": "DR_INFRA_DB_PORT",
+      "quality_status": null,
+      "failed_rule_ids": [],
+      "failed_p0_rule_ids": null,
+      "failed_p1_rule_ids": null,
+      "expected_rule_observed": null,
+      "pipeline_status": "FAILED",
+      "ledger_rows": [
+        {
+          "run_id": "ca4d2c60-934d-4a68-a5f2-7c02f3fcba22",
+          "job_name": "run_pipeline_drill",
+          "status": "FAILED",
+          "exit_code": 1,
+          "quality_status": null,
+          "failed_rule_ids": [],
+          "error_summary": "quality_gate infrastructure error rc=1"
+        }
+      ],
+      "quality_results_rows": 0,
+      "publish_journal_rows_for_drill": 0,
+      "publish_ledger_rows_for_drill": 0,
+      "mart_before": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_after": {
+        "tables": {
+          "ads_portfolio_risk_d": {
+            "rows": 1,
+            "md5_including_as_of_ts": "dfd95bb71bf3cc89e15b70ee417120a0",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "dws_risk_segment_d": {
+            "rows": 18,
+            "md5_including_as_of_ts": "b3bfb58691b96214ef5cad142db730f9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          },
+          "ads_recon_check_d": {
+            "rows": 6,
+            "md5_including_as_of_ts": "37f2fc3712085fd0154db2464516c0b9",
+            "as_of_ts": "2026-12-28T15:27:06.936895+00:00"
+          }
+        },
+        "combined_sha256": "0f7df1fed4993a974467ac5a33173da60fbe1ffa00eeaff51486025eeaea031f"
+      },
+      "mart_unchanged": true,
+      "prepare": {
+        "mutation": "no data mutation (clean sandbox copy)",
+        "hardlinked_files": 42
+      },
+      "stderr_tail": [],
+      "duration_sec": 2.108
+    }
+  ]
+}

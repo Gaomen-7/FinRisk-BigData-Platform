@@ -1,0 +1,1 @@
+{"error": "INFRASTRUCTURE_ERROR", "message": "database unavailable: OperationalError: connection failed: connection to server at \"172.20.0.3\", port 1 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?", "exit_code": 1, "batch_id": "T2-20261228-SEED42", "ledger_batch_id": "DRILL-INFRA-DB-PORT-20261228", "stat_date": "2026-12-28"}
