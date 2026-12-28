@@ -257,6 +257,58 @@ def smoke_fin_pg() -> dict[str, Any]:
     if not role_ok:
         errors.append(f"risk_ro role attributes/settings unexpected: {role_attrs} / {cfg_text}")
 
+    # risk_ro must have SELECT ONLY on the 3 whitelist tables (explicit privilege matrix via has_table_privilege)
+    privs = ["SELECT", "INSERT", "UPDATE", "DELETE", "TRUNCATE", "REFERENCES", "TRIGGER"]
+    priv_expr = " || '|' || ".join(
+        f"has_table_privilege('risk_ro', 'risk_mart.'||t.table_name, '{p}')::text" for p in privs
+    )
+    table_priv = docker_exec(
+        "fin-pg",
+        "psql -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\" -Atc "
+        "\"SELECT t.table_name || '|' || " + priv_expr +
+        " FROM unnest(ARRAY['ads_portfolio_risk_d','dws_risk_segment_d','ads_recon_check_d']) AS t(table_name) "
+        "ORDER BY t.table_name\"",
+        timeout=30,
+    )
+    priv_matrix: dict[str, dict[str, bool]] = {}
+    for line in table_priv["stdout"].splitlines():
+        parts = [p.strip() for p in line.strip().split("|")]
+        if len(parts) == len(privs) + 1 and parts[0]:
+            priv_matrix[parts[0]] = {p: (v.lower() == "true") for p, v in zip(privs, parts[1:])}
+    expected_tables = {"ads_portfolio_risk_d", "dws_risk_segment_d", "ads_recon_check_d"}
+    for t in priv_matrix:
+        for p in privs[1:]:
+            priv_matrix[t][p] = bool(priv_matrix[t].get(p))
+    priv_ok = (
+        table_priv["exit_code"] == 0
+        and set(priv_matrix) == expected_tables
+        and all(m["SELECT"] and not any(m[p] for p in privs[1:]) for m in priv_matrix.values())
+    )
+    # Cross-check: information_schema must list exactly 3 SELECT grants for risk_ro (no extra table grants)
+    grants = docker_exec(
+        "fin-pg",
+        "psql -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\" -Atc "
+        "\"SELECT table_schema||'.'||table_name||'|'||privilege_type FROM information_schema.role_table_grants "
+        "WHERE grantee='risk_ro' ORDER BY 1\"",
+        timeout=30,
+    )
+    grant_list = [g.strip() for g in grants["stdout"].splitlines() if g.strip()]
+    expected_grants = sorted(f"risk_mart.{t}|SELECT" for t in expected_tables)
+    grants_ok = grants["exit_code"] == 0 and grant_list == expected_grants
+    out["risk_ro_table_privileges"] = {
+        "ok": priv_ok and grants_ok,
+        "source": "has_table_privilege('risk_ro', 'risk_mart.<table>', privilege) + information_schema.role_table_grants",
+        "matrix_columns": privs,
+        "matrix": priv_matrix,
+        "role_table_grants": grant_list,
+        "expected_role_table_grants": expected_grants,
+        "raw_exit_code": table_priv["exit_code"],
+    }
+    if not priv_ok:
+        errors.append(f"risk_ro whitelist table privilege matrix invalid: {priv_matrix}")
+    if not grants_ok:
+        errors.append(f"risk_ro role_table_grants unexpected: {grant_list}")
+
     # risk_ro can SELECT all 3 whitelist tables
     select_results = {}
     for table in ["ads_portfolio_risk_d", "dws_risk_segment_d", "ads_recon_check_d"]:

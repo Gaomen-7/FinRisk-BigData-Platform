@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T19:44:31+08:00",
+  "generated_at": "2026-12-28T20:13:02+08:00",
   "repo_root": "D:\\Project\\Data develop",
   "static": {
     "passed": true,
@@ -294,70 +294,70 @@
     "stats": [
       {
         "name": "fin-pg",
-        "mem_usage_raw": "57.29MiB / 716.8MiB",
-        "mem_used_mib": 57.29,
+        "mem_usage_raw": "48.76MiB / 716.8MiB",
+        "mem_used_mib": 48.76,
         "mem_limit_mib": 716.8,
-        "mem_perc": "7.99%",
-        "cpu_perc": "0.00%",
-        "pids": "6"
+        "mem_perc": "6.80%",
+        "cpu_perc": "3.45%",
+        "pids": "8"
       },
       {
         "name": "fin-mssql",
-        "mem_usage_raw": "1.243GiB / 2GiB",
-        "mem_used_mib": 1272.83,
+        "mem_usage_raw": "960.7MiB / 2GiB",
+        "mem_used_mib": 960.7,
         "mem_limit_mib": 2048.0,
-        "mem_perc": "62.17%",
-        "cpu_perc": "1.52%",
-        "pids": "238"
+        "mem_perc": "46.91%",
+        "cpu_perc": "1.38%",
+        "pids": "202"
       },
       {
         "name": "fin-mongo",
-        "mem_usage_raw": "367.8MiB / 819.2MiB",
-        "mem_used_mib": 367.8,
+        "mem_usage_raw": "259.1MiB / 819.2MiB",
+        "mem_used_mib": 259.1,
         "mem_limit_mib": 819.2,
-        "mem_perc": "44.89%",
-        "cpu_perc": "0.57%",
+        "mem_perc": "31.63%",
+        "cpu_perc": "0.61%",
         "pids": "35"
       },
       {
         "name": "fin-hbase",
-        "mem_usage_raw": "691.8MiB / 1.5GiB",
-        "mem_used_mib": 691.8,
+        "mem_usage_raw": "724.3MiB / 1.5GiB",
+        "mem_used_mib": 724.3,
         "mem_limit_mib": 1536.0,
-        "mem_perc": "45.04%",
-        "cpu_perc": "1.68%",
-        "pids": "336"
+        "mem_perc": "47.15%",
+        "cpu_perc": "1.71%",
+        "pids": "360"
       },
       {
         "name": "fin-etl",
-        "mem_usage_raw": "10.26MiB / 3.5GiB",
-        "mem_used_mib": 10.26,
+        "mem_usage_raw": "77.05MiB / 3.5GiB",
+        "mem_used_mib": 77.05,
         "mem_limit_mib": 3584.0,
-        "mem_perc": "0.29%",
+        "mem_perc": "2.15%",
         "cpu_perc": "0.00%",
         "pids": "2"
       },
       {
         "name": "fin-api",
-        "mem_usage_raw": "113.9MiB / 1GiB",
-        "mem_used_mib": 113.9,
+        "mem_usage_raw": "107.2MiB / 1GiB",
+        "mem_used_mib": 107.2,
         "mem_limit_mib": 1024.0,
-        "mem_perc": "11.12%",
-        "cpu_perc": "0.67%",
+        "mem_perc": "10.47%",
+        "cpu_perc": "0.45%",
         "pids": "8"
       },
       {
         "name": "fin-web",
-        "mem_usage_raw": "15.98MiB / 512MiB",
-        "mem_used_mib": 15.98,
+        "mem_usage_raw": "16.04MiB / 512MiB",
+        "mem_used_mib": 16.04,
         "mem_limit_mib": 512.0,
-        "mem_perc": "3.12%",
+        "mem_perc": "3.13%",
         "cpu_perc": "0.00%",
         "pids": "17"
       }
     ],
-    "stats_total_used_mib": 2529.86,
-    "min_uptime_seconds": 701.1,
+    "stats_total_used_mib": 2193.15,
+    "min_uptime_seconds": 2412.3,
     "uptime_gate_seconds": 600.0
   },
   "passed": true,
@@ -365,49 +365,49 @@
   "stats_peak_during_smokes": {
     "samples": {
       "fin-pg": {
-        "peak_used_mib": 58.07,
-        "sample_raw": "58.07MiB / 716.8MiB",
-        "cpu_perc": "0.00%",
+        "peak_used_mib": 47.02,
+        "sample_raw": "47.02MiB / 716.8MiB",
+        "cpu_perc": "4.94%",
         "pids": "6"
       },
       "fin-mssql": {
-        "peak_used_mib": 1272.83,
-        "sample_raw": "1.243GiB / 2GiB",
-        "cpu_perc": "1.66%",
-        "pids": "237"
+        "peak_used_mib": 962.1,
+        "sample_raw": "962.1MiB / 2GiB",
+        "cpu_perc": "1.07%",
+        "pids": "202"
       },
       "fin-mongo": {
-        "peak_used_mib": 368.1,
-        "sample_raw": "368.1MiB / 819.2MiB",
-        "cpu_perc": "0.81%",
+        "peak_used_mib": 261.2,
+        "sample_raw": "261.2MiB / 819.2MiB",
+        "cpu_perc": "0.42%",
         "pids": "35"
       },
       "fin-hbase": {
-        "peak_used_mib": 692.0,
-        "sample_raw": "692MiB / 1.5GiB",
-        "cpu_perc": "2.47%",
-        "pids": "336"
+        "peak_used_mib": 727.5,
+        "sample_raw": "727.5MiB / 1.5GiB",
+        "cpu_perc": "1.38%",
+        "pids": "376"
       },
       "fin-etl": {
-        "peak_used_mib": 187.1,
-        "sample_raw": "187.1MiB / 3.5GiB",
-        "cpu_perc": "226.03%",
-        "pids": "42"
+        "peak_used_mib": 504.1,
+        "sample_raw": "504.1MiB / 3.5GiB",
+        "cpu_perc": "58.46%",
+        "pids": "56"
       },
       "fin-api": {
-        "peak_used_mib": 115.2,
-        "sample_raw": "115.2MiB / 1GiB",
-        "cpu_perc": "19.20%",
+        "peak_used_mib": 108.0,
+        "sample_raw": "108MiB / 1GiB",
+        "cpu_perc": "17.39%",
         "pids": "8"
       },
       "fin-web": {
-        "peak_used_mib": 16.0,
-        "sample_raw": "16MiB / 512MiB",
-        "cpu_perc": "2.99%",
+        "peak_used_mib": 15.58,
+        "sample_raw": "15.58MiB / 512MiB",
+        "cpu_perc": "0.00%",
         "pids": "17"
       }
     },
-    "total_peak_used_mib": 2709.3,
+    "total_peak_used_mib": 2625.5,
     "note": "observed peak sampled every ~4s via docker stats --no-stream while all T1 smokes ran"
   },
   "smokes": {
@@ -423,7 +423,7 @@
         "range_count_5": true,
         "version_line": "PYSPARK_VERSION=3.5.3",
         "stdout_tail": "PYSPARK_VERSION=3.5.3\nSPARK_RANGE_COUNT=5",
-        "stderr_tail": "Setting default log level to \"WARN\".\nTo adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).\n26/12/28 19:44:35 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable"
+        "stderr_tail": "Setting default log level to \"WARN\".\nTo adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).\n26/12/28 20:13:07 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable"
       },
       "no_root_metastore_or_derby": {
         "ok": true,
@@ -440,7 +440,7 @@
         "exit_code": 0,
         "finished_marker": true,
         "has_fake_rows": true,
-        "output_tail": "         ] [main] - [localhost]:5801 [seatunnel-245370] [5.1.7] Shutting down node engine...\n2026-12-28 19:44:47,054 INFO  [o.a.s.e.s.CoordinatorService  ] [pool-8-thread-1] - [localhost]:5801 [seatunnel-245370] [5.1.7] This node become leave active master node, begin clear coordinator service\n2026-12-28 19:44:47,060 INFO  [.s.s.o.e.j.s.AbstractConnector] [main] - Stopped ServerConnector@4703c998{HTTP/1.1, (http/1.1)}{0.0.0.0:8080}\n2026-12-28 19:44:47,060 INFO  [o.a.s.s.o.e.j.s.session       ] [main] - node0 Stopped scavenging\n2026-12-28 19:44:47,061 INFO  [a.s.s.o.e.j.s.h.ContextHandler] [main] - Stopped o.a.s.s.o.e.j.s.ServletContextHandler@52a67293{/,null,STOPPED}\n2026-12-28 19:44:47,063 INFO  [.c.c.DefaultClassLoaderService] [main] - close classloader service\n2026-12-28 19:44:47,064 INFO  [.s.a.m.MetadataProviderManager] [main] - MetadataProvider closed\n2026-12-28 19:44:47,064 INFO  [o.a.s.e.s.EventService        ] [event-forwarder-0] - Event forward thread interrupted\n2026-12-28 19:44:47,070 INFO  [c.h.i.i.NodeExtension         ] [main] - [localhost]:5801 [seatunnel-245370] [5.1.7] Destroying node NodeExtension.\n2026-12-28 19:44:47,072 INFO  [c.h.i.i.Node                  ] [main] - [localhost]:5801 [seatunnel-245370] [5.1.7] Hazelcast Shutdown is completed in 37 ms.\n2026-12-28 19:44:47,073 INFO  [c.h.c.LifecycleService        ] [main] - [localhost]:5801 [seatunnel-245370] [5.1.7] [localhost]:5801 is SHUTDOWN\n2026-12-28 19:44:47,073 INFO  [s.c.s.s.c.ClientExecuteCommand] [main] - Closed HazelcastInstance ......\n2026-12-28 19:44:47,073 INFO  [s.c.s.s.c.ClientExecuteCommand] [main] - Closed metrics executor service ......\n2026-12-28 19:44:47,077 INFO  [s.c.s.s.c.ClientExecuteCommand] [SeaTunnel-CompletableFuture-Thread-6] - run shutdown hook because get close signal\n"
+        "output_tail": "          ] [main] - [localhost]:5801 [seatunnel-780448] [5.1.7] Shutting down node engine...\n2026-12-28 20:13:19,097 INFO  [.s.s.o.e.j.s.AbstractConnector] [main] - Stopped ServerConnector@47fb7ec9{HTTP/1.1, (http/1.1)}{0.0.0.0:8080}\n2026-12-28 20:13:19,098 INFO  [o.a.s.s.o.e.j.s.session       ] [main] - node0 Stopped scavenging\n2026-12-28 20:13:19,099 INFO  [a.s.s.o.e.j.s.h.ContextHandler] [main] - Stopped o.a.s.s.o.e.j.s.ServletContextHandler@f59da34{/,null,STOPPED}\n2026-12-28 20:13:19,101 INFO  [o.a.s.e.s.CoordinatorService  ] [pool-8-thread-1] - [localhost]:5801 [seatunnel-780448] [5.1.7] This node become leave active master node, begin clear coordinator service\n2026-12-28 20:13:19,102 INFO  [.c.c.DefaultClassLoaderService] [main] - close classloader service\n2026-12-28 20:13:19,103 INFO  [o.a.s.e.s.EventService        ] [event-forwarder-0] - Event forward thread interrupted\n2026-12-28 20:13:19,103 INFO  [.s.a.m.MetadataProviderManager] [main] - MetadataProvider closed\n2026-12-28 20:13:19,109 INFO  [c.h.i.i.NodeExtension         ] [main] - [localhost]:5801 [seatunnel-780448] [5.1.7] Destroying node NodeExtension.\n2026-12-28 20:13:19,111 INFO  [c.h.i.i.Node                  ] [main] - [localhost]:5801 [seatunnel-780448] [5.1.7] Hazelcast Shutdown is completed in 34 ms.\n2026-12-28 20:13:19,112 INFO  [c.h.c.LifecycleService        ] [main] - [localhost]:5801 [seatunnel-780448] [5.1.7] [localhost]:5801 is SHUTDOWN\n2026-12-28 20:13:19,112 INFO  [s.c.s.s.c.ClientExecuteCommand] [main] - Closed HazelcastInstance ......\n2026-12-28 20:13:19,113 INFO  [s.c.s.s.c.ClientExecuteCommand] [main] - Closed metrics executor service ......\n2026-12-28 20:13:19,114 INFO  [s.c.s.s.c.ClientExecuteCommand] [SeaTunnel-CompletableFuture-Thread-7] - run shutdown hook because get close signal\n"
       },
       "passed": true,
       "errors": []
@@ -452,7 +452,7 @@
           "ok": true,
           "detail": {
             "http_status": 200,
-            "bytes": 49073
+            "bytes": 50592
           }
         },
         "rest_version_cluster": {
@@ -487,7 +487,7 @@
             "decoded_values": [
               "hello-finrisk-t1"
             ],
-            "body_preview": "{\"Row\":[{\"key\":\"cm93LTAwMQ==\",\"Cell\":[{\"column\":\"Y2Y6Z3JlZXRpbmc=\",\"timestamp\":1798458287982,\"$\":\"aGVsbG8tZmlucmlzay10MQ==\"}]}]}"
+            "body_preview": "{\"Row\":[{\"key\":\"cm93LTAwMQ==\",\"Cell\":[{\"column\":\"Y2Y6Z3JlZXRpbmc=\",\"timestamp\":1798460000091,\"$\":\"aGVsbG8tZmlucmlzay10MQ==\"}]}]}"
           }
         },
         "delete_table_cleanup": {
@@ -541,6 +541,59 @@
         "attributes": "true|false|false|false|false",
         "settings": "default_transaction_read_only=on, idle_in_transaction_session_timeout=5s, lock_timeout=2s, search_path=risk_mart, pg_catalog, statement_timeout=5s"
       },
+      "risk_ro_table_privileges": {
+        "ok": true,
+        "source": "has_table_privilege('risk_ro', 'risk_mart.<table>', privilege) + information_schema.role_table_grants",
+        "matrix_columns": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ],
+        "matrix": {
+          "ads_portfolio_risk_d": {
+            "SELECT": true,
+            "INSERT": false,
+            "UPDATE": false,
+            "DELETE": false,
+            "TRUNCATE": false,
+            "REFERENCES": false,
+            "TRIGGER": false
+          },
+          "ads_recon_check_d": {
+            "SELECT": true,
+            "INSERT": false,
+            "UPDATE": false,
+            "DELETE": false,
+            "TRUNCATE": false,
+            "REFERENCES": false,
+            "TRIGGER": false
+          },
+          "dws_risk_segment_d": {
+            "SELECT": true,
+            "INSERT": false,
+            "UPDATE": false,
+            "DELETE": false,
+            "TRUNCATE": false,
+            "REFERENCES": false,
+            "TRIGGER": false
+          }
+        },
+        "role_table_grants": [
+          "risk_mart.ads_portfolio_risk_d|SELECT",
+          "risk_mart.ads_recon_check_d|SELECT",
+          "risk_mart.dws_risk_segment_d|SELECT"
+        ],
+        "expected_role_table_grants": [
+          "risk_mart.ads_portfolio_risk_d|SELECT",
+          "risk_mart.ads_recon_check_d|SELECT",
+          "risk_mart.dws_risk_segment_d|SELECT"
+        ],
+        "raw_exit_code": 0
+      },
       "risk_ro_select_whitelist": {
         "ok": true,
         "results": {
@@ -592,7 +645,7 @@
       "health": {
         "ok": true,
         "status": 200,
-        "body": "{\"status\":\"ok\",\"service\":\"fin-api\",\"version\":\"0.1.0-t1\",\"stage\":\"T1\",\"timestamp\":\"2026-12-28T11:44:51.620601+00:00\"}"
+        "body": "{\"status\":\"ok\",\"service\":\"fin-api\",\"version\":\"0.1.0-t1\",\"stage\":\"T1\",\"timestamp\":\"2026-12-28T12:13:25.280515+00:00\"}"
       },
       "healthz": {
         "ok": true,
@@ -615,7 +668,7 @@
       "api_health_proxy": {
         "ok": true,
         "status": 200,
-        "body": "{\"status\":\"ok\",\"service\":\"fin-api\",\"version\":\"0.1.0-t1\",\"stage\":\"T1\",\"timestamp\":\"2026-12-28T11:44:51.650658+00:00\"}"
+        "body": "{\"status\":\"ok\",\"service\":\"fin-api\",\"version\":\"0.1.0-t1\",\"stage\":\"T1\",\"timestamp\":\"2026-12-28T12:13:25.289535+00:00\"}"
       }
     },
     "host_loopback_ports": {
