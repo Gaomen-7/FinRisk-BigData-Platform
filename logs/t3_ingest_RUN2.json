@@ -1,0 +1,1258 @@
+{
+  "result_version": "t3_ingest_result.v1",
+  "run_tag": "RUN2",
+  "batch_id": "T2-20261228-SEED42",
+  "started_at": "2026-12-28T12:51:33.019777+00:00",
+  "ods_root": "/warehouse_hdfs/ods",
+  "jobs_dir": "/seatunnel-jobs/jobs",
+  "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+  "evidence_label": "模拟",
+  "errors": [],
+  "passed": true,
+  "jobs": {
+    "application": {
+      "job_id": "1189913544703868929",
+      "final_state": "FINISHED",
+      "exit_code": 0,
+      "elapsed_sec": 13.49,
+      "stdout_lines": 411,
+      "stderr_lines": 23,
+      "statistics": {
+        "total_read_count": 100000,
+        "total_write_count": 100000,
+        "total_failed_count": 0
+      },
+      "statistics_log_excerpt": [
+        "           Job Statistic Information",
+        "***********************************************",
+        "Start Time                : 2026-12-28 20:51:36",
+        "End Time                  : 2026-12-28 20:51:46",
+        "Total Time(s)             :                   9",
+        "Total Read Count          :              100000",
+        "Total Write Count         :              100000",
+        "Total Failed Count        :                   0"
+      ],
+      "error_tail": "",
+      "table": "application",
+      "config_template": "seatunnel/jobs/ods_application.conf",
+      "engine": "Apache SeaTunnel 3.1.0 Zeta (seatunnel.sh -e local)",
+      "masks": [
+        "SK_ID_CURR"
+      ],
+      "staging": {
+        "path": "/warehouse_hdfs/ods/_staging/RUN2_f6847ae5b8/application",
+        "rows": 100000,
+        "file_count": 1,
+        "logical_content_sha256": "ef6a47965cb8d179d74cc2ec27166a29263bba76e6cff77cc70042caf8e17818",
+        "parquet_set_sha256": "16278be5a97136b25e8e8db7476951b57ab05a9aafc728b23c834fd1ba3818d4",
+        "mask_format_bad_rows": 0,
+        "amount_sums": {
+          "AMT_CREDIT": "701970899450.00",
+          "AMT_ANNUITY": "43643678502.41",
+          "AMT_INCOME_TOTAL": "171589800450.00",
+          "AMT_GOODS_PRICE": "596330877145.05"
+        }
+      },
+      "publish": {
+        "mechanism": "staging_rename_atomic_replace",
+        "staging_path": "/warehouse_hdfs/ods/_staging/RUN2_f6847ae5b8/application",
+        "target_path": "/warehouse_hdfs/ods/application/batch_id=T2-20261228-SEED42",
+        "replaced_existing_partition": true,
+        "staging_visible_to_consumers": false,
+        "published_at": "2026-12-28T12:53:08.281807+00:00"
+      }
+    },
+    "bureau": {
+      "job_id": "1189913634801713153",
+      "final_state": "FINISHED",
+      "exit_code": 0,
+      "elapsed_sec": 11.53,
+      "stdout_lines": 411,
+      "stderr_lines": 23,
+      "statistics": {
+        "total_read_count": 257086,
+        "total_write_count": 257086,
+        "total_failed_count": 0
+      },
+      "statistics_log_excerpt": [
+        "           Job Statistic Information",
+        "***********************************************",
+        "Start Time                : 2026-12-28 20:51:58",
+        "End Time                  : 2026-12-28 20:52:06",
+        "Total Time(s)             :                   7",
+        "Total Read Count          :              257086",
+        "Total Write Count         :              257086",
+        "Total Failed Count        :                   0"
+      ],
+      "error_tail": "",
+      "table": "bureau",
+      "config_template": "seatunnel/jobs/ods_bureau.conf",
+      "engine": "Apache SeaTunnel 3.1.0 Zeta (seatunnel.sh -e local)",
+      "masks": [
+        "SK_ID_CURR",
+        "SK_ID_BUREAU"
+      ],
+      "staging": {
+        "path": "/warehouse_hdfs/ods/_staging/RUN2_f6847ae5b8/bureau",
+        "rows": 257086,
+        "file_count": 1,
+        "logical_content_sha256": "92c994137b9f427bb2431e9aba80996f6ec5a2474fed4128dd01b78fc74e35d4",
+        "parquet_set_sha256": "aea374e7a3abcaaf6b2a1c595597fd5542bd94cc64e7fa4000882f10bd44e86f",
+        "mask_format_bad_rows": 0,
+        "amount_sums": {
+          "AMT_CREDIT_SUM": "263390144239.28",
+          "AMT_CREDIT_SUM_DEBT": "69539398460.33",
+          "AMT_CREDIT_SUM_LIMIT": "65695271609.99",
+          "AMT_CREDIT_SUM_OVERDUE": "159560249.00",
+          "AMT_CREDIT_MAX_OVERDUE": "662108782.00",
+          "AMT_ANNUITY": "2990095506.00"
+        }
+      },
+      "publish": {
+        "mechanism": "staging_rename_atomic_replace",
+        "staging_path": "/warehouse_hdfs/ods/_staging/RUN2_f6847ae5b8/bureau",
+        "target_path": "/warehouse_hdfs/ods/bureau/batch_id=T2-20261228-SEED42",
+        "replaced_existing_partition": true,
+        "staging_visible_to_consumers": false,
+        "published_at": "2026-12-28T12:53:08.304561+00:00"
+      }
+    },
+    "previous_application": {
+      "job_id": "1189913707023433729",
+      "final_state": "FINISHED",
+      "exit_code": 0,
+      "elapsed_sec": 12.23,
+      "stdout_lines": 410,
+      "stderr_lines": 23,
+      "statistics": {
+        "total_read_count": 190284,
+        "total_write_count": 190284,
+        "total_failed_count": 0
+      },
+      "statistics_log_excerpt": [
+        "           Job Statistic Information",
+        "***********************************************",
+        "Start Time                : 2026-12-28 20:52:15",
+        "End Time                  : 2026-12-28 20:52:23",
+        "Total Time(s)             :                   8",
+        "Total Read Count          :              190284",
+        "Total Write Count         :              190284",
+        "Total Failed Count        :                   0"
+      ],
+      "error_tail": "",
+      "table": "previous_application",
+      "config_template": "seatunnel/jobs/ods_previous_application.conf",
+      "engine": "Apache SeaTunnel 3.1.0 Zeta (seatunnel.sh -e local)",
+      "masks": [
+        "SK_ID_PREV",
+        "SK_ID_CURR"
+      ],
+      "staging": {
+        "path": "/warehouse_hdfs/ods/_staging/RUN2_f6847ae5b8/previous_application",
+        "rows": 190284,
+        "file_count": 1,
+        "logical_content_sha256": "5662ed1b13055b18b8795449a16e2f94be52109eb683f2e6fe268a77853e4d78",
+        "parquet_set_sha256": "a13439f2b9a07aa4466dbbc8124bf532ec66f9d5c6f71c11e344e570b98dadc1",
+        "mask_format_bad_rows": 0,
+        "amount_sums": {
+          "AMT_ANNUITY": "16777067105.48",
+          "AMT_APPLICATION": "290601626225.00",
+          "AMT_CREDIT": "191070429285.00",
+          "AMT_DOWN_PAYMENT": "23603803668.26",
+          "AMT_GOODS_PRICE": "278978389216.00"
+        }
+      },
+      "publish": {
+        "mechanism": "staging_rename_atomic_replace",
+        "staging_path": "/warehouse_hdfs/ods/_staging/RUN2_f6847ae5b8/previous_application",
+        "target_path": "/warehouse_hdfs/ods/previous_application/batch_id=T2-20261228-SEED42",
+        "replaced_existing_partition": true,
+        "staging_visible_to_consumers": false,
+        "published_at": "2026-12-28T12:53:08.327888+00:00"
+      }
+    },
+    "installments_payments": {
+      "job_id": "1189913789311483905",
+      "final_state": "FINISHED",
+      "exit_code": 0,
+      "elapsed_sec": 14.66,
+      "stdout_lines": 410,
+      "stderr_lines": 23,
+      "statistics": {
+        "total_read_count": 827372,
+        "total_write_count": 827372,
+        "total_failed_count": 0
+      },
+      "statistics_log_excerpt": [
+        "           Job Statistic Information",
+        "***********************************************",
+        "Start Time                : 2026-12-28 20:52:34",
+        "End Time                  : 2026-12-28 20:52:45",
+        "Total Time(s)             :                  10",
+        "Total Read Count          :              827372",
+        "Total Write Count         :              827372",
+        "Total Failed Count        :                   0"
+      ],
+      "error_tail": "",
+      "table": "installments_payments",
+      "config_template": "seatunnel/jobs/ods_installments_payments.conf",
+      "engine": "Apache SeaTunnel 3.1.0 Zeta (seatunnel.sh -e local)",
+      "masks": [
+        "SK_ID_PREV",
+        "SK_ID_CURR"
+      ],
+      "staging": {
+        "path": "/warehouse_hdfs/ods/_staging/RUN2_f6847ae5b8/installments_payments",
+        "rows": 827372,
+        "file_count": 1,
+        "logical_content_sha256": "20920602a001fa44b704b8295fc7da42150f64cdb3885ad68770c7c8c3f91d68",
+        "parquet_set_sha256": "fdc1853ea12b66d33e7b07b53397200f58c9ef36c0396fb78ca57aa32f19cafe",
+        "mask_format_bad_rows": 0,
+        "amount_sums": {
+          "AMT_INSTALMENT": "102950855450.30",
+          "AMT_PAYMENT": "89909234717.14"
+        }
+      },
+      "publish": {
+        "mechanism": "staging_rename_atomic_replace",
+        "staging_path": "/warehouse_hdfs/ods/_staging/RUN2_f6847ae5b8/installments_payments",
+        "target_path": "/warehouse_hdfs/ods/installments_payments/batch_id=T2-20261228-SEED42",
+        "replaced_existing_partition": true,
+        "staging_visible_to_consumers": false,
+        "published_at": "2026-12-28T12:53:08.366274+00:00"
+      }
+    },
+    "channel_events": {
+      "job_id": "1189913894580125697",
+      "final_state": "FINISHED",
+      "exit_code": 0,
+      "elapsed_sec": 8.66,
+      "stdout_lines": 431,
+      "stderr_lines": 23,
+      "statistics": {
+        "total_read_count": 199599,
+        "total_write_count": 199599,
+        "total_failed_count": 0
+      },
+      "statistics_log_excerpt": [
+        "           Job Statistic Information",
+        "***********************************************",
+        "Start Time                : 2026-12-28 20:53:00",
+        "End Time                  : 2026-12-28 20:53:05",
+        "Total Time(s)             :                   5",
+        "Total Read Count          :              199599",
+        "Total Write Count         :              199599",
+        "Total Failed Count        :                   0"
+      ],
+      "error_tail": "",
+      "table": "channel_events",
+      "config_template": "seatunnel/jobs/ods_channel_events.conf",
+      "engine": "Apache SeaTunnel 3.1.0 Zeta (seatunnel.sh -e local)",
+      "masks": [
+        "event_id",
+        "SK_ID_CURR"
+      ],
+      "staging": {
+        "path": "/warehouse_hdfs/ods/_staging/RUN2_f6847ae5b8/channel_events",
+        "rows": 199599,
+        "file_count": 1,
+        "logical_content_sha256": "84da84469ababc17a749b246c7a91145127fd354a5348b30f039e56738871427",
+        "parquet_set_sha256": "d75593fb9be960eb8ac69c0c6a673f2a1dee5167e5cbd964b922f027f4451d27",
+        "mask_format_bad_rows": 0,
+        "amount_sums": {}
+      },
+      "publish": {
+        "mechanism": "staging_rename_atomic_replace",
+        "staging_path": "/warehouse_hdfs/ods/_staging/RUN2_f6847ae5b8/channel_events",
+        "target_path": "/warehouse_hdfs/ods/channel_events/batch_id=T2-20261228-SEED42",
+        "replaced_existing_partition": true,
+        "staging_visible_to_consumers": false,
+        "published_at": "2026-12-28T12:53:08.391338+00:00"
+      }
+    }
+  },
+  "schema_hash": "6a17bc3223c3da6488504db9a7e832168fc38cad0d19e2d997930efb7ca1a349",
+  "input_manifest_hash": "6c1eb225099c5416480b9255ff52101170832531608720a571f0864dc2f9274c",
+  "seed": 42,
+  "input_manifest_path": "/warehouse_hdfs/landing/home_credit/T2-20261228-SEED42/manifest.json",
+  "baseline_path": "/logs/t2_load_result_RUN1.json",
+  "t2_expected": {
+    "application": {
+      "rows": 100000,
+      "amount_sums": {
+        "AMT_CREDIT": "701970899450.00",
+        "AMT_ANNUITY": "43643678502.41",
+        "AMT_INCOME_TOTAL": "171589800450.00",
+        "AMT_GOODS_PRICE": "596330877145.05"
+      }
+    },
+    "bureau": {
+      "rows": 257086,
+      "amount_sums": {
+        "AMT_CREDIT_SUM": "263390144239.28",
+        "AMT_CREDIT_SUM_DEBT": "69539398460.33",
+        "AMT_CREDIT_SUM_LIMIT": "65695271609.99",
+        "AMT_CREDIT_SUM_OVERDUE": "159560249.00",
+        "AMT_CREDIT_MAX_OVERDUE": "662108782.00",
+        "AMT_ANNUITY": "2990095506.00"
+      }
+    },
+    "previous_application": {
+      "rows": 190284,
+      "amount_sums": {
+        "AMT_ANNUITY": "16777067105.48",
+        "AMT_APPLICATION": "290601626225.00",
+        "AMT_CREDIT": "191070429285.00",
+        "AMT_DOWN_PAYMENT": "23603803668.26",
+        "AMT_GOODS_PRICE": "278978389216.00"
+      }
+    },
+    "installments_payments": {
+      "rows": 827372,
+      "amount_sums": {
+        "AMT_INSTALMENT": "102950855450.30",
+        "AMT_PAYMENT": "89909234717.14"
+      }
+    },
+    "channel_events": {
+      "rows": 199599,
+      "amount_sums": {}
+    }
+  },
+  "expected_total_rows": 1574341,
+  "config_hash": "ed105e5382fe7071c02c957822d6d1038fe85d21b83e4f8565f361c387500e28",
+  "templates_sha256": {
+    "application": "1bcd5cc8bd6f7143a2c441021976178ee2d576c33a25e8496635c1f2c07b0549",
+    "bureau": "cb6fc4db12c85608f23162b45b0ba6179798c023a918152eeea516d0e01f900a",
+    "previous_application": "a9fcbf9c34256266c2a3abf2338aadfa155f637a04983e279d47d404043ddb26",
+    "installments_payments": "dd8d3ff7eef972346d0612ce6c8b8a6503051bc5e2811cf8b108f0f707a115aa",
+    "channel_events": "adc0385bc14dc56fdaf93dd445025dd5073574b079bf8f56f107548e8bf58639"
+  },
+  "pg_run_id": "b9fb66c4-9501-4ac4-913f-2b59a8ec50c7",
+  "publish": {
+    "application": {
+      "mechanism": "staging_rename_atomic_replace",
+      "staging_path": "/warehouse_hdfs/ods/_staging/RUN2_f6847ae5b8/application",
+      "target_path": "/warehouse_hdfs/ods/application/batch_id=T2-20261228-SEED42",
+      "replaced_existing_partition": true,
+      "staging_visible_to_consumers": false,
+      "published_at": "2026-12-28T12:53:08.281807+00:00"
+    },
+    "bureau": {
+      "mechanism": "staging_rename_atomic_replace",
+      "staging_path": "/warehouse_hdfs/ods/_staging/RUN2_f6847ae5b8/bureau",
+      "target_path": "/warehouse_hdfs/ods/bureau/batch_id=T2-20261228-SEED42",
+      "replaced_existing_partition": true,
+      "staging_visible_to_consumers": false,
+      "published_at": "2026-12-28T12:53:08.304561+00:00"
+    },
+    "previous_application": {
+      "mechanism": "staging_rename_atomic_replace",
+      "staging_path": "/warehouse_hdfs/ods/_staging/RUN2_f6847ae5b8/previous_application",
+      "target_path": "/warehouse_hdfs/ods/previous_application/batch_id=T2-20261228-SEED42",
+      "replaced_existing_partition": true,
+      "staging_visible_to_consumers": false,
+      "published_at": "2026-12-28T12:53:08.327888+00:00"
+    },
+    "installments_payments": {
+      "mechanism": "staging_rename_atomic_replace",
+      "staging_path": "/warehouse_hdfs/ods/_staging/RUN2_f6847ae5b8/installments_payments",
+      "target_path": "/warehouse_hdfs/ods/installments_payments/batch_id=T2-20261228-SEED42",
+      "replaced_existing_partition": true,
+      "staging_visible_to_consumers": false,
+      "published_at": "2026-12-28T12:53:08.366274+00:00"
+    },
+    "channel_events": {
+      "mechanism": "staging_rename_atomic_replace",
+      "staging_path": "/warehouse_hdfs/ods/_staging/RUN2_f6847ae5b8/channel_events",
+      "target_path": "/warehouse_hdfs/ods/channel_events/batch_id=T2-20261228-SEED42",
+      "replaced_existing_partition": true,
+      "staging_visible_to_consumers": false,
+      "published_at": "2026-12-28T12:53:08.391338+00:00"
+    }
+  },
+  "source_facts": {
+    "application": {
+      "source": "fin-mssql:fin_core.core.application",
+      "rows": 100000,
+      "amount_sums": {
+        "AMT_CREDIT": "701970899450.00",
+        "AMT_ANNUITY": "43643678502.41",
+        "AMT_INCOME_TOTAL": "171589800450.00",
+        "AMT_GOODS_PRICE": "596330877145.05"
+      },
+      "distinct_counts": {
+        "SK_ID_CURR": 100000
+      },
+      "sample_original_keys": [
+        {
+          "SK_ID_CURR": 100001
+        },
+        {
+          "SK_ID_CURR": 100002
+        },
+        {
+          "SK_ID_CURR": 100003
+        }
+      ]
+    },
+    "bureau": {
+      "source": "fin-mssql:fin_core.core.bureau",
+      "rows": 257086,
+      "amount_sums": {
+        "AMT_CREDIT_SUM": "263390144239.28",
+        "AMT_CREDIT_SUM_DEBT": "69539398460.33",
+        "AMT_CREDIT_SUM_LIMIT": "65695271609.99",
+        "AMT_CREDIT_SUM_OVERDUE": "159560249.00",
+        "AMT_CREDIT_MAX_OVERDUE": "662108782.00",
+        "AMT_ANNUITY": "2990095506.00"
+      },
+      "distinct_counts": {
+        "SK_ID_CURR": 97922,
+        "SK_ID_BUREAU": 257086
+      },
+      "sample_original_keys": [
+        {
+          "SK_ID_BUREAU": 5000002,
+          "SK_ID_CURR": 100001
+        },
+        {
+          "SK_ID_BUREAU": 5000003,
+          "SK_ID_CURR": 100001
+        },
+        {
+          "SK_ID_BUREAU": 5000004,
+          "SK_ID_CURR": 100001
+        }
+      ]
+    },
+    "previous_application": {
+      "source": "fin-mssql:fin_core.core.previous_application",
+      "rows": 190284,
+      "amount_sums": {
+        "AMT_ANNUITY": "16777067105.48",
+        "AMT_APPLICATION": "290601626225.00",
+        "AMT_CREDIT": "191070429285.00",
+        "AMT_DOWN_PAYMENT": "23603803668.26",
+        "AMT_GOODS_PRICE": "278978389216.00"
+      },
+      "distinct_counts": {
+        "SK_ID_PREV": 190284,
+        "SK_ID_CURR": 92040
+      },
+      "sample_original_keys": [
+        {
+          "SK_ID_PREV": 2000002,
+          "SK_ID_CURR": 100001
+        },
+        {
+          "SK_ID_PREV": 2000003,
+          "SK_ID_CURR": 100001
+        },
+        {
+          "SK_ID_PREV": 2000004,
+          "SK_ID_CURR": 100001
+        }
+      ]
+    },
+    "installments_payments": {
+      "source": "fin-mssql:fin_core.core.installments_payments",
+      "rows": 827372,
+      "amount_sums": {
+        "AMT_INSTALMENT": "102950855450.30",
+        "AMT_PAYMENT": "89909234717.14"
+      },
+      "distinct_counts": {
+        "SK_ID_PREV": 110129,
+        "SK_ID_CURR": 71037
+      },
+      "sample_original_keys": [
+        {
+          "SK_ID_PREV": 2000003,
+          "NUM_INSTALMENT_NUMBER": 1,
+          "NUM_INSTALMENT_VERSION": "1.0",
+          "SK_ID_CURR": 100001
+        },
+        {
+          "SK_ID_PREV": 2000003,
+          "NUM_INSTALMENT_NUMBER": 2,
+          "NUM_INSTALMENT_VERSION": "1.0",
+          "SK_ID_CURR": 100001
+        },
+        {
+          "SK_ID_PREV": 2000003,
+          "NUM_INSTALMENT_NUMBER": 3,
+          "NUM_INSTALMENT_VERSION": "1.0",
+          "SK_ID_CURR": 100001
+        }
+      ]
+    },
+    "channel_events": {
+      "source": "fin-mongo:fin_channel.channel_events",
+      "rows": 199599,
+      "amount_sums": {},
+      "distinct_counts": {
+        "event_id": 199599,
+        "SK_ID_CURR": 100000
+      },
+      "sample_original_keys": [
+        {
+          "event_id": "EVT-T2-20261228-SEED42-00000001",
+          "SK_ID_CURR": 100001
+        },
+        {
+          "event_id": "EVT-T2-20261228-SEED42-00000002",
+          "SK_ID_CURR": 100002
+        },
+        {
+          "event_id": "EVT-T2-20261228-SEED42-00000003",
+          "SK_ID_CURR": 100002
+        }
+      ]
+    }
+  },
+  "ods_target": {
+    "application": {
+      "path": "/warehouse_hdfs/ods/application/batch_id=T2-20261228-SEED42",
+      "rows": 100000,
+      "amount_sums": {
+        "AMT_CREDIT": "701970899450.00",
+        "AMT_ANNUITY": "43643678502.41",
+        "AMT_INCOME_TOTAL": "171589800450.00",
+        "AMT_GOODS_PRICE": "596330877145.05"
+      },
+      "files": [
+        "T_1189913544703868929_6fd8032079_0_1_0.parquet"
+      ],
+      "manifest_sha_matches_published": true,
+      "_SUCCESS": true
+    },
+    "bureau": {
+      "path": "/warehouse_hdfs/ods/bureau/batch_id=T2-20261228-SEED42",
+      "rows": 257086,
+      "amount_sums": {
+        "AMT_CREDIT_SUM": "263390144239.28",
+        "AMT_CREDIT_SUM_DEBT": "69539398460.33",
+        "AMT_CREDIT_SUM_LIMIT": "65695271609.99",
+        "AMT_CREDIT_SUM_OVERDUE": "159560249.00",
+        "AMT_CREDIT_MAX_OVERDUE": "662108782.00",
+        "AMT_ANNUITY": "2990095506.00"
+      },
+      "files": [
+        "T_1189913634801713153_2900e0515d_0_1_0.parquet"
+      ],
+      "manifest_sha_matches_published": true,
+      "_SUCCESS": true
+    },
+    "previous_application": {
+      "path": "/warehouse_hdfs/ods/previous_application/batch_id=T2-20261228-SEED42",
+      "rows": 190284,
+      "amount_sums": {
+        "AMT_ANNUITY": "16777067105.48",
+        "AMT_APPLICATION": "290601626225.00",
+        "AMT_CREDIT": "191070429285.00",
+        "AMT_DOWN_PAYMENT": "23603803668.26",
+        "AMT_GOODS_PRICE": "278978389216.00"
+      },
+      "files": [
+        "T_1189913707023433729_7220db168e_0_1_0.parquet"
+      ],
+      "manifest_sha_matches_published": true,
+      "_SUCCESS": true
+    },
+    "installments_payments": {
+      "path": "/warehouse_hdfs/ods/installments_payments/batch_id=T2-20261228-SEED42",
+      "rows": 827372,
+      "amount_sums": {
+        "AMT_INSTALMENT": "102950855450.30",
+        "AMT_PAYMENT": "89909234717.14"
+      },
+      "files": [
+        "T_1189913789311483905_e393d46559_0_1_0.parquet"
+      ],
+      "manifest_sha_matches_published": true,
+      "_SUCCESS": true
+    },
+    "channel_events": {
+      "path": "/warehouse_hdfs/ods/channel_events/batch_id=T2-20261228-SEED42",
+      "rows": 199599,
+      "amount_sums": {},
+      "files": [
+        "T_1189913894580125697_6ceec6a044_0_1_0.parquet"
+      ],
+      "manifest_sha_matches_published": true,
+      "_SUCCESS": true
+    }
+  },
+  "reconciliation": {
+    "tables": {
+      "application": {
+        "source_rows": 100000,
+        "t2_expected_rows": 100000,
+        "ods_rows": 100000,
+        "diff_ods_minus_source": 0,
+        "diff_ods_minus_t2": 0,
+        "match": true
+      },
+      "bureau": {
+        "source_rows": 257086,
+        "t2_expected_rows": 257086,
+        "ods_rows": 257086,
+        "diff_ods_minus_source": 0,
+        "diff_ods_minus_t2": 0,
+        "match": true
+      },
+      "previous_application": {
+        "source_rows": 190284,
+        "t2_expected_rows": 190284,
+        "ods_rows": 190284,
+        "diff_ods_minus_source": 0,
+        "diff_ods_minus_t2": 0,
+        "match": true
+      },
+      "installments_payments": {
+        "source_rows": 827372,
+        "t2_expected_rows": 827372,
+        "ods_rows": 827372,
+        "diff_ods_minus_source": 0,
+        "diff_ods_minus_t2": 0,
+        "match": true
+      },
+      "channel_events": {
+        "source_rows": 199599,
+        "t2_expected_rows": 199599,
+        "ods_rows": 199599,
+        "diff_ods_minus_source": 0,
+        "diff_ods_minus_t2": 0,
+        "match": true
+      }
+    },
+    "amounts": [
+      {
+        "table": "application",
+        "field": "AMT_CREDIT",
+        "source_sum": "701970899450.00",
+        "t2_sum": "701970899450.00",
+        "ods_sum": "701970899450.00",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "application",
+        "field": "AMT_ANNUITY",
+        "source_sum": "43643678502.41",
+        "t2_sum": "43643678502.41",
+        "ods_sum": "43643678502.41",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "application",
+        "field": "AMT_INCOME_TOTAL",
+        "source_sum": "171589800450.00",
+        "t2_sum": "171589800450.00",
+        "ods_sum": "171589800450.00",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "application",
+        "field": "AMT_GOODS_PRICE",
+        "source_sum": "596330877145.05",
+        "t2_sum": "596330877145.05",
+        "ods_sum": "596330877145.05",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "bureau",
+        "field": "AMT_CREDIT_SUM",
+        "source_sum": "263390144239.28",
+        "t2_sum": "263390144239.28",
+        "ods_sum": "263390144239.28",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "bureau",
+        "field": "AMT_CREDIT_SUM_DEBT",
+        "source_sum": "69539398460.33",
+        "t2_sum": "69539398460.33",
+        "ods_sum": "69539398460.33",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "bureau",
+        "field": "AMT_CREDIT_SUM_LIMIT",
+        "source_sum": "65695271609.99",
+        "t2_sum": "65695271609.99",
+        "ods_sum": "65695271609.99",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "bureau",
+        "field": "AMT_CREDIT_SUM_OVERDUE",
+        "source_sum": "159560249.00",
+        "t2_sum": "159560249.00",
+        "ods_sum": "159560249.00",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "bureau",
+        "field": "AMT_CREDIT_MAX_OVERDUE",
+        "source_sum": "662108782.00",
+        "t2_sum": "662108782.00",
+        "ods_sum": "662108782.00",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "bureau",
+        "field": "AMT_ANNUITY",
+        "source_sum": "2990095506.00",
+        "t2_sum": "2990095506.00",
+        "ods_sum": "2990095506.00",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "previous_application",
+        "field": "AMT_ANNUITY",
+        "source_sum": "16777067105.48",
+        "t2_sum": "16777067105.48",
+        "ods_sum": "16777067105.48",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "previous_application",
+        "field": "AMT_APPLICATION",
+        "source_sum": "290601626225.00",
+        "t2_sum": "290601626225.00",
+        "ods_sum": "290601626225.00",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "previous_application",
+        "field": "AMT_CREDIT",
+        "source_sum": "191070429285.00",
+        "t2_sum": "191070429285.00",
+        "ods_sum": "191070429285.00",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "previous_application",
+        "field": "AMT_DOWN_PAYMENT",
+        "source_sum": "23603803668.26",
+        "t2_sum": "23603803668.26",
+        "ods_sum": "23603803668.26",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "previous_application",
+        "field": "AMT_GOODS_PRICE",
+        "source_sum": "278978389216.00",
+        "t2_sum": "278978389216.00",
+        "ods_sum": "278978389216.00",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "installments_payments",
+        "field": "AMT_INSTALMENT",
+        "source_sum": "102950855450.30",
+        "t2_sum": "102950855450.30",
+        "ods_sum": "102950855450.30",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "installments_payments",
+        "field": "AMT_PAYMENT",
+        "source_sum": "89909234717.14",
+        "t2_sum": "89909234717.14",
+        "ods_sum": "89909234717.14",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      }
+    ],
+    "all_row_diff_zero": true,
+    "all_amount_diff_zero": true,
+    "total_rows": 1574341,
+    "expected_total_rows": 1574341,
+    "total_diff_ods_minus_t2": 0
+  },
+  "masking_verification": {
+    "join_orphans": {
+      "application": {},
+      "bureau": {
+        "sk_id_curr_not_in_application": 0
+      },
+      "previous_application": {
+        "sk_id_curr_not_in_application": 0
+      },
+      "installments_payments": {
+        "sk_id_curr_not_in_application": 0,
+        "sk_id_prev_not_in_previous_application": 0
+      },
+      "channel_events": {
+        "sk_id_curr_not_in_application": 0
+      }
+    },
+    "distinct_counts": {
+      "application": {
+        "sk_id_curr": 100000
+      },
+      "bureau": {
+        "sk_id_curr": 97922,
+        "sk_id_bureau": 257086
+      },
+      "previous_application": {
+        "sk_id_prev": 190284,
+        "sk_id_curr": 92040
+      },
+      "installments_payments": {
+        "sk_id_prev": 110129,
+        "sk_id_curr": 71037
+      },
+      "channel_events": {
+        "event_id": 199599,
+        "sk_id_curr": 100000
+      }
+    },
+    "masking": {
+      "application": {
+        "masked_fields": [
+          "SK_ID_CURR"
+        ],
+        "masked_fields_physical": [
+          "sk_id_curr"
+        ],
+        "mask_format_bad_rows": 0,
+        "mask_null_rows": 0,
+        "mask_format_bad_by_field": {
+          "sk_id_curr": 0
+        },
+        "mask_null_by_field": {
+          "sk_id_curr": 0
+        },
+        "samples": [
+          {
+            "field": "SK_ID_CURR",
+            "before": "100001",
+            "after_sha256": "934c116b2a5b171f0b44ebc0238389303563e7eecd8e5b2c00bf9e4a0842dca9",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_CURR",
+            "before": "100002",
+            "after_sha256": "8c6003b59cb38454155b9bb618fb2f74ef990affbeeef77a374d792644fafaf1",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_CURR",
+            "before": "100003",
+            "after_sha256": "4265575da19d042ef252fe5cf13e94c4379b527647a74ad48be188f3b86f90cb",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          }
+        ],
+        "all_samples_match": true,
+        "plaintext_sample_leak_count": 0
+      },
+      "bureau": {
+        "masked_fields": [
+          "SK_ID_CURR",
+          "SK_ID_BUREAU"
+        ],
+        "masked_fields_physical": [
+          "sk_id_curr",
+          "sk_id_bureau"
+        ],
+        "mask_format_bad_rows": 0,
+        "mask_null_rows": 0,
+        "mask_format_bad_by_field": {
+          "sk_id_curr": 0,
+          "sk_id_bureau": 0
+        },
+        "mask_null_by_field": {
+          "sk_id_curr": 0,
+          "sk_id_bureau": 0
+        },
+        "samples": [
+          {
+            "field": "SK_ID_CURR",
+            "before": "100001",
+            "after_sha256": "934c116b2a5b171f0b44ebc0238389303563e7eecd8e5b2c00bf9e4a0842dca9",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_BUREAU",
+            "before": "5000002",
+            "after_sha256": "a7144bc0b639f2bc3fcd350ff7b0023bc4b39402238c964bb6ffa023c7297397",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_CURR",
+            "before": "100001",
+            "after_sha256": "934c116b2a5b171f0b44ebc0238389303563e7eecd8e5b2c00bf9e4a0842dca9",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_BUREAU",
+            "before": "5000003",
+            "after_sha256": "2e8d74811fcac787a11915f0bf2e97900647a61918b0c91ad6f941f0b2d95c51",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_CURR",
+            "before": "100001",
+            "after_sha256": "934c116b2a5b171f0b44ebc0238389303563e7eecd8e5b2c00bf9e4a0842dca9",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_BUREAU",
+            "before": "5000004",
+            "after_sha256": "c49919d50673fd33440647a25d03d8ee680e5fefa42a1d5db3ada28eb7cf9e9c",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          }
+        ],
+        "all_samples_match": true,
+        "plaintext_sample_leak_count": 0
+      },
+      "previous_application": {
+        "masked_fields": [
+          "SK_ID_PREV",
+          "SK_ID_CURR"
+        ],
+        "masked_fields_physical": [
+          "sk_id_prev",
+          "sk_id_curr"
+        ],
+        "mask_format_bad_rows": 0,
+        "mask_null_rows": 0,
+        "mask_format_bad_by_field": {
+          "sk_id_prev": 0,
+          "sk_id_curr": 0
+        },
+        "mask_null_by_field": {
+          "sk_id_prev": 0,
+          "sk_id_curr": 0
+        },
+        "samples": [
+          {
+            "field": "SK_ID_PREV",
+            "before": "2000002",
+            "after_sha256": "436245a945eaba662ce21a64d0b5dc062b212bdbb937e44dfbd5f53bb601ee04",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_CURR",
+            "before": "100001",
+            "after_sha256": "934c116b2a5b171f0b44ebc0238389303563e7eecd8e5b2c00bf9e4a0842dca9",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_PREV",
+            "before": "2000003",
+            "after_sha256": "a823cac083c4478878d1158b19eab0518f6cc246bfcd728fcb56969f4e5e1347",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_CURR",
+            "before": "100001",
+            "after_sha256": "934c116b2a5b171f0b44ebc0238389303563e7eecd8e5b2c00bf9e4a0842dca9",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_PREV",
+            "before": "2000004",
+            "after_sha256": "4b92c2f8dfdf73857e7765f1c3b7989e4231af36a70a927fb45e4481bf7100e2",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_CURR",
+            "before": "100001",
+            "after_sha256": "934c116b2a5b171f0b44ebc0238389303563e7eecd8e5b2c00bf9e4a0842dca9",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          }
+        ],
+        "all_samples_match": true,
+        "plaintext_sample_leak_count": 0
+      },
+      "installments_payments": {
+        "masked_fields": [
+          "SK_ID_PREV",
+          "SK_ID_CURR"
+        ],
+        "masked_fields_physical": [
+          "sk_id_prev",
+          "sk_id_curr"
+        ],
+        "mask_format_bad_rows": 0,
+        "mask_null_rows": 0,
+        "mask_format_bad_by_field": {
+          "sk_id_prev": 0,
+          "sk_id_curr": 0
+        },
+        "mask_null_by_field": {
+          "sk_id_prev": 0,
+          "sk_id_curr": 0
+        },
+        "samples": [
+          {
+            "field": "SK_ID_PREV",
+            "before": "2000003",
+            "after_sha256": "a823cac083c4478878d1158b19eab0518f6cc246bfcd728fcb56969f4e5e1347",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_CURR",
+            "before": "100001",
+            "after_sha256": "934c116b2a5b171f0b44ebc0238389303563e7eecd8e5b2c00bf9e4a0842dca9",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_PREV",
+            "before": "2000003",
+            "after_sha256": "a823cac083c4478878d1158b19eab0518f6cc246bfcd728fcb56969f4e5e1347",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_CURR",
+            "before": "100001",
+            "after_sha256": "934c116b2a5b171f0b44ebc0238389303563e7eecd8e5b2c00bf9e4a0842dca9",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_PREV",
+            "before": "2000003",
+            "after_sha256": "a823cac083c4478878d1158b19eab0518f6cc246bfcd728fcb56969f4e5e1347",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_CURR",
+            "before": "100001",
+            "after_sha256": "934c116b2a5b171f0b44ebc0238389303563e7eecd8e5b2c00bf9e4a0842dca9",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          }
+        ],
+        "all_samples_match": true,
+        "plaintext_sample_leak_count": 0
+      },
+      "channel_events": {
+        "masked_fields": [
+          "event_id",
+          "SK_ID_CURR"
+        ],
+        "masked_fields_physical": [
+          "event_id",
+          "sk_id_curr"
+        ],
+        "mask_format_bad_rows": 0,
+        "mask_null_rows": 0,
+        "mask_format_bad_by_field": {
+          "event_id": 0,
+          "sk_id_curr": 0
+        },
+        "mask_null_by_field": {
+          "event_id": 0,
+          "sk_id_curr": 0
+        },
+        "samples": [
+          {
+            "field": "event_id",
+            "before": "EVT-T2-20261228-SEED42-00000001",
+            "after_sha256": "b90427835979fc82d87917eedefdf9a307c6c33320b42daad7872428db1b5bc2",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_CURR",
+            "before": "100001",
+            "after_sha256": "934c116b2a5b171f0b44ebc0238389303563e7eecd8e5b2c00bf9e4a0842dca9",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "event_id",
+            "before": "EVT-T2-20261228-SEED42-00000002",
+            "after_sha256": "dc26aac973c1c738d929d78acce8694c8a0fa5862f7afdaf21de502aefde9333",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_CURR",
+            "before": "100002",
+            "after_sha256": "8c6003b59cb38454155b9bb618fb2f74ef990affbeeef77a374d792644fafaf1",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "event_id",
+            "before": "EVT-T2-20261228-SEED42-00000003",
+            "after_sha256": "23bd6c63222b70cd4489a2673dc4231101e688dac4037fcfcfff91ef84993a8e",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_CURR",
+            "before": "100002",
+            "after_sha256": "8c6003b59cb38454155b9bb618fb2f74ef990affbeeef77a374d792644fafaf1",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          }
+        ],
+        "all_samples_match": true,
+        "plaintext_sample_leak_count": 0
+      }
+    },
+    "distinct_match_source": {
+      "application": {
+        "SK_ID_CURR": true
+      },
+      "bureau": {
+        "SK_ID_CURR": true,
+        "SK_ID_BUREAU": true
+      },
+      "previous_application": {
+        "SK_ID_PREV": true,
+        "SK_ID_CURR": true
+      },
+      "installments_payments": {
+        "SK_ID_PREV": true,
+        "SK_ID_CURR": true
+      },
+      "channel_events": {
+        "event_id": true,
+        "SK_ID_CURR": true
+      }
+    }
+  },
+  "join_consistency_zero_orphans": true,
+  "pg": {
+    "run_id": "b9fb66c4-9501-4ac4-913f-2b59a8ec50c7",
+    "job_name": "seatunnel_ingest",
+    "status": "SUCCEEDED",
+    "exit_code": 0,
+    "rows_read": 1574341,
+    "rows_written": 1574341,
+    "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+    "evidence_label": "模拟",
+    "ledger_row": {
+      "run_id": "b9fb66c4-9501-4ac4-913f-2b59a8ec50c7",
+      "batch_id": "T2-20261228-SEED42",
+      "job_name": "seatunnel_ingest",
+      "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+      "evidence_label": "模拟",
+      "status": "SUCCEEDED",
+      "exit_code": 0,
+      "rows_read": 1574341,
+      "rows_written": 1574341,
+      "source_watermark": "batch:T2-20261228-SEED42:manifest:6c1eb225099c5416",
+      "quality_status": "PASS",
+      "failed_rule_ids": "[]",
+      "image_digest": "finrisk/fin-etl:1.0.0",
+      "config_hash": "ed105e5382fe7071c02c957822d6d1038fe85d21b83e4f8565f361c387500e28",
+      "started_at": "2026-12-28T12:51:33.164931+00:00",
+      "finished_at": "2026-12-28T12:53:30.621685+00:00",
+      "last_heartbeat_at": "2026-12-28T12:53:30.621685+00:00",
+      "target_watermark": "2026-12-28T12:53:30.621685+00:00",
+      "error_summary": null
+    }
+  },
+  "idempotent_partition_layout": {
+    "target_pattern": "warehouse_hdfs/ods/<table>/batch_id=<batch_id>/",
+    "same_batch_partition_replaced": true,
+    "staging_dirs_visible_in_ods_root": false
+  },
+  "finished_at": "2026-12-28T12:53:30.638283+00:00",
+  "elapsed_sec": 117.62
+}

@@ -1,0 +1,52 @@
+{
+  "batch_id": "T2-20261228-SEED42",
+  "gov_etl_runs": [
+    {
+      "run_id": "2a8434f4-1d97-4b2a-b766-94c31394df2a",
+      "batch_id": "T2-20261228-SEED42",
+      "job_name": "seatunnel_ingest",
+      "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+      "evidence_label": "模拟",
+      "status": "SUCCEEDED",
+      "exit_code": 0,
+      "rows_read": 1574341,
+      "rows_written": 1574341,
+      "source_watermark": "batch:T2-20261228-SEED42:manifest:6c1eb225099c5416",
+      "quality_status": "PASS",
+      "failed_rule_ids": "[]",
+      "image_digest": "finrisk/fin-etl:1.0.0",
+      "config_hash": "ed105e5382fe7071c02c957822d6d1038fe85d21b83e4f8565f361c387500e28",
+      "started_at": "2026-12-28T12:49:28.654464+00:00",
+      "finished_at": "2026-12-28T12:51:31.866268+00:00",
+      "last_heartbeat_at": "2026-12-28T12:51:31.866268+00:00",
+      "target_watermark": "2026-12-28T12:51:31.866268+00:00",
+      "error_summary": null
+    },
+    {
+      "run_id": "b9fb66c4-9501-4ac4-913f-2b59a8ec50c7",
+      "batch_id": "T2-20261228-SEED42",
+      "job_name": "seatunnel_ingest",
+      "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+      "evidence_label": "模拟",
+      "status": "SUCCEEDED",
+      "exit_code": 0,
+      "rows_read": 1574341,
+      "rows_written": 1574341,
+      "source_watermark": "batch:T2-20261228-SEED42:manifest:6c1eb225099c5416",
+      "quality_status": "PASS",
+      "failed_rule_ids": "[]",
+      "image_digest": "finrisk/fin-etl:1.0.0",
+      "config_hash": "ed105e5382fe7071c02c957822d6d1038fe85d21b83e4f8565f361c387500e28",
+      "started_at": "2026-12-28T12:51:33.164931+00:00",
+      "finished_at": "2026-12-28T12:53:30.621685+00:00",
+      "last_heartbeat_at": "2026-12-28T12:53:30.621685+00:00",
+      "target_watermark": "2026-12-28T12:53:30.621685+00:00",
+      "error_summary": null
+    }
+  ],
+  "risk_mart_row_counts": {
+    "ads_portfolio_risk_d": 0,
+    "dws_risk_segment_d": 0,
+    "ads_recon_check_d": 0
+  }
+}
