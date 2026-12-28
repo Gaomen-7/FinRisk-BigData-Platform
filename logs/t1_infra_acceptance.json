@@ -1,0 +1,646 @@
+{
+  "generated_at": "2026-12-28T19:44:31+08:00",
+  "repo_root": "D:\\Project\\Data develop",
+  "static": {
+    "passed": true,
+    "errors": [],
+    "service_count": 7,
+    "total_mem_limit_bytes": 10737418239,
+    "total_mem_limit_gib": 10.0,
+    "expected_host_ports": [
+      "1434",
+      "5433",
+      "8001",
+      "8081",
+      "8085",
+      "9090",
+      "16010",
+      "27018"
+    ],
+    "services": {
+      "fin-pg": {
+        "image": "postgres:16",
+        "has_build": false,
+        "mem_limit_literal": "0.7g",
+        "mem_limit_bytes": 751619276,
+        "mem_limit_gib": 0.7,
+        "ports": {
+          "5433": 5432
+        },
+        "container_name": "fin-pg"
+      },
+      "fin-mssql": {
+        "image": "mcr.microsoft.com/mssql/server:2022-latest",
+        "has_build": false,
+        "mem_limit_literal": "2.0g",
+        "mem_limit_bytes": 2147483648,
+        "mem_limit_gib": 2.0,
+        "ports": {
+          "1434": 1433
+        },
+        "container_name": "fin-mssql"
+      },
+      "fin-mongo": {
+        "image": "mongo:7.0",
+        "has_build": false,
+        "mem_limit_literal": "0.8g",
+        "mem_limit_bytes": 858993459,
+        "mem_limit_gib": 0.8,
+        "ports": {
+          "27018": 27017
+        },
+        "container_name": "fin-mongo"
+      },
+      "fin-hbase": {
+        "image": "finrisk/fin-hbase:2.6.7",
+        "has_build": true,
+        "mem_limit_literal": "1.5g",
+        "mem_limit_bytes": 1610612736,
+        "mem_limit_gib": 1.5,
+        "ports": {
+          "16010": 16010,
+          "9090": 9090,
+          "8085": 8085
+        },
+        "container_name": "fin-hbase"
+      },
+      "fin-etl": {
+        "image": "finrisk/fin-etl:1.0.0",
+        "has_build": true,
+        "mem_limit_literal": "3.5g",
+        "mem_limit_bytes": 3758096384,
+        "mem_limit_gib": 3.5,
+        "ports": {},
+        "container_name": "fin-etl"
+      },
+      "fin-api": {
+        "image": "finrisk/fin-api:1.0.0",
+        "has_build": true,
+        "mem_limit_literal": "1.0g",
+        "mem_limit_bytes": 1073741824,
+        "mem_limit_gib": 1.0,
+        "ports": {
+          "8001": 8000
+        },
+        "container_name": "fin-api"
+      },
+      "fin-web": {
+        "image": "finrisk/fin-web:1.0.0",
+        "has_build": true,
+        "mem_limit_literal": "0.5g",
+        "mem_limit_bytes": 536870912,
+        "mem_limit_gib": 0.5,
+        "ports": {
+          "8081": 80
+        },
+        "container_name": "fin-web"
+      }
+    }
+  },
+  "live": {
+    "passed": true,
+    "errors": [],
+    "containers": [
+      {
+        "name": "fin-pg",
+        "container_name": "fin-pg",
+        "image": "postgres:16",
+        "image_id": "sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea",
+        "running": true,
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0,
+        "started_at": "2026-12-28T11:30:33.46154126Z",
+        "mem_limit_bytes": 751619276,
+        "mem_limit_gib": 0.7,
+        "port_bindings": {
+          "5433": 5432
+        },
+        "host_ip_set": [
+          "127.0.0.1"
+        ],
+        "env_flags": {
+          "HBASE_HEAPSIZE": null,
+          "HBASE_MANAGES_ZK": null,
+          "MSSQL_MEMORY_LIMIT_MB": "1408",
+          "MSSQL_PID": "Developer"
+        },
+        "cmd": "postgres -c shared_buffers=128MB -c max_connections=40 -c work_mem=4MB -c effective_cache_size=256MB -c maintenance_work_mem=32MB"
+      },
+      {
+        "name": "fin-mssql",
+        "container_name": "fin-mssql",
+        "image": "mcr.microsoft.com/mssql/server:2022-latest",
+        "image_id": "sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff",
+        "running": true,
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0,
+        "started_at": "2026-12-28T11:30:34.747681156Z",
+        "mem_limit_bytes": 2147483648,
+        "mem_limit_gib": 2.0,
+        "port_bindings": {
+          "1434": 1433
+        },
+        "host_ip_set": [
+          "127.0.0.1"
+        ],
+        "env_flags": {
+          "HBASE_HEAPSIZE": null,
+          "HBASE_MANAGES_ZK": null,
+          "MSSQL_MEMORY_LIMIT_MB": "1408",
+          "MSSQL_PID": "Developer"
+        },
+        "cmd": "/opt/mssql/bin/sqlservr"
+      },
+      {
+        "name": "fin-mongo",
+        "container_name": "fin-mongo",
+        "image": "mongo:7.0",
+        "image_id": "sha256:2e7d41a1f44c2298ee549ab9be485f1e09fc80864b39d55b2a738d7bd8651208",
+        "running": true,
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0,
+        "started_at": "2026-12-28T11:30:34.478859759Z",
+        "mem_limit_bytes": 858993459,
+        "mem_limit_gib": 0.8,
+        "port_bindings": {
+          "27018": 27017
+        },
+        "host_ip_set": [
+          "127.0.0.1"
+        ],
+        "env_flags": {
+          "HBASE_HEAPSIZE": null,
+          "HBASE_MANAGES_ZK": null,
+          "MSSQL_MEMORY_LIMIT_MB": "1408",
+          "MSSQL_PID": "Developer"
+        },
+        "cmd": "mongod --wiredTigerCacheSizeGB 0.25 --bind_ip_all"
+      },
+      {
+        "name": "fin-hbase",
+        "container_name": "fin-hbase",
+        "image": "finrisk/fin-hbase:2.6.7",
+        "image_id": "sha256:8130eba5394f4322ccee6274e3df566fb74a88ab160b082da7faafd5642a0166",
+        "running": true,
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0,
+        "started_at": "2026-12-28T11:32:52.60890451Z",
+        "mem_limit_bytes": 1610612736,
+        "mem_limit_gib": 1.5,
+        "port_bindings": {
+          "16010": 16010,
+          "8085": 8085,
+          "9090": 9090
+        },
+        "host_ip_set": [
+          "127.0.0.1"
+        ],
+        "env_flags": {
+          "HBASE_HEAPSIZE": "768M",
+          "HBASE_MANAGES_ZK": "true",
+          "MSSQL_MEMORY_LIMIT_MB": null,
+          "MSSQL_PID": null
+        },
+        "cmd": ""
+      },
+      {
+        "name": "fin-etl",
+        "container_name": "fin-etl",
+        "image": "finrisk/fin-etl:1.0.0",
+        "image_id": "sha256:c24082fc753a5c03cdadf9f92333b2827e0aa20138f359eb07a834243bb79b42",
+        "running": true,
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0,
+        "started_at": "2026-12-28T11:30:33.922635058Z",
+        "mem_limit_bytes": 3758096384,
+        "mem_limit_gib": 3.5,
+        "port_bindings": {},
+        "host_ip_set": [],
+        "env_flags": {
+          "HBASE_HEAPSIZE": null,
+          "HBASE_MANAGES_ZK": null,
+          "MSSQL_MEMORY_LIMIT_MB": "1408",
+          "MSSQL_PID": "Developer"
+        },
+        "cmd": "sleep infinity"
+      },
+      {
+        "name": "fin-api",
+        "container_name": "fin-api",
+        "image": "finrisk/fin-api:1.0.0",
+        "image_id": "sha256:03f8f2856972048a3892848c1f58d0a56b23186b9fa16c2caedd5a21a1f1e893",
+        "running": true,
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0,
+        "started_at": "2026-12-28T11:30:33.14004242Z",
+        "mem_limit_bytes": 1073741824,
+        "mem_limit_gib": 1.0,
+        "port_bindings": {
+          "8001": 8000
+        },
+        "host_ip_set": [
+          "127.0.0.1"
+        ],
+        "env_flags": {
+          "HBASE_HEAPSIZE": null,
+          "HBASE_MANAGES_ZK": null,
+          "MSSQL_MEMORY_LIMIT_MB": "1408",
+          "MSSQL_PID": "Developer"
+        },
+        "cmd": "uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2"
+      },
+      {
+        "name": "fin-web",
+        "container_name": "fin-web",
+        "image": "finrisk/fin-web:1.0.0",
+        "image_id": "sha256:98249c71e49bbaaa640d4c8e96acb56568570d4e0da6c069cd466b748c91a462",
+        "running": true,
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0,
+        "started_at": "2026-12-28T11:30:33.686665289Z",
+        "mem_limit_bytes": 536870912,
+        "mem_limit_gib": 0.5,
+        "port_bindings": {
+          "8081": 80
+        },
+        "host_ip_set": [
+          "127.0.0.1"
+        ],
+        "env_flags": {
+          "HBASE_HEAPSIZE": null,
+          "HBASE_MANAGES_ZK": null,
+          "MSSQL_MEMORY_LIMIT_MB": null,
+          "MSSQL_PID": null
+        },
+        "cmd": "nginx -g daemon off;"
+      }
+    ],
+    "total_mem_limit_bytes": 10737418239,
+    "total_mem_limit_gib": 10.0,
+    "stats": [
+      {
+        "name": "fin-pg",
+        "mem_usage_raw": "57.29MiB / 716.8MiB",
+        "mem_used_mib": 57.29,
+        "mem_limit_mib": 716.8,
+        "mem_perc": "7.99%",
+        "cpu_perc": "0.00%",
+        "pids": "6"
+      },
+      {
+        "name": "fin-mssql",
+        "mem_usage_raw": "1.243GiB / 2GiB",
+        "mem_used_mib": 1272.83,
+        "mem_limit_mib": 2048.0,
+        "mem_perc": "62.17%",
+        "cpu_perc": "1.52%",
+        "pids": "238"
+      },
+      {
+        "name": "fin-mongo",
+        "mem_usage_raw": "367.8MiB / 819.2MiB",
+        "mem_used_mib": 367.8,
+        "mem_limit_mib": 819.2,
+        "mem_perc": "44.89%",
+        "cpu_perc": "0.57%",
+        "pids": "35"
+      },
+      {
+        "name": "fin-hbase",
+        "mem_usage_raw": "691.8MiB / 1.5GiB",
+        "mem_used_mib": 691.8,
+        "mem_limit_mib": 1536.0,
+        "mem_perc": "45.04%",
+        "cpu_perc": "1.68%",
+        "pids": "336"
+      },
+      {
+        "name": "fin-etl",
+        "mem_usage_raw": "10.26MiB / 3.5GiB",
+        "mem_used_mib": 10.26,
+        "mem_limit_mib": 3584.0,
+        "mem_perc": "0.29%",
+        "cpu_perc": "0.00%",
+        "pids": "2"
+      },
+      {
+        "name": "fin-api",
+        "mem_usage_raw": "113.9MiB / 1GiB",
+        "mem_used_mib": 113.9,
+        "mem_limit_mib": 1024.0,
+        "mem_perc": "11.12%",
+        "cpu_perc": "0.67%",
+        "pids": "8"
+      },
+      {
+        "name": "fin-web",
+        "mem_usage_raw": "15.98MiB / 512MiB",
+        "mem_used_mib": 15.98,
+        "mem_limit_mib": 512.0,
+        "mem_perc": "3.12%",
+        "cpu_perc": "0.00%",
+        "pids": "17"
+      }
+    ],
+    "stats_total_used_mib": 2529.86,
+    "min_uptime_seconds": 701.1,
+    "uptime_gate_seconds": 600.0
+  },
+  "passed": true,
+  "errors": [],
+  "stats_peak_during_smokes": {
+    "samples": {
+      "fin-pg": {
+        "peak_used_mib": 58.07,
+        "sample_raw": "58.07MiB / 716.8MiB",
+        "cpu_perc": "0.00%",
+        "pids": "6"
+      },
+      "fin-mssql": {
+        "peak_used_mib": 1272.83,
+        "sample_raw": "1.243GiB / 2GiB",
+        "cpu_perc": "1.66%",
+        "pids": "237"
+      },
+      "fin-mongo": {
+        "peak_used_mib": 368.1,
+        "sample_raw": "368.1MiB / 819.2MiB",
+        "cpu_perc": "0.81%",
+        "pids": "35"
+      },
+      "fin-hbase": {
+        "peak_used_mib": 692.0,
+        "sample_raw": "692MiB / 1.5GiB",
+        "cpu_perc": "2.47%",
+        "pids": "336"
+      },
+      "fin-etl": {
+        "peak_used_mib": 187.1,
+        "sample_raw": "187.1MiB / 3.5GiB",
+        "cpu_perc": "226.03%",
+        "pids": "42"
+      },
+      "fin-api": {
+        "peak_used_mib": 115.2,
+        "sample_raw": "115.2MiB / 1GiB",
+        "cpu_perc": "19.20%",
+        "pids": "8"
+      },
+      "fin-web": {
+        "peak_used_mib": 16.0,
+        "sample_raw": "16MiB / 512MiB",
+        "cpu_perc": "2.99%",
+        "pids": "17"
+      }
+    },
+    "total_peak_used_mib": 2709.3,
+    "note": "observed peak sampled every ~4s via docker stats --no-stream while all T1 smokes ran"
+  },
+  "smokes": {
+    "fin_etl": {
+      "java_version": {
+        "ok": true,
+        "exit_code": 0,
+        "version_line": "openjdk version \"17.0.21.1\" 2026-11-17"
+      },
+      "pyspark": {
+        "ok": true,
+        "exit_code": 0,
+        "range_count_5": true,
+        "version_line": "PYSPARK_VERSION=3.5.3",
+        "stdout_tail": "PYSPARK_VERSION=3.5.3\nSPARK_RANGE_COUNT=5",
+        "stderr_tail": "Setting default log level to \"WARN\".\nTo adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).\n26/12/28 19:44:35 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable"
+      },
+      "no_root_metastore_or_derby": {
+        "ok": true,
+        "stdout": "CHECKED"
+      },
+      "seatunnel_version": {
+        "ok": true,
+        "exit_code": 0,
+        "source": "starter/seatunnel-starter.jar META-INF/MANIFEST.MF",
+        "output_tail": "Implementation-Version: 3.1.0"
+      },
+      "seatunnel_fake_console": {
+        "ok": true,
+        "exit_code": 0,
+        "finished_marker": true,
+        "has_fake_rows": true,
+        "output_tail": "         ] [main] - [localhost]:5801 [seatunnel-245370] [5.1.7] Shutting down node engine...\n2026-12-28 19:44:47,054 INFO  [o.a.s.e.s.CoordinatorService  ] [pool-8-thread-1] - [localhost]:5801 [seatunnel-245370] [5.1.7] This node become leave active master node, begin clear coordinator service\n2026-12-28 19:44:47,060 INFO  [.s.s.o.e.j.s.AbstractConnector] [main] - Stopped ServerConnector@4703c998{HTTP/1.1, (http/1.1)}{0.0.0.0:8080}\n2026-12-28 19:44:47,060 INFO  [o.a.s.s.o.e.j.s.session       ] [main] - node0 Stopped scavenging\n2026-12-28 19:44:47,061 INFO  [a.s.s.o.e.j.s.h.ContextHandler] [main] - Stopped o.a.s.s.o.e.j.s.ServletContextHandler@52a67293{/,null,STOPPED}\n2026-12-28 19:44:47,063 INFO  [.c.c.DefaultClassLoaderService] [main] - close classloader service\n2026-12-28 19:44:47,064 INFO  [.s.a.m.MetadataProviderManager] [main] - MetadataProvider closed\n2026-12-28 19:44:47,064 INFO  [o.a.s.e.s.EventService        ] [event-forwarder-0] - Event forward thread interrupted\n2026-12-28 19:44:47,070 INFO  [c.h.i.i.NodeExtension         ] [main] - [localhost]:5801 [seatunnel-245370] [5.1.7] Destroying node NodeExtension.\n2026-12-28 19:44:47,072 INFO  [c.h.i.i.Node                  ] [main] - [localhost]:5801 [seatunnel-245370] [5.1.7] Hazelcast Shutdown is completed in 37 ms.\n2026-12-28 19:44:47,073 INFO  [c.h.c.LifecycleService        ] [main] - [localhost]:5801 [seatunnel-245370] [5.1.7] [localhost]:5801 is SHUTDOWN\n2026-12-28 19:44:47,073 INFO  [s.c.s.s.c.ClientExecuteCommand] [main] - Closed HazelcastInstance ......\n2026-12-28 19:44:47,073 INFO  [s.c.s.s.c.ClientExecuteCommand] [main] - Closed metrics executor service ......\n2026-12-28 19:44:47,077 INFO  [s.c.s.s.c.ClientExecuteCommand] [SeaTunnel-CompletableFuture-Thread-6] - run shutdown hook because get close signal\n"
+      },
+      "passed": true,
+      "errors": []
+    },
+    "fin_hbase": {
+      "passed": true,
+      "steps": {
+        "master_status_page": {
+          "ok": true,
+          "detail": {
+            "http_status": 200,
+            "bytes": 49073
+          }
+        },
+        "rest_version_cluster": {
+          "ok": true,
+          "detail": {
+            "http_status": 200,
+            "body": "2.6.7"
+          }
+        },
+        "create_table": {
+          "ok": true,
+          "detail": {
+            "create": {
+              "http_status": 201,
+              "body": ""
+            },
+            "schema_get_status": 200,
+            "schema_exists": true
+          }
+        },
+        "put_cell": {
+          "ok": true,
+          "detail": {
+            "http_status": 200,
+            "body": ""
+          }
+        },
+        "get_cell": {
+          "ok": true,
+          "detail": {
+            "http_status": 200,
+            "decoded_values": [
+              "hello-finrisk-t1"
+            ],
+            "body_preview": "{\"Row\":[{\"key\":\"cm93LTAwMQ==\",\"Cell\":[{\"column\":\"Y2Y6Z3JlZXRpbmc=\",\"timestamp\":1798458287982,\"$\":\"aGVsbG8tZmlucmlzay10MQ==\"}]}]}"
+          }
+        },
+        "delete_table_cleanup": {
+          "ok": true,
+          "detail": {
+            "delete_status": 200,
+            "get_after_delete": 404
+          }
+        },
+        "thrift_9090_tcp": {
+          "ok": true,
+          "detail": {
+            "open": true
+          }
+        }
+      },
+      "errors": [],
+      "exit_code": 0,
+      "stderr_tail": "",
+      "host_master_ui": {
+        "ok": true,
+        "status": 200,
+        "body": "\n\n\n\n\n\n\n\n\n\n<!DOCTYPE html>\n<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Master: ba51193102d8</title>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <meta name=\"description\" content=\"\""
+      },
+      "host_rest_version": {
+        "ok": true,
+        "status": 200,
+        "body": "2.6.7"
+      }
+    },
+    "fin_pg": {
+      "tables": {
+        "ok": true,
+        "all_tables": [
+          "public.gov_etl_runs",
+          "public.gov_quality_results",
+          "risk_mart.ads_portfolio_risk_d",
+          "risk_mart.ads_recon_check_d",
+          "risk_mart.dws_risk_segment_d"
+        ],
+        "risk_mart_tables": [
+          "ads_portfolio_risk_d",
+          "ads_recon_check_d",
+          "dws_risk_segment_d"
+        ],
+        "risk_mart_count": 3,
+        "gov_tables_present": true
+      },
+      "risk_ro_role": {
+        "ok": true,
+        "attributes": "true|false|false|false|false",
+        "settings": "default_transaction_read_only=on, idle_in_transaction_session_timeout=5s, lock_timeout=2s, search_path=risk_mart, pg_catalog, statement_timeout=5s"
+      },
+      "risk_ro_select_whitelist": {
+        "ok": true,
+        "results": {
+          "ads_portfolio_risk_d": {
+            "exit_code": 0,
+            "stdout": "0",
+            "stderr": ""
+          },
+          "dws_risk_segment_d": {
+            "exit_code": 0,
+            "stdout": "0",
+            "stderr": ""
+          },
+          "ads_recon_check_d": {
+            "exit_code": 0,
+            "stdout": "0",
+            "stderr": ""
+          }
+        }
+      },
+      "risk_ro_blocked_public": {
+        "ok": true,
+        "exit_code": 1,
+        "error": "ERROR:  permission denied for schema public\nLINE 1: SELECT count(*) FROM public.gov_etl_runs\n                             ^"
+      },
+      "risk_ro_blocked_write": {
+        "ok": true,
+        "exit_code": 1,
+        "error": "ERROR:  cannot execute INSERT in a read-only transaction"
+      },
+      "passed": true,
+      "errors": []
+    },
+    "fin_mssql": {
+      "passed": true,
+      "exit_code": 0,
+      "version_line": "Microsoft SQL Server 2022 (RTM-CU28-GDR) (KB5133578) - 16.0.4335.5 (X64) ",
+      "host_tcp_1434": true,
+      "stderr_tail": ""
+    },
+    "fin_mongo": {
+      "passed": true,
+      "exit_code": 0,
+      "ping_output": "{\"ok\":1}",
+      "host_tcp_27018": true
+    },
+    "fin_api": {
+      "passed": true,
+      "health": {
+        "ok": true,
+        "status": 200,
+        "body": "{\"status\":\"ok\",\"service\":\"fin-api\",\"version\":\"0.1.0-t1\",\"stage\":\"T1\",\"timestamp\":\"2026-12-28T11:44:51.620601+00:00\"}"
+      },
+      "healthz": {
+        "ok": true,
+        "status": 200,
+        "body": "{\"status\":\"ok\",\"service\":\"fin-api\",\"stage\":\"T1\"}"
+      }
+    },
+    "fin_web": {
+      "passed": true,
+      "health": {
+        "ok": true,
+        "status": 200,
+        "body": "{\"status\":\"ok\",\"service\":\"fin-web\",\"stage\":\"T1\"}"
+      },
+      "healthz": {
+        "ok": true,
+        "status": 200,
+        "body": "ok"
+      },
+      "api_health_proxy": {
+        "ok": true,
+        "status": 200,
+        "body": "{\"status\":\"ok\",\"service\":\"fin-api\",\"version\":\"0.1.0-t1\",\"stage\":\"T1\",\"timestamp\":\"2026-12-28T11:44:51.650658+00:00\"}"
+      }
+    },
+    "host_loopback_ports": {
+      "passed": true,
+      "ports": {
+        "5433": true,
+        "1434": true,
+        "27018": true,
+        "16010": true,
+        "9090": true,
+        "8085": true,
+        "8001": true,
+        "8081": true
+      }
+    },
+    "component_flags": {
+      "fin_etl": true,
+      "fin_hbase": true,
+      "fin_pg": true,
+      "fin_mssql": true,
+      "fin_mongo": true,
+      "fin_api": true,
+      "fin_web": true,
+      "host_loopback_ports": true
+    },
+    "all_passed": true
+  }
+}

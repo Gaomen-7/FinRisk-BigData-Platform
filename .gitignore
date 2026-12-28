@@ -36,6 +36,8 @@ chroma_db/
 
 # --- Wheels, packages & build artifacts ---
 *.whl
+*.tar.gz
+*.tgz
 *.egg-info/
 build/
 dist/
@@ -45,6 +47,7 @@ node_modules/
 # --- Logs & runtime PID/state ---
 logs/*
 !logs/.gitkeep
+!logs/t*.json
 *.log
 *.out
 *.pid

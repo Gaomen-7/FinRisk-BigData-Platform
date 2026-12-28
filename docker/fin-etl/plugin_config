@@ -1,0 +1,11 @@
+--
+-- FinRisk-BigData-Platform | SeaTunnel 3.1.0 connector set (Zeta engine)
+-- Parsed by bin/install-plugin.sh inside the image build; lines starting with "-" are separators.
+--
+--connectors-v2--
+connector-fake
+connector-console
+connector-jdbc
+connector-mongodb
+connector-file-local
+--end--

@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<!--
+  FinRisk-BigData-Platform | HBase 2.6.7 Standalone configuration
+  - Single embedded HMaster JVM (cluster.distributed=false) + built-in ZooKeeper (HBASE_MANAGES_ZK=true)
+  - Local filesystem root under /opt/hbase-data (named volume hbase_data), no HDFS container
+  - Master Web UI: 16010, REST gateway: 8085 (hbase.rest.port), Thrift: 9090
+-->
+<configuration>
+  <property>
+    <name>hbase.cluster.distributed</name>
+    <value>false</value>
+  </property>
+  <property>
+    <name>hbase.rootdir</name>
+    <value>file:///opt/hbase-data/hbase</value>
+  </property>
+  <property>
+    <name>hbase.unsafe.stream.capability.enforce</name>
+    <value>false</value>
+  </property>
+  <property>
+    <name>hbase.wal.provider</name>
+    <value>filesystem</value>
+  </property>
+  <property>
+    <name>hbase.zookeeper.quorum</name>
+    <value>127.0.0.1</value>
+  </property>
+  <property>
+    <name>hbase.zookeeper.property.clientPort</name>
+    <value>2181</value>
+  </property>
+  <property>
+    <name>hbase.zookeeper.property.dataDir</name>
+    <value>/opt/hbase-data/zookeeper</value>
+  </property>
+  <property>
+    <name>hbase.master.port</name>
+    <value>16000</value>
+  </property>
+  <property>
+    <name>hbase.master.info.port</name>
+    <value>16010</value>
+  </property>
+  <property>
+    <name>hbase.master.info.bindAddress</name>
+    <value>0.0.0.0</value>
+  </property>
+  <property>
+    <name>hbase.regionserver.port</name>
+    <value>16020</value>
+  </property>
+  <property>
+    <name>hbase.regionserver.info.port</name>
+    <value>16030</value>
+  </property>
+  <property>
+    <name>hbase.regionserver.info.bindAddress</name>
+    <value>0.0.0.0</value>
+  </property>
+  <!-- HBase REST has a separate embedded WEB UI ("infoServer"); its default 8085 collides with
+       hbase.rest.port=8085. Move the internal-only info UI to 8086 (not published). -->
+  <property>
+    <name>hbase.rest.info.port</name>
+    <value>8086</value>
+  </property>
+  <property>
+    <name>hbase.rest.info.bindAddress</name>
+    <value>127.0.0.1</value>
+  </property>
+  <property>
+    <name>hbase.rest.port</name>
+    <value>8085</value>
+  </property>
+  <property>
+    <name>hbase.rest.host</name>
+    <value>0.0.0.0</value>
+  </property>
+  <property>
+    <name>hbase.thrift.port</name>
+    <value>9090</value>
+  </property>
+  <property>
+    <name>hbase.thrift.host</name>
+    <value>0.0.0.0</value>
+  </property>
+  <!-- Memory-lean tunables for the 1.5 GiB container -->
+  <property>
+    <name>hbase.regionserver.global.memstore.size</name>
+    <value>0.2</value>
+  </property>
+  <property>
+    <name>hfile.block.cache.size</name>
+    <value>0.2</value>
+  </property>
+  <property>
+    <name>hbase.hregion.memstore.flush.size</name>
+    <value>33554432</value>
+  </property>
+  <property>
+    <name>hbase.regionserver.handler.count</name>
+    <value>10</value>
+  </property>
+  <property>
+    <name>hbase.regionserver.maxlogs</name>
+    <value>8</value>
+  </property>
+  <property>
+    <name>hbase.procedure.store.wal.use.hsync</name>
+    <value>false</value>
+  </property>
+  <property>
+    <name>hbase.master.start.timeout.localhost.regionserver</name>
+    <value>120000</value>
+  </property>
+</configuration>
