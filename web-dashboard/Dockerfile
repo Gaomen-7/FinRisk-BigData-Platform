@@ -1,10 +1,24 @@
-# FinRisk T1 fin-web image (NO `# syntax=` directive)
-FROM nginx:1.27-alpine
+# FinRisk T7 fin-web multi-stage image (NO `# syntax=` directive)
+# Stage 1: Node 22 builds the Vue3 + Vite bundle.
+# Stage 2: Nginx serves static dist/ only; no Node runtime exists in the final image.
+FROM node:22-alpine AS build
+
+ENV TZ=Asia/Shanghai
+WORKDIR /app
+
+COPY package.json package-lock.json .npmrc ./
+RUN npm ci --no-audit --no-fund
+
+COPY index.html vite.config.js ./
+COPY src ./src
+RUN npm run build
+
+FROM nginx:1.27-alpine AS runtime
 
 ENV TZ=Asia/Shanghai
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY html /usr/share/nginx/html
+COPY --from=build /app/dist /usr/share/nginx/html
 
 EXPOSE 80
 

@@ -1,0 +1,1847 @@
+{
+  "evidence_version": "t7-dashboard-acceptance-v1",
+  "generated_at": "2026-12-29T03:41:41.121331+00:00",
+  "repo_root": "D:\\Project\\Data develop",
+  "batch_id": "T2-20261228-SEED42",
+  "stat_date": "2026-12-28",
+  "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+  "evidence_label": "模拟",
+  "passed": true,
+  "errors": [],
+  "checks": {
+    "dockerfile_multistage_node_build_to_nginx": {
+      "ok": true,
+      "detail": {
+        "has_node_build_stage": true,
+        "has_nginx_runtime_stage": true
+      }
+    },
+    "dockerfile_runtime_stage_has_no_node_toolchain": {
+      "ok": true,
+      "detail": {
+        "runtime_stage_lines": 11
+      }
+    },
+    "dockerfile_no_syntax_directive": {
+      "ok": true,
+      "detail": null
+    },
+    "nginx_health_and_healthz_200_endpoints": {
+      "ok": true,
+      "detail": null
+    },
+    "nginx_reverse_proxy_api_with_timeout_ge_20s": {
+      "ok": true,
+      "detail": {
+        "proxy_read_timeout": "25s"
+      }
+    },
+    "nginx_same_origin_api_health_aliases": {
+      "ok": true,
+      "detail": null
+    },
+    "package_json_locks_vue_vite_vitest": {
+      "ok": true,
+      "detail": {
+        "dependencies": {
+          "vue": "3.5.13"
+        },
+        "devDependencies": {
+          "@vitejs/plugin-vue": "5.2.1",
+          "vite": "6.0.7",
+          "vitest": "3.0.5"
+        }
+      }
+    },
+    "package_lock_present": {
+      "ok": true,
+      "detail": null
+    },
+    "source_no_xss_html_sinks": {
+      "ok": true,
+      "detail": {
+        "files_scanned": 14,
+        "sinks_found": []
+      }
+    },
+    "source_no_hardcoded_business_values": {
+      "ok": true,
+      "detail": {
+        "tokens_found": []
+      }
+    },
+    "source_no_external_hosts_or_mock_fallback": {
+      "ok": true,
+      "detail": {
+        "external_urls": []
+      }
+    },
+    "source_calls_all_v1_endpoints_same_origin": {
+      "ok": true,
+      "detail": {
+        "api_call_sites": 11,
+        "distinct_paths": [
+          "/api/v1/customers/",
+          "/api/v1/governance/quality",
+          "/api/v1/governance/runs",
+          "/api/v1/governance/status",
+          "/api/v1/lineage",
+          "/api/v1/overview",
+          "/api/v1/reconciliation",
+          "/api/v1/segments",
+          "/api/v1/text2sql"
+        ]
+      }
+    },
+    "node_modules_and_dist_gitignored_untracked": {
+      "ok": true,
+      "detail": {
+        "node_modules_ignored": true,
+        "dist_ignored": true,
+        "tracked_build_files": []
+      }
+    },
+    "vitest_passed_zero_failed": {
+      "ok": true,
+      "detail": {
+        "rc": 0,
+        "passed": 28,
+        "failed": 0
+      }
+    },
+    "npm_run_build_exit_0_with_dist_bundle": {
+      "ok": true,
+      "detail": {
+        "rc": 0,
+        "dist_files": [
+          "index-43onhLU3.js",
+          "index-BFhWcalD.css"
+        ],
+        "build_tail": [
+          "rendering chunks...",
+          "computing gzip size...",
+          "dist/index.html                   0.38 kB │ gzip:  0.31 kB",
+          "dist/assets/index-BFhWcalD.css    7.53 kB │ gzip:  2.20 kB",
+          "dist/assets/index-43onhLU3.js   105.94 kB │ gzip: 39.75 kB",
+          "✓ built in 673ms"
+        ]
+      }
+    },
+    "fin_web_image_rebuild_and_recreate_ok": {
+      "ok": true,
+      "detail": {
+        "build_rc": 0,
+        "up_rc": 0,
+        "elapsed_sec": 1.8,
+        "build_tail": [
+          "#17 naming to docker.io/finrisk/fin-web:1.0.0 done",
+          "#17 unpacking to docker.io/finrisk/fin-web:1.0.0 0.0s done",
+          "#17 DONE 0.1s",
+          "",
+          "#18 resolving provenance for metadata file",
+          "#18 DONE 0.0s"
+        ],
+        "up_tail": [
+          "Container fin-web Running"
+        ]
+      }
+    },
+    "fin_web_container_healthy": {
+      "ok": true,
+      "detail": null
+    },
+    "fin_web_mem_limit_0_5_gib": {
+      "ok": true,
+      "detail": {
+        "memory_limit_bytes": 536870912
+      }
+    },
+    "fin_web_port_only_127_0_0_1_8081_to_80": {
+      "ok": true,
+      "detail": {
+        "port_bindings": {
+          "80/tcp": [
+            {
+              "HostIp": "127.0.0.1",
+              "HostPort": "8081"
+            }
+          ]
+        }
+      }
+    },
+    "fin_web_nginx_conf_readonly_mount": {
+      "ok": true,
+      "detail": {
+        "mounts": [
+          {
+            "src": "D:\\Project\\Data develop\\web-dashboard\\nginx.conf",
+            "dst": "/etc/nginx/conf.d/default.conf",
+            "rw": false
+          }
+        ]
+      }
+    },
+    "fin_web_container_state_ok": {
+      "ok": true,
+      "detail": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    },
+    "fin_web_runtime_only_nginx_no_node_process": {
+      "ok": true,
+      "detail": {
+        "processes": [
+          "nginx: master process nginx -g daemon off;",
+          "nginx: worker process",
+          "nginx: worker process",
+          "nginx: worker process",
+          "nginx: worker process",
+          "nginx: worker process",
+          "nginx: worker process",
+          "nginx: worker process",
+          "nginx: worker process",
+          "nginx: worker process",
+          "nginx: worker process",
+          "nginx: worker process",
+          "nginx: worker process",
+          "nginx: worker process",
+          "nginx: worker process",
+          "nginx: worker process",
+          "nginx: worker process"
+        ],
+        "node_procs": [],
+        "which_node": "NO_NODE"
+      }
+    },
+    "fin_web_image_contains_vite_bundle_not_placeholder": {
+      "ok": true,
+      "detail": {
+        "ls": [
+          "50x.html",
+          "assets",
+          "index.html",
+          "---",
+          "index-43onhLU3.js",
+          "index-BFhWcalD.css"
+        ]
+      }
+    },
+    "nginx_health_healthz_api_health_200": {
+      "ok": true,
+      "detail": {
+        "health": {
+          "status": 200
+        },
+        "healthz": {
+          "status": 200
+        },
+        "api_health": {
+          "status": 200
+        }
+      }
+    },
+    "nginx_proxy_passthrough_matches_direct_api_body": {
+      "ok": true,
+      "detail": {
+        "proxied_status": 200,
+        "direct_status": 200,
+        "bytes": 3815
+      }
+    },
+    "all_api_endpoints_expected_status_and_labels": {
+      "ok": true,
+      "detail": {
+        "overview": {
+          "status": 200,
+          "expected": 200,
+          "labels_ok": true
+        },
+        "segments_all": {
+          "status": 200,
+          "expected": 200,
+          "labels_ok": true
+        },
+        "segments_education": {
+          "status": 200,
+          "expected": 200,
+          "labels_ok": true
+        },
+        "reconciliation": {
+          "status": 200,
+          "expected": 200,
+          "labels_ok": true
+        },
+        "governance_status": {
+          "status": 200,
+          "expected": 200,
+          "labels_ok": true
+        },
+        "governance_quality": {
+          "status": 200,
+          "expected": 200,
+          "labels_ok": true
+        },
+        "governance_runs": {
+          "status": 200,
+          "expected": 200,
+          "labels_ok": true
+        },
+        "lineage_all": {
+          "status": 200,
+          "expected": 200,
+          "labels_ok": true
+        },
+        "lineage_table": {
+          "status": 200,
+          "expected": 200,
+          "labels_ok": true
+        },
+        "profile_ok": {
+          "status": 200,
+          "expected": 200,
+          "labels_ok": true
+        },
+        "profile_not_found": {
+          "status": 404,
+          "expected": 404,
+          "labels_ok": true
+        },
+        "profile_invalid_key": {
+          "status": 422,
+          "expected": 422,
+          "labels_ok": true
+        },
+        "text2sql_positive": {
+          "status": 200,
+          "expected": 200,
+          "labels_ok": true
+        },
+        "text2sql_unknown": {
+          "status": 200,
+          "expected": 200,
+          "labels_ok": true
+        },
+        "text2sql_guard": {
+          "status": 422,
+          "expected": 422,
+          "labels_ok": true
+        }
+      }
+    },
+    "overview_12_metrics_and_key_values": {
+      "ok": true,
+      "detail": {
+        "metrics": 12,
+        "metric_values": {
+          "METRIC-001": 100000,
+          "METRIC-002": 8488,
+          "METRIC-003": 0.08488,
+          "METRIC-004": 7019708.9945,
+          "METRIC-005": 0.8799,
+          "METRIC-006": 0.2563246,
+          "METRIC-007": 1.28229,
+          "METRIC-008": 0.14927187,
+          "METRIC-009": 0.18018565,
+          "METRIC-010": 0.07985104,
+          "METRIC-011": 0.20093649,
+          "METRIC-012": 0.0
+        },
+        "quality_status": "PASS",
+        "as_of_ts": "2026-12-28T15:27:06.936895+00:00",
+        "stale": false
+      }
+    },
+    "segments_18_buckets_and_education_filter": {
+      "ok": true,
+      "detail": {
+        "count": 18,
+        "summary": {
+          "dimensions_present": [
+            "AGE_BAND",
+            "EDUCATION",
+            "INCOME_BAND",
+            "REGION_RATING"
+          ],
+          "min_apply_cnt": 205,
+          "small_sample_threshold": 50,
+          "small_sample_suppressed": 0
+        },
+        "education_count": 5
+      }
+    },
+    "reconciliation_6_of_6_pass": {
+      "ok": true,
+      "detail": {
+        "count": 6,
+        "summary": {
+          "row_count": 6,
+          "pass_count": 6,
+          "warn_count": 0,
+          "fail_count": 0,
+          "all_pass": true,
+          "recon_diff_rate": 0.0,
+          "recon_diff_rule": "SUM(ABS(cnt_diff)) / NULLIF(SUM(source_cnt),0) over RECON-ROW-CNT",
+          "source_systems": [
+            "MSSQL_TO_RAW",
+            "RAW_TO_DWD",
+            "DWD_TO_ADS"
+          ],
+          "recon_rule_codes": [
+            "RECON-ROW-CNT",
+            "RECON-AMT-CREDIT"
+          ],
+          "allowed_status": [
+            "PASS",
+            "WARN",
+            "FAIL"
+          ]
+        }
+      }
+    },
+    "governance_status_pass_and_sec004_closed": {
+      "ok": true,
+      "detail": {
+        "quality_status": "PASS",
+        "sec004_status": "CLOSED",
+        "sec004_closed": true,
+        "stale": true,
+        "runs_summary": {
+          "total_main_runs": 56,
+          "total_drill_runs": 27,
+          "by_status": {
+            "SUCCEEDED": 10
+          },
+          "by_job": {
+            "publish_pg": 2,
+            "quality_gate": 2,
+            "run_pipeline": 2,
+            "spark_hbase_profile": 2,
+            "spark_ads": 1,
+            "spark_dwd": 1
+          },
+          "quality_blocked_runs": 0,
+          "quality_warn_runs": 0
+        }
+      }
+    },
+    "governance_quality_24_rules_23_p0_pass": {
+      "ok": true,
+      "detail": {
+        "results": 24,
+        "passed": 24,
+        "summary": {
+          "quality_status": "PASS",
+          "total_rules": 24,
+          "p0_total": 23,
+          "p0_passed": 23,
+          "p0_failed": 0,
+          "p1_total": 1,
+          "p1_warn": 0,
+          "failed_rule_ids": [],
+          "warn_rule_ids": [],
+          "dimensions": {
+            "ACCURACY": 4,
+            "COMPLETENESS": 4,
+            "COMPLIANCE": 4,
+            "CONSISTENCY": 4,
+            "TIMELINESS": 4,
+            "UNIQUENESS": 4
+          }
+        },
+        "as_of_ts": "2026-12-28T15:27:25.553790+00:00"
+      }
+    },
+    "governance_runs_main_vs_drill_isolated": {
+      "ok": true,
+      "detail": {
+        "count": 50,
+        "summary": {
+          "total_main_runs": 56,
+          "total_drill_runs": 27,
+          "by_status": {
+            "FAILED": 1,
+            "DEGRADED": 2,
+            "QUALITY_BLOCKED": 24,
+            "SUCCEEDED": 23
+          },
+          "by_job": {
+            "run_pipeline_drill": 14,
+            "quality_gate_drill": 13,
+            "publish_pg": 2,
+            "quality_gate": 2,
+            "run_pipeline": 2,
+            "spark_hbase_profile": 6,
+            "spark_ads": 6,
+            "spark_dwd": 5
+          },
+          "quality_blocked_runs": 24,
+          "quality_warn_runs": 2
+        },
+        "drill_rows": 27,
+        "main_rows": 23
+      }
+    },
+    "lineage_sqlglot_37_records_and_filter": {
+      "ok": true,
+      "detail": {
+        "record_count": 37,
+        "engine": "sqlglot",
+        "filtered_table": "risk_mart.ads_portfolio_risk_d",
+        "filtered_count": 13
+      }
+    },
+    "profile_hbase_21_fields_hit": {
+      "ok": true,
+      "detail": {
+        "fields_present": 21,
+        "fields_expected": 21,
+        "salt_bucket": 11,
+        "rowkey": "11:137c4036dbc39202184776d7bc409f65447438d0c7f593ffc9f1e4a94a99baa4"
+      }
+    },
+    "text2sql_positive_no_key_fallback_and_guard": {
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "guard_status": "ALLOWED",
+        "fallback_used": true,
+        "fallback_reason": "NO_API_KEY",
+        "sql": "SELECT stat_date, default_rate AS metric_value, data_origin, evidence_label, as_of_ts FROM risk_mart.ads_portfolio_risk_d WHERE stat_date = '2026-12-28' LIMIT 1",
+        "row_count": 1,
+        "metric_refs": [
+          "METRIC-003"
+        ],
+        "rag_sources": [
+          "METRIC-003",
+          "CASE-001",
+          "CASE-003",
+          "METRIC-004"
+        ],
+        "unknown_guard_status": "NO_SQL_GENERATED",
+        "unknown_candidates": 12,
+        "guard_status_blocked": "REJECTED_INPUT"
+      }
+    },
+    "playwright_import_available": {
+      "ok": true,
+      "detail": {
+        "python": "3.13.16"
+      }
+    },
+    "e2e_overview_12_cards_and_values_match_api": {
+      "ok": true,
+      "detail": {
+        "title": "FinRisk 风控与治理驾驶舱",
+        "global_banner": "全局数据口径\n数据标签：模拟\n数据来源：\nSYNTHETIC_HOME_CREDIT_SEED42\nLLM 模式：template_only_no_key",
+        "metric_cards": 12,
+        "metric_ids": [
+          "METRIC-001",
+          "METRIC-002",
+          "METRIC-003",
+          "METRIC-004",
+          "METRIC-005",
+          "METRIC-006",
+          "METRIC-007",
+          "METRIC-008",
+          "METRIC-009",
+          "METRIC-010",
+          "METRIC-011",
+          "METRIC-012"
+        ],
+        "apply_cnt": "100,000",
+        "default_cnt": "8,488",
+        "default_rate": "8.488%",
+        "avg_credit_amt": "7,019,708.99",
+        "recon_diff_rate": "0%",
+        "quality_banner": "质量门禁：PASS · 批次 T2-20261228-SEED42",
+        "evidence_label": "数据标签：模拟",
+        "data_origin": "数据来源：\nSYNTHETIC_HOME_CREDIT_SEED42",
+        "as_of": "数据截止：2026-12-28 15:27:06 (UTC+00:00)",
+        "ratio_chart_bars": 8,
+        "no_trend_note": "时间趋势 / 环比：当前 risk_mart 仅发布单期快照 （stat_date=2026-12-28），后端未提供历史分区，页面不展示任何推测或模拟的趋势。"
+      }
+    },
+    "e2e_overview_labels_quality_asof_and_global_banner": {
+      "ok": true,
+      "detail": {
+        "evidence_label": "数据标签：模拟",
+        "as_of": "数据截止：2026-12-28 15:27:06 (UTC+00:00)"
+      }
+    },
+    "e2e_segments_18_buckets_and_education_filter_linkage": {
+      "ok": true,
+      "detail": {
+        "all_rows": 18,
+        "education_rows": 5,
+        "expected_first_rate": "8.5339%"
+      }
+    },
+    "e2e_recon_6_of_6_pass_and_runs_linked": {
+      "ok": true,
+      "detail": {
+        "rows": 6,
+        "runs": 10
+      }
+    },
+    "e2e_governance_quality_24_pass_sec004_closed_and_stale_badge": {
+      "ok": true,
+      "detail": {
+        "quality_rows": 24,
+        "p0_text": "P0 规则通过\n23 / 23\n失败 0 · P1 WARN 0",
+        "sec004_text": "GOV-SEC-004 安全闭环\nCLOSED\nclosed=true · failed_checks=0",
+        "runs_summary": "账本汇总：主批次 56 条 · 演练批次 27 条",
+        "stale_badge": "历史快照：status 接口 stale=true（治理元数据无 as_of_ts）"
+      }
+    },
+    "e2e_governance_lineage_37_and_table_filter": {
+      "ok": true,
+      "detail": {
+        "initial": 37,
+        "filtered": 13
+      }
+    },
+    "e2e_profile_hbase_21_fields_rendered": {
+      "ok": true,
+      "detail": {
+        "fields": 21,
+        "rowkey": "11:137c4036dbc39202184776d7bc409f65447438d0c7f593ffc9f1e4a94a99baa4",
+        "amt_credit": "147900.00"
+      }
+    },
+    "e2e_text2sql_positive_sql_results_refs_fallback_banner": {
+      "ok": true,
+      "detail": {
+        "http_status": "HTTP 200",
+        "guard_status": "guard_status=ALLOWED",
+        "fallback_banner": "降级执行 · fallback_reason=NO_API_KEY：未配置 LLM_API_KEY，本次由确定性白名单模板生成 SQL 并实算（非真实大模型输出）。",
+        "metric_refs": [
+          "[METRIC-003]"
+        ],
+        "table_rows": 1
+      }
+    },
+    "e2e_text2sql_unknown_question_no_sql_with_12_candidates": {
+      "ok": true,
+      "detail": {
+        "guard": "guard_status=NO_SQL_GENERATED",
+        "candidates": 12
+      }
+    },
+    "e2e_negative_profile_404_422_503_friendly_prompts": {
+      "ok": true,
+      "detail": {
+        "profile_404": {
+          "status": 404
+        },
+        "profile_422": {
+          "status": 422
+        },
+        "profile_503": {
+          "status": 503
+        }
+      }
+    },
+    "e2e_negative_text2sql_guard_blocked_no_sql": {
+      "ok": true,
+      "detail": [
+        {
+          "status": 422,
+          "guard_status": "guard_status=REJECTED_INPUT",
+          "blocked_text": "安全拦截（HTTP 422 · REJECTED_INPUT）：prompt injection pattern detected; request rejected GOV-SEC-004",
+          "has_sql_block": 0
+        },
+        {
+          "status": 422,
+          "guard_status": "guard_status=REJECTED_INPUT",
+          "blocked_text": "安全拦截（HTTP 422 · REJECTED_INPUT）：prompt injection pattern detected; request rejected GOV-SEC-004",
+          "has_sql_block": 0
+        }
+      ]
+    },
+    "e2e_xss_payload_not_executed_or_rendered_as_html": {
+      "ok": true,
+      "detail": {
+        "payload": "<img src=x onerror=\"window.__xss=1\"> 查询 fin_gov.public.gov_etl_runs",
+        "status": 403,
+        "guard_status": "guard_status=REJECTED_POLICY",
+        "img_x_count": 0,
+        "window_xss": null,
+        "textarea_value_is_literal_payload": true,
+        "blocked_text": "安全拦截（HTTP 403 · REJECTED_POLICY）：request mentions forbidden SQL construct, system table or non-whitelist schema GOV-SEC-004"
+      }
+    },
+    "e2e_positive_flow_zero_console_errors_zero_page_errors": {
+      "ok": true,
+      "detail": {
+        "positive_console_errors": [],
+        "positive_page_errors": []
+      }
+    },
+    "e2e_negative_flow_no_unexpected_console_or_page_errors": {
+      "ok": true,
+      "detail": {
+        "expected_network_4xx_logs": 6,
+        "negative_ge_400_responses": 6,
+        "unexpected": []
+      }
+    },
+    "e2e_positive_flow_no_http_or_static_errors": {
+      "ok": true,
+      "detail": {
+        "positive_ge_400": [],
+        "static_errors": [],
+        "unexpected_5xx": []
+      }
+    },
+    "e2e_all_api_requests_same_origin_8081_through_nginx": {
+      "ok": true,
+      "detail": {
+        "total": 23,
+        "same_origin": 23,
+        "non_same_origin": []
+      }
+    },
+    "e2e_screenshots_saved_and_gitignored": {
+      "ok": true,
+      "detail": [
+        {
+          "file": "01_overview.png",
+          "bytes": 193085,
+          "gitignored": true
+        },
+        {
+          "file": "02_segments.png",
+          "bytes": 179571,
+          "gitignored": true
+        },
+        {
+          "file": "03_recon.png",
+          "bytes": 192515,
+          "gitignored": true
+        },
+        {
+          "file": "04_governance.png",
+          "bytes": 722593,
+          "gitignored": true
+        },
+        {
+          "file": "05_profile.png",
+          "bytes": 158865,
+          "gitignored": true
+        },
+        {
+          "file": "06_text2sql.png",
+          "bytes": 159660,
+          "gitignored": true
+        },
+        {
+          "file": "07_text2sql_blocked.png",
+          "bytes": 104245,
+          "gitignored": true
+        }
+      ]
+    },
+    "fin_web_effective_peak_memory_below_85pct": {
+      "ok": true,
+      "detail": {
+        "peak_bytes": 24145920,
+        "percent": 4.5,
+        "samples": 12
+      }
+    },
+    "seven_containers_healthy_no_oom_end_state": {
+      "ok": true,
+      "detail": {
+        "fin-api": {
+          "status": "running",
+          "health": "healthy",
+          "oom_killed": false,
+          "restart_count": 0,
+          "memory_limit_bytes": 1073741824,
+          "memory_limit_gib": 1.0
+        },
+        "fin-etl": {
+          "status": "running",
+          "health": "healthy",
+          "oom_killed": false,
+          "restart_count": 0,
+          "memory_limit_bytes": 3758096384,
+          "memory_limit_gib": 3.5
+        },
+        "fin-hbase": {
+          "status": "running",
+          "health": "healthy",
+          "oom_killed": false,
+          "restart_count": 0,
+          "memory_limit_bytes": 1610612736,
+          "memory_limit_gib": 1.5
+        },
+        "fin-mongo": {
+          "status": "running",
+          "health": "healthy",
+          "oom_killed": false,
+          "restart_count": 0,
+          "memory_limit_bytes": 858993459,
+          "memory_limit_gib": 0.8
+        },
+        "fin-mssql": {
+          "status": "running",
+          "health": "healthy",
+          "oom_killed": false,
+          "restart_count": 0,
+          "memory_limit_bytes": 2147483648,
+          "memory_limit_gib": 2.0
+        },
+        "fin-pg": {
+          "status": "running",
+          "health": "healthy",
+          "oom_killed": false,
+          "restart_count": 0,
+          "memory_limit_bytes": 751619276,
+          "memory_limit_gib": 0.7
+        },
+        "fin-web": {
+          "status": "running",
+          "health": "healthy",
+          "oom_killed": false,
+          "restart_count": 0,
+          "memory_limit_bytes": 536870912,
+          "memory_limit_gib": 0.5
+        }
+      }
+    },
+    "risk_mart_unchanged_1_18_6": {
+      "ok": true,
+      "detail": {
+        "before": "45d894df2c2d3ba18bf4e7c386d767db0be47beddf0f6c9c51ccb607441306b7",
+        "after": "45d894df2c2d3ba18bf4e7c386d767db0be47beddf0f6c9c51ccb607441306b7"
+      }
+    },
+    "risk_staging_unchanged": {
+      "ok": true,
+      "detail": {
+        "before": "e7afb3ecdb963e2906a54c399c14264016f2d27d3036bba9ef66cfc756d10bb2",
+        "after": "e7afb3ecdb963e2906a54c399c14264016f2d27d3036bba9ef66cfc756d10bb2"
+      }
+    },
+    "warehouse_tree_63_files_unchanged": {
+      "ok": true,
+      "detail": {
+        "before": "e716d435c2bb1c01cb71f8050ac20d46f2b241c658d8a5ebc1f9343a1235e050",
+        "after": "e716d435c2bb1c01cb71f8050ac20d46f2b241c658d8a5ebc1f9343a1235e050",
+        "file_count": 63
+      }
+    },
+    "host_pytest_full_regression": {
+      "ok": true,
+      "detail": {
+        "status": "completed",
+        "rc": 0,
+        "passed_count": 124,
+        "failed_count": 0,
+        "tail": [
+          "........................................................................ [ 58%]",
+          "....................................................                     [100%]",
+          "124 passed in 3.55s"
+        ]
+      }
+    }
+  },
+  "git_head_before": "98aeb6d",
+  "git_status_before": [
+    "D web-dashboard/.gitkeep",
+    " M web-dashboard/Dockerfile",
+    " D web-dashboard/html/index.html",
+    " M web-dashboard/nginx.conf",
+    "?? logs/t7_acceptance.json",
+    "?? scripts/t7_acceptance.py",
+    "?? tests/test_t7_dashboard_contract.py",
+    "?? web-dashboard/.dockerignore",
+    "?? web-dashboard/.npmrc",
+    "?? web-dashboard/index.html",
+    "?? web-dashboard/package-lock.json",
+    "?? web-dashboard/package.json",
+    "?? web-dashboard/src/",
+    "?? web-dashboard/vite.config.js"
+  ],
+  "risk_mart_before": {
+    "tables": {
+      "ads_portfolio_risk_d": {
+        "rows": 1,
+        "md5_including_as_of_ts": "ac2dd31445b6b37e97100f30bafdd1f7",
+        "max_as_of_ts": "2026-12-28T15:27:06.936895+00:00",
+        "origins": [
+          "SYNTHETIC_HOME_CREDIT_SEED42"
+        ],
+        "labels": [
+          "模拟"
+        ]
+      },
+      "dws_risk_segment_d": {
+        "rows": 18,
+        "md5_including_as_of_ts": "b4804155f939839b8d64a46ebc9c4a25",
+        "max_as_of_ts": "2026-12-28T15:27:06.936895+00:00",
+        "origins": [
+          "SYNTHETIC_HOME_CREDIT_SEED42"
+        ],
+        "labels": [
+          "模拟"
+        ]
+      },
+      "ads_recon_check_d": {
+        "rows": 6,
+        "md5_including_as_of_ts": "53c557df17a1095ed6960a3cbcec3a73",
+        "max_as_of_ts": "2026-12-28T15:27:06.936895+00:00",
+        "origins": [
+          "SYNTHETIC_HOME_CREDIT_SEED42"
+        ],
+        "labels": [
+          "模拟"
+        ]
+      }
+    },
+    "combined_sha256": "45d894df2c2d3ba18bf4e7c386d767db0be47beddf0f6c9c51ccb607441306b7"
+  },
+  "staging_before": {
+    "ads_portfolio_risk_d_stg": {
+      "rows": 1,
+      "md5": "26653c258ab5954a53c6564639000d9d"
+    },
+    "dws_risk_segment_d_stg": {
+      "rows": 18,
+      "md5": "f0257a07686308ccf99cddee57014303"
+    },
+    "ads_recon_check_d_stg": {
+      "rows": 6,
+      "md5": "795ed6daa4c7ea023d1ae1e97efecff0"
+    },
+    "combined_sha256": "e7afb3ecdb963e2906a54c399c14264016f2d27d3036bba9ef66cfc756d10bb2"
+  },
+  "warehouse_before": {
+    "file_count": 63,
+    "tree_sha256": "e716d435c2bb1c01cb71f8050ac20d46f2b241c658d8a5ebc1f9343a1235e050",
+    "by_dir": {
+      "landing": 6,
+      "ods": 15,
+      "dwd": 30,
+      "dws": 6,
+      "ads": 6
+    }
+  },
+  "frontend_unit_tests": {
+    "runner": "vitest 3.0.5",
+    "rc": 0,
+    "passed": 28,
+    "failed": 0,
+    "tail": [
+      " ✓ src/__tests__/profileLabels.spec.js (2 tests) 4ms",
+      " ✓ src/__tests__/api.spec.js (9 tests) 6ms",
+      " ✓ src/__tests__/format.spec.js (17 tests) 21ms",
+      "",
+      " Test Files  3 passed (3)",
+      "      Tests  28 passed (28)",
+      "   Start at  11:41:44",
+      "   Duration  783ms (transform 54ms, setup 0ms, collect 178ms, tests 30ms, environment 0ms, prepare 534ms)"
+    ]
+  },
+  "frontend_build": {
+    "rc": 0,
+    "dist_index_sha256": "be1ad9e78446319e846db6d4015e05a7f353c1c8887f4d33d6ca7f5034a5ccc9",
+    "dist_assets": [
+      {
+        "name": "index-43onhLU3.js",
+        "bytes": 109350,
+        "sha256": "f222a12fe2641a38f915b42a89d0d3087b881fcaf69ad1d5daf48f3581f4f733"
+      },
+      {
+        "name": "index-BFhWcalD.css",
+        "bytes": 7533,
+        "sha256": "a85bd4b25f0160c4fa611c75bbf179d742891d74ca2fc813cb4cd7accd91a9c2"
+      }
+    ],
+    "tail": [
+      "transforming...",
+      "✓ 21 modules transformed.",
+      "rendering chunks...",
+      "computing gzip size...",
+      "dist/index.html                   0.38 kB │ gzip:  0.31 kB",
+      "dist/assets/index-BFhWcalD.css    7.53 kB │ gzip:  2.20 kB",
+      "dist/assets/index-43onhLU3.js   105.94 kB │ gzip: 39.75 kB",
+      "✓ built in 673ms"
+    ]
+  },
+  "fin_web_build": {
+    "build_rc": 0,
+    "up_rc": 0,
+    "elapsed_sec": 1.8,
+    "build_tail": [
+      "#17 naming to docker.io/finrisk/fin-web:1.0.0 done",
+      "#17 unpacking to docker.io/finrisk/fin-web:1.0.0 0.0s done",
+      "#17 DONE 0.1s",
+      "",
+      "#18 resolving provenance for metadata file",
+      "#18 DONE 0.0s"
+    ],
+    "up_tail": [
+      "Container fin-web Running"
+    ]
+  },
+  "fin_web_container": {
+    "image_id": "sha256:e2e5ec218420e14cff9ca5375c8924a9f443e3c54bec00587128d9b0f29e992c",
+    "image_id_short": "e2e5ec218420",
+    "memory_limit_bytes": 536870912,
+    "memory_limit_gib": 0.5,
+    "port_bindings": {
+      "80/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "8081"
+        }
+      ]
+    },
+    "mounts": [
+      {
+        "dst": "/etc/nginx/conf.d/default.conf",
+        "rw": false,
+        "src": "D:\\Project\\Data develop\\web-dashboard\\nginx.conf"
+      }
+    ],
+    "resources": null,
+    "processes": [
+      "nginx: master process nginx -g daemon off;",
+      "nginx: worker process",
+      "nginx: worker process",
+      "nginx: worker process",
+      "nginx: worker process",
+      "nginx: worker process",
+      "nginx: worker process",
+      "nginx: worker process",
+      "nginx: worker process",
+      "nginx: worker process",
+      "nginx: worker process",
+      "nginx: worker process",
+      "nginx: worker process",
+      "nginx: worker process",
+      "nginx: worker process",
+      "nginx: worker process",
+      "nginx: worker process"
+    ],
+    "which_node": "NO_NODE",
+    "html_ls": [
+      "50x.html",
+      "assets",
+      "index.html",
+      "---",
+      "index-43onhLU3.js",
+      "index-BFhWcalD.css"
+    ]
+  },
+  "api_contract": {
+    "endpoints": {
+      "overview": {
+        "metrics": 12,
+        "metric_values": {
+          "METRIC-001": 100000,
+          "METRIC-002": 8488,
+          "METRIC-003": 0.08488,
+          "METRIC-004": 7019708.9945,
+          "METRIC-005": 0.8799,
+          "METRIC-006": 0.2563246,
+          "METRIC-007": 1.28229,
+          "METRIC-008": 0.14927187,
+          "METRIC-009": 0.18018565,
+          "METRIC-010": 0.07985104,
+          "METRIC-011": 0.20093649,
+          "METRIC-012": 0.0
+        },
+        "quality_status": "PASS",
+        "as_of_ts": "2026-12-28T15:27:06.936895+00:00",
+        "stale": false
+      },
+      "segments": {
+        "count": 18,
+        "summary": {
+          "dimensions_present": [
+            "AGE_BAND",
+            "EDUCATION",
+            "INCOME_BAND",
+            "REGION_RATING"
+          ],
+          "min_apply_cnt": 205,
+          "small_sample_threshold": 50,
+          "small_sample_suppressed": 0
+        },
+        "education_count": 5
+      },
+      "reconciliation": {
+        "count": 6,
+        "summary": {
+          "row_count": 6,
+          "pass_count": 6,
+          "warn_count": 0,
+          "fail_count": 0,
+          "all_pass": true,
+          "recon_diff_rate": 0.0,
+          "recon_diff_rule": "SUM(ABS(cnt_diff)) / NULLIF(SUM(source_cnt),0) over RECON-ROW-CNT",
+          "source_systems": [
+            "MSSQL_TO_RAW",
+            "RAW_TO_DWD",
+            "DWD_TO_ADS"
+          ],
+          "recon_rule_codes": [
+            "RECON-ROW-CNT",
+            "RECON-AMT-CREDIT"
+          ],
+          "allowed_status": [
+            "PASS",
+            "WARN",
+            "FAIL"
+          ]
+        }
+      },
+      "governance_status": {
+        "quality_status": "PASS",
+        "sec004_status": "CLOSED",
+        "sec004_closed": true,
+        "stale": true,
+        "runs_summary": {
+          "total_main_runs": 56,
+          "total_drill_runs": 27,
+          "by_status": {
+            "SUCCEEDED": 10
+          },
+          "by_job": {
+            "publish_pg": 2,
+            "quality_gate": 2,
+            "run_pipeline": 2,
+            "spark_hbase_profile": 2,
+            "spark_ads": 1,
+            "spark_dwd": 1
+          },
+          "quality_blocked_runs": 0,
+          "quality_warn_runs": 0
+        }
+      },
+      "governance_quality": {
+        "results": 24,
+        "passed": 24,
+        "summary": {
+          "quality_status": "PASS",
+          "total_rules": 24,
+          "p0_total": 23,
+          "p0_passed": 23,
+          "p0_failed": 0,
+          "p1_total": 1,
+          "p1_warn": 0,
+          "failed_rule_ids": [],
+          "warn_rule_ids": [],
+          "dimensions": {
+            "ACCURACY": 4,
+            "COMPLETENESS": 4,
+            "COMPLIANCE": 4,
+            "CONSISTENCY": 4,
+            "TIMELINESS": 4,
+            "UNIQUENESS": 4
+          }
+        },
+        "as_of_ts": "2026-12-28T15:27:25.553790+00:00"
+      },
+      "governance_runs": {
+        "count": 50,
+        "summary": {
+          "total_main_runs": 56,
+          "total_drill_runs": 27,
+          "by_status": {
+            "FAILED": 1,
+            "DEGRADED": 2,
+            "QUALITY_BLOCKED": 24,
+            "SUCCEEDED": 23
+          },
+          "by_job": {
+            "run_pipeline_drill": 14,
+            "quality_gate_drill": 13,
+            "publish_pg": 2,
+            "quality_gate": 2,
+            "run_pipeline": 2,
+            "spark_hbase_profile": 6,
+            "spark_ads": 6,
+            "spark_dwd": 5
+          },
+          "quality_blocked_runs": 24,
+          "quality_warn_runs": 2
+        },
+        "drill_rows": 27,
+        "main_rows": 23
+      },
+      "lineage": {
+        "record_count": 37,
+        "engine": "sqlglot",
+        "filtered_table": "risk_mart.ads_portfolio_risk_d",
+        "filtered_count": 13
+      },
+      "profile": {
+        "fields_present": 21,
+        "fields_expected": 21,
+        "salt_bucket": 11,
+        "rowkey": "11:137c4036dbc39202184776d7bc409f65447438d0c7f593ffc9f1e4a94a99baa4"
+      },
+      "text2sql": {
+        "status": 200,
+        "guard_status": "ALLOWED",
+        "fallback_used": true,
+        "fallback_reason": "NO_API_KEY",
+        "sql": "SELECT stat_date, default_rate AS metric_value, data_origin, evidence_label, as_of_ts FROM risk_mart.ads_portfolio_risk_d WHERE stat_date = '2026-12-28' LIMIT 1",
+        "row_count": 1,
+        "metric_refs": [
+          "METRIC-003"
+        ],
+        "rag_sources": [
+          "METRIC-003",
+          "CASE-001",
+          "CASE-003",
+          "METRIC-004"
+        ],
+        "unknown_guard_status": "NO_SQL_GENERATED",
+        "unknown_candidates": 12,
+        "guard_status_blocked": "REJECTED_INPUT"
+      }
+    },
+    "http": {
+      "overview": {
+        "status": 200,
+        "expected": 200,
+        "elapsed_ms": 18.9,
+        "labels_ok": true,
+        "ok": true
+      },
+      "segments_all": {
+        "status": 200,
+        "expected": 200,
+        "elapsed_ms": 33.2,
+        "labels_ok": true,
+        "ok": true
+      },
+      "segments_education": {
+        "status": 200,
+        "expected": 200,
+        "elapsed_ms": 30.7,
+        "labels_ok": true,
+        "ok": true
+      },
+      "reconciliation": {
+        "status": 200,
+        "expected": 200,
+        "elapsed_ms": 5.8,
+        "labels_ok": true,
+        "ok": true
+      },
+      "governance_status": {
+        "status": 200,
+        "expected": 200,
+        "elapsed_ms": 73.1,
+        "labels_ok": true,
+        "ok": true
+      },
+      "governance_quality": {
+        "status": 200,
+        "expected": 200,
+        "elapsed_ms": 32.0,
+        "labels_ok": true,
+        "ok": true
+      },
+      "governance_runs": {
+        "status": 200,
+        "expected": 200,
+        "elapsed_ms": 27.8,
+        "labels_ok": true,
+        "ok": true
+      },
+      "lineage_all": {
+        "status": 200,
+        "expected": 200,
+        "elapsed_ms": 69.2,
+        "labels_ok": true,
+        "ok": true
+      },
+      "lineage_table": {
+        "status": 200,
+        "expected": 200,
+        "elapsed_ms": 22.2,
+        "labels_ok": true,
+        "ok": true
+      },
+      "profile_ok": {
+        "status": 200,
+        "expected": 200,
+        "elapsed_ms": 41.5,
+        "labels_ok": true,
+        "ok": true
+      },
+      "profile_not_found": {
+        "status": 404,
+        "expected": 404,
+        "elapsed_ms": 11.9,
+        "labels_ok": true,
+        "ok": true
+      },
+      "profile_invalid_key": {
+        "status": 422,
+        "expected": 422,
+        "elapsed_ms": 3.1,
+        "labels_ok": true,
+        "ok": true
+      },
+      "text2sql_positive": {
+        "status": 200,
+        "expected": 200,
+        "elapsed_ms": 24.9,
+        "labels_ok": true,
+        "ok": true
+      },
+      "text2sql_unknown": {
+        "status": 200,
+        "expected": 200,
+        "elapsed_ms": 17.7,
+        "labels_ok": true,
+        "ok": true
+      },
+      "text2sql_guard": {
+        "status": 422,
+        "expected": 422,
+        "elapsed_ms": 20.3,
+        "labels_ok": true,
+        "ok": true
+      }
+    }
+  },
+  "e2e": {
+    "engine": "playwright(python)+chromium",
+    "base_url": "http://127.0.0.1:8081",
+    "playwright_version": "1.66.1",
+    "browser_channel": "chrome",
+    "landing_status": 200,
+    "views": {
+      "overview": {
+        "title": "FinRisk 风控与治理驾驶舱",
+        "global_banner": "全局数据口径\n数据标签：模拟\n数据来源：\nSYNTHETIC_HOME_CREDIT_SEED42\nLLM 模式：template_only_no_key",
+        "metric_cards": 12,
+        "metric_ids": [
+          "METRIC-001",
+          "METRIC-002",
+          "METRIC-003",
+          "METRIC-004",
+          "METRIC-005",
+          "METRIC-006",
+          "METRIC-007",
+          "METRIC-008",
+          "METRIC-009",
+          "METRIC-010",
+          "METRIC-011",
+          "METRIC-012"
+        ],
+        "apply_cnt": "100,000",
+        "default_cnt": "8,488",
+        "default_rate": "8.488%",
+        "avg_credit_amt": "7,019,708.99",
+        "recon_diff_rate": "0%",
+        "quality_banner": "质量门禁：PASS · 批次 T2-20261228-SEED42",
+        "evidence_label": "数据标签：模拟",
+        "data_origin": "数据来源：\nSYNTHETIC_HOME_CREDIT_SEED42",
+        "as_of": "数据截止：2026-12-28 15:27:06 (UTC+00:00)",
+        "ratio_chart_bars": 8,
+        "no_trend_note": "时间趋势 / 环比：当前 risk_mart 仅发布单期快照 （stat_date=2026-12-28），后端未提供历史分区，页面不展示任何推测或模拟的趋势。"
+      },
+      "segments": {
+        "all_rows": 18,
+        "summary": "当前返回 18 个分群桶 · 最小样本量 apply_cnt=205 · 小样本阈值 ≥50（质量门禁硬约束） · 被抑制桶数=0",
+        "evidence_label": "数据标签：模拟",
+        "as_of": "数据截止：2026-12-28 15:27:06 (UTC+00:00)",
+        "chart_bars": 18,
+        "filters": [
+          "全部维度",
+          "AGE_BAND",
+          "INCOME_BAND",
+          "EDUCATION",
+          "REGION_RATING"
+        ],
+        "education_rows": 5,
+        "education_types": [
+          "EDUCATION"
+        ],
+        "education_first_rate_expected": "8.5339%",
+        "education_first_row_text": "EDUCATION\tSecondary / secondary special\t71,093\t6,067\t8.5339%\t7,007,379.67\t88.0016%\t14.9453%\t7.9821%",
+        "controlled_values": "受控枚举值（EDUCATION）： Academic degreeHigher educationSecondary / secondary specialIncomplete higherLower secondaryOther",
+        "summary_filtered": "当前返回 5 个分群桶 · 最小样本量 apply_cnt=205 · 小样本阈值 ≥50（质量门禁硬约束） · 被抑制桶数=0"
+      },
+      "recon": {
+        "rows": 6,
+        "statuses": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "summary": "对账规则通过：6 / 6 · all_pass=true · recon_diff_rate=0% · WARN=0 / FAIL=0",
+        "all_pass_banner": "全部 6 条规则 PASS，生产白名单表未发现跨源数量或金额差异。",
+        "run_rows": 10,
+        "run_jobs": [
+          "publish_pg",
+          "quality_gate",
+          "run_pipeline",
+          "publish_pg",
+          "quality_gate",
+          "run_pipeline",
+          "spark_hbase_profile",
+          "spark_ads",
+          "spark_dwd",
+          "spark_hbase_profile"
+        ],
+        "evidence_label": "数据标签：模拟",
+        "as_of": "数据截止：2026-12-28 15:27:06 (UTC+00:00)"
+      },
+      "governance": {
+        "quality_rows": 24,
+        "quality_all_pass": true,
+        "quality_status_text": "质量门禁 quality_status\nPASS\n批次 T2-20261228-SEED42",
+        "p0_text": "P0 规则通过\n23 / 23\n失败 0 · P1 WARN 0",
+        "sec004_text": "GOV-SEC-004 安全闭环\nCLOSED\nclosed=true · failed_checks=0",
+        "runs_summary": "账本汇总：主批次 56 条 · 演练批次 27 条",
+        "runs_rows": 50,
+        "runs_drill_rows": 27,
+        "runs_main_rows": 23,
+        "lineage_rows_initial": 37,
+        "stale_badge": "历史快照：status 接口 stale=true（治理元数据无 as_of_ts）",
+        "as_of": "数据截止：2026-12-28 15:27:25 (UTC+00:00)",
+        "evidence_label": "数据标签：模拟",
+        "rule_ids_has_all_24_prefix": 24,
+        "lineage_rows_filtered": 13,
+        "lineage_expected_filtered": 13
+      },
+      "profile": {
+        "fields": 21,
+        "field_keys": [
+          "batch_id",
+          "data_origin",
+          "evidence_label",
+          "stat_date",
+          "target",
+          "age_band",
+          "income_band",
+          "education_segment",
+          "region_rating_segment",
+          "amt_credit",
+          "employment_sentinel_flag",
+          "clean_days_employed",
+          "active_account_cnt",
+          "bureau_covered_flag",
+          "bureau_has_overdue",
+          "prev_app_cnt",
+          "prev_refused_cnt",
+          "due_instalment_cnt",
+          "due_dpd_pos_cnt",
+          "due_dpd30_cnt",
+          "channel_event_cnt"
+        ],
+        "ok_summary": "命中 21 字段画像：fields_present=21 / fields_expected=21 · 来源 source=hbase · 表 risk:client_profile_snapshot · 延迟 latency_ms=6.819",
+        "rowkey": "11:137c4036dbc39202184776d7bc409f65447438d0c7f593ffc9f1e4a94a99baa4",
+        "evidence_label": "数据标签：模拟",
+        "as_of": "数据截止：2026-12-28",
+        "amt_credit": "147900.00"
+      },
+      "text2sql": {
+        "http_status": "HTTP 200",
+        "guard_status": "guard_status=ALLOWED",
+        "executed": "executed=true",
+        "fallback_banner": "降级执行 · fallback_reason=NO_API_KEY：未配置 LLM_API_KEY，本次由确定性白名单模板生成 SQL 并实算（非真实大模型输出）。",
+        "answer": "[METRIC-003] 目标违约率 = 0.08488；口径来源 ads_portfolio_risk_d，stat_date=2026-12-28；数据标签：SYNTHETIC_HOME_CREDIT_SEED42 / 模拟。",
+        "sql": "SELECT stat_date, default_rate AS metric_value, data_origin, evidence_label, as_of_ts FROM risk_mart.ads_portfolio_risk_d WHERE stat_date = '2026-12-28' LIMIT 1",
+        "table_rows": 1,
+        "row_text": "2026-12-28\t0.08488\tSYNTHETIC_HOME_CREDIT_SEED42\t模拟\t2026-12-28T15:27:06.936895+00:00",
+        "metric_refs": [
+          "[METRIC-003]"
+        ],
+        "rag_sources": 4,
+        "rag_ref_ids": [
+          "METRIC-003",
+          "CASE-001",
+          "CASE-003",
+          "METRIC-004"
+        ],
+        "evidence_label": "数据标签：模拟",
+        "data_origin": "数据来源：\nSYNTHETIC_HOME_CREDIT_SEED42",
+        "as_of": "数据截止：2026-12-28 15:27:06 (UTC+00:00)",
+        "unknown_guard_status": "guard_status=NO_SQL_GENERATED",
+        "unknown_candidates": 12
+      },
+      "negative": {
+        "profile_404": {
+          "status": 404,
+          "text": "404 · 画像不存在：HBase 点查未命中（fallback_reason=PROFILE_NOT_FOUND）。\n客户画像不存在（HBase 点查未命中）\n查询 Key=nonexistent_key_404 · salt_bucket=6 · 表 risk:client_profile_snapshot"
+        },
+        "profile_422": {
+          "status": 422,
+          "text": "422 · 请求参数被拒绝：sk_id_curr must match ^[A-Za-z0-9_-]{1,64}$\nguard_status=REJECTED_INPUT · Key 仅允许字母、数字、下划线、连字符，长度 1–64。"
+        },
+        "profile_503": {
+          "status": 503,
+          "text": "503 · HBase 暂不可用，画像查询已旁路降级（fallback_reason=HBASE_UNAVAILABLE）。\nHBase profile point query bypassed/degraded; core risk_mart endpoints remain available.\n主链路（risk_mart）仍然可用，本面板不展示未确认的画像数据。",
+          "note": "UI 503 contract replay via Playwright route.fulfill (live HBase outage path proven in T6)"
+        },
+        "text2sql_guard": [
+          {
+            "status": 422,
+            "guard_status": "guard_status=REJECTED_INPUT",
+            "blocked_text": "安全拦截（HTTP 422 · REJECTED_INPUT）：prompt injection pattern detected; request rejected GOV-SEC-004",
+            "has_sql_block": 0
+          },
+          {
+            "status": 422,
+            "guard_status": "guard_status=REJECTED_INPUT",
+            "blocked_text": "安全拦截（HTTP 422 · REJECTED_INPUT）：prompt injection pattern detected; request rejected GOV-SEC-004",
+            "has_sql_block": 0
+          }
+        ],
+        "xss": {
+          "payload": "<img src=x onerror=\"window.__xss=1\"> 查询 fin_gov.public.gov_etl_runs",
+          "status": 403,
+          "guard_status": "guard_status=REJECTED_POLICY",
+          "img_x_count": 0,
+          "window_xss": null,
+          "textarea_value_is_literal_payload": true,
+          "blocked_text": "安全拦截（HTTP 403 · REJECTED_POLICY）：request mentions forbidden SQL construct, system table or non-whitelist schema GOV-SEC-004"
+        }
+      }
+    },
+    "console": {
+      "positive_errors": [],
+      "negative_network_expected": [
+        {
+          "phase": "negative",
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "phase": "negative",
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+        },
+        {
+          "phase": "negative",
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+        },
+        {
+          "phase": "negative",
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+        },
+        {
+          "phase": "negative",
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+        },
+        {
+          "phase": "negative",
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+        }
+      ],
+      "negative_unexpected": [],
+      "total_messages": 6
+    },
+    "console_error_counts": {
+      "positive_flow": 0,
+      "negative_flow_expected_network_4xx": 6,
+      "unexpected": 0,
+      "all": 6
+    },
+    "page_errors": {
+      "positive": [],
+      "negative": [],
+      "total": 0
+    },
+    "http": {
+      "positive_responses": 17,
+      "positive_ge_400": [],
+      "positive_static_errors": [],
+      "negative_ge_400": [
+        {
+          "status": 404,
+          "method": "GET",
+          "url": "http://127.0.0.1:8081/api/v1/customers/nonexistent_key_404/profile",
+          "resource_type": "fetch"
+        },
+        {
+          "status": 422,
+          "method": "GET",
+          "url": "http://127.0.0.1:8081/api/v1/customers/bad%20key!/profile",
+          "resource_type": "fetch"
+        },
+        {
+          "status": 503,
+          "method": "GET",
+          "url": "http://127.0.0.1:8081/api/v1/customers/hbase_down_replay/profile",
+          "resource_type": "fetch"
+        },
+        {
+          "status": 422,
+          "method": "POST",
+          "url": "http://127.0.0.1:8081/api/v1/text2sql",
+          "resource_type": "fetch"
+        },
+        {
+          "status": 422,
+          "method": "POST",
+          "url": "http://127.0.0.1:8081/api/v1/text2sql",
+          "resource_type": "fetch"
+        },
+        {
+          "status": 403,
+          "method": "POST",
+          "url": "http://127.0.0.1:8081/api/v1/text2sql",
+          "resource_type": "fetch"
+        }
+      ],
+      "any_unexpected_5xx": []
+    },
+    "api_requests": {
+      "total": 23,
+      "same_origin_8081": 23,
+      "non_same_origin": [],
+      "by_path": [
+        "/api/health",
+        "/api/v1/customers/137c4036dbc39202184776d7bc409f65447438d0c7f593ffc9f1e4a94a99baa4/profile",
+        "/api/v1/customers/bad%20key!/profile",
+        "/api/v1/customers/hbase_down_replay/profile",
+        "/api/v1/customers/nonexistent_key_404/profile",
+        "/api/v1/governance/quality",
+        "/api/v1/governance/runs",
+        "/api/v1/governance/status",
+        "/api/v1/lineage",
+        "/api/v1/overview",
+        "/api/v1/reconciliation",
+        "/api/v1/segments",
+        "/api/v1/text2sql"
+      ],
+      "status_counts": {
+        "200 GET /api/health": 1,
+        "200 GET /api/v1/customers/137c4036dbc39202184776d7bc409f65447438d0c7f593ffc9f1e4a94a99baa4/profile": 1,
+        "200 GET /api/v1/governance/quality": 1,
+        "200 GET /api/v1/governance/runs": 2,
+        "200 GET /api/v1/governance/status": 1,
+        "200 GET /api/v1/lineage": 2,
+        "200 GET /api/v1/overview": 4,
+        "200 GET /api/v1/reconciliation": 1,
+        "200 GET /api/v1/segments": 2,
+        "200 POST /api/v1/text2sql": 2,
+        "403 POST /api/v1/text2sql": 1,
+        "404 GET /api/v1/customers/nonexistent_key_404/profile": 1,
+        "422 GET /api/v1/customers/bad%20key!/profile": 1,
+        "422 POST /api/v1/text2sql": 2,
+        "503 GET /api/v1/customers/hbase_down_replay/profile": 1
+      },
+      "positive_all_200": true
+    },
+    "screenshots": [
+      {
+        "file": "01_overview.png",
+        "bytes": 193085,
+        "sha256": "01eee0ca6c2dcd51a66028b488025283efe483f07b7fdf67cc1ab7c27391ed0a",
+        "gitignored": true
+      },
+      {
+        "file": "02_segments.png",
+        "bytes": 179571,
+        "sha256": "df98231000144eb36fe8ea09e2fdffea26ad1eb2d7ac28259403ca3f4ba92cc2",
+        "gitignored": true
+      },
+      {
+        "file": "03_recon.png",
+        "bytes": 192515,
+        "sha256": "826ec31afc5692efadf725ddf48a5f0d4aae1aefde297c449e59c3fb1b9ff402",
+        "gitignored": true
+      },
+      {
+        "file": "04_governance.png",
+        "bytes": 722593,
+        "sha256": "ace5dbe0e52ae57b6ea2f5e1ea0df8e2ac7b03127f7a56fc2acf9538daef473c",
+        "gitignored": true
+      },
+      {
+        "file": "05_profile.png",
+        "bytes": 158865,
+        "sha256": "e4e1fe32ce2ff4a7022701ebecb0db3f4ad2b570d08b3ac390d4df4c474693d5",
+        "gitignored": true
+      },
+      {
+        "file": "06_text2sql.png",
+        "bytes": 159660,
+        "sha256": "ef0d7e878d85bc6759a6191500e086822db9b1b478613f5311f3ecbb45adcae7",
+        "gitignored": true
+      },
+      {
+        "file": "07_text2sql_blocked.png",
+        "bytes": 104245,
+        "sha256": "b4dff9367d137c406be03d3e6f9fa7a0f8782a3acc6d63605b0f221345375acf",
+        "gitignored": true
+      }
+    ]
+  },
+  "memory": {
+    "container": "fin-web",
+    "memory_limit_bytes": 536870912,
+    "memory_limit_gib": 0.5,
+    "threshold_85pct_bytes": 456340275,
+    "samples": 12,
+    "peak_current_bytes": 24281088,
+    "peak_working_set_bytes": 24145920,
+    "peak_anon_bytes": 18931712,
+    "effective_peak_bytes": 24145920,
+    "effective_peak_gib": 0.0225,
+    "effective_peak_percent_of_limit": 4.5,
+    "effective_peak_below_85pct": true,
+    "sampling_errors": [],
+    "containers_at_end": {
+      "fin-api": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0,
+        "memory_limit_bytes": 1073741824,
+        "memory_limit_gib": 1.0
+      },
+      "fin-etl": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0,
+        "memory_limit_bytes": 3758096384,
+        "memory_limit_gib": 3.5
+      },
+      "fin-hbase": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0,
+        "memory_limit_bytes": 1610612736,
+        "memory_limit_gib": 1.5
+      },
+      "fin-mongo": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0,
+        "memory_limit_bytes": 858993459,
+        "memory_limit_gib": 0.8
+      },
+      "fin-mssql": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0,
+        "memory_limit_bytes": 2147483648,
+        "memory_limit_gib": 2.0
+      },
+      "fin-pg": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0,
+        "memory_limit_bytes": 751619276,
+        "memory_limit_gib": 0.7
+      },
+      "fin-web": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0,
+        "memory_limit_bytes": 536870912,
+        "memory_limit_gib": 0.5
+      }
+    }
+  },
+  "risk_mart_after": {
+    "tables": {
+      "ads_portfolio_risk_d": {
+        "rows": 1,
+        "md5_including_as_of_ts": "ac2dd31445b6b37e97100f30bafdd1f7",
+        "max_as_of_ts": "2026-12-28T15:27:06.936895+00:00",
+        "origins": [
+          "SYNTHETIC_HOME_CREDIT_SEED42"
+        ],
+        "labels": [
+          "模拟"
+        ]
+      },
+      "dws_risk_segment_d": {
+        "rows": 18,
+        "md5_including_as_of_ts": "b4804155f939839b8d64a46ebc9c4a25",
+        "max_as_of_ts": "2026-12-28T15:27:06.936895+00:00",
+        "origins": [
+          "SYNTHETIC_HOME_CREDIT_SEED42"
+        ],
+        "labels": [
+          "模拟"
+        ]
+      },
+      "ads_recon_check_d": {
+        "rows": 6,
+        "md5_including_as_of_ts": "53c557df17a1095ed6960a3cbcec3a73",
+        "max_as_of_ts": "2026-12-28T15:27:06.936895+00:00",
+        "origins": [
+          "SYNTHETIC_HOME_CREDIT_SEED42"
+        ],
+        "labels": [
+          "模拟"
+        ]
+      }
+    },
+    "combined_sha256": "45d894df2c2d3ba18bf4e7c386d767db0be47beddf0f6c9c51ccb607441306b7"
+  },
+  "staging_after": {
+    "ads_portfolio_risk_d_stg": {
+      "rows": 1,
+      "md5": "26653c258ab5954a53c6564639000d9d"
+    },
+    "dws_risk_segment_d_stg": {
+      "rows": 18,
+      "md5": "f0257a07686308ccf99cddee57014303"
+    },
+    "ads_recon_check_d_stg": {
+      "rows": 6,
+      "md5": "795ed6daa4c7ea023d1ae1e97efecff0"
+    },
+    "combined_sha256": "e7afb3ecdb963e2906a54c399c14264016f2d27d3036bba9ef66cfc756d10bb2"
+  },
+  "warehouse_after": {
+    "file_count": 63,
+    "tree_sha256": "e716d435c2bb1c01cb71f8050ac20d46f2b241c658d8a5ebc1f9343a1235e050",
+    "by_dir": {
+      "landing": 6,
+      "ods": 15,
+      "dwd": 30,
+      "dws": 6,
+      "ads": 6
+    }
+  },
+  "checks_total": 59,
+  "checks_failed": [],
+  "pytest": {
+    "status": "completed",
+    "rc": 0,
+    "passed_count": 124,
+    "failed_count": 0,
+    "tail": [
+      "........................................................................ [ 58%]",
+      "....................................................                     [100%]",
+      "124 passed in 3.55s"
+    ]
+  },
+  "finished_at": "2026-12-29T03:42:03.818024+00:00",
+  "elapsed_sec": 22.7
+}
