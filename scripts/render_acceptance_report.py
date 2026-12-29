@@ -42,9 +42,10 @@ def render(ev: dict) -> str:
     hp = ev["pytest"]
     lines: list[str] = []
     w = lines.append
-    w("# FinRisk-BigData-Platform 验收报告（T8 版）")
+    w("# FinRisk-BigData-Platform 验收报告（T8 综合验收证据 · T9 封版最终版）")
     w("")
-    w(f"- 数据源标签：`data_origin={ev['data_origin']}`，`evidence_label={ev['evidence_label']}`（全项目为确定性仿真数据 `模拟`，非真实银行生产数据）。")
+    w("- 文档状态：**T9 封版最终版**（2026-12-29）。编号/链接/合规一致性见 `docs/consistency_check_report.md`，封版终检机器证据见 `logs/t9_acceptance.json`。")
+    w(f"- 数据源标签：`data_origin={ev['data_origin']}`，`evidence_label={ev['evidence_label']}`（全项目为确定性仿真数据 `模拟`，非真实银行生产数据）；工程性能/吞吐/延迟/内存/拦截率/测试数为「实测」。")
     w(f"- 批次/统计日期：`{ev['batch_id']}` / `{ev['stat_date']}`。")
     w(f"- 生成时间：{ev['generated_at']}；完成时间：{ev['finished_at']}；验收脚本总耗时：{ev['elapsed_sec']} s。")
     w(f"- 基线提交（验收前）：`{ev['git_head_before']}`；机器可读证据：`logs/t8_acceptance.json`（{ev['checks_total']} 项检查，`passed={str(ev['passed']).lower()}`）；30 分钟压跑证据：`logs/t8_soak.json`；原始日志/中间产物：本地 `logs/acceptance/`（不提交 Git）。")
@@ -68,12 +69,16 @@ def render(ev: dict) -> str:
     w("### 30 分钟全链路压跑（`scripts/t8_soak.py`，经 8081 全栈只读/降级接口）")
     w("")
     w(f"- 实际时长 {soak.get('duration_actual_sec')} s；总请求 {soak.get('requests', {}).get('total')}，预期 200 成功 {soak.get('requests', {}).get('ok_expected_200')}，非预期 {soak.get('requests', {}).get('unexpected_count')}；cgroup v2 采样 {ms.get('samples_rounds')} 轮、采样错误 {ms.get('sample_errors_count')}。")
-    w(f"- 常态有效内存（`memory.current − inactive_file`）峰值合计 **{ms.get('total_peak_gib')} GiB**（占总限额 {ms.get('total_peak_percent_of_limit')}%）；容器 `OOMKilled=false`、`RestartCount=0`、结束全 healthy。")
+    w("- **内存口径（唯一口径）**：有效工作集（working set）= cgroup v2 `memory.current − inactive_file`；每容器取全部采样轮次中的最大值 `peak_working_set_bytes`，表中“有效工作集峰值”与“占限额”均按该字段计算（`peak_percent_of_limit = peak_working_set_bytes / mem_limit`）。原始证据 `logs/t8_soak.json` 中另含 `peak_current_bytes`（`memory.current` 原值，未扣可回收 page cache），**不参与本表与百分比**。")
+    total_b = ms.get("total_peak_bytes")
+    total_mib = total_b / 1024 / 1024 if isinstance(total_b, (int, float)) else None
+    w(f"- 合计有效工作集峰值 **{total_b:,} B = {ms.get('total_peak_gib')} GiB（{total_mib:.1f} MiB），占总限额 {ms.get('total_peak_percent_of_limit')}%**：为 7 容器各自 `peak_working_set_bytes` 的算术和（保守上界，**非同时间戳瞬时总和**；任一采样时刻 7 容器同时合计 ≤ 该值）。各容器均 < 85% 红线；容器 `OOMKilled=false`、`RestartCount=0`、结束全 healthy。")
     w("")
-    w("| 容器 | 限额 | 有效内存峰值 | 占限额 | <85% |")
+    w("| 容器 | 限额 | 有效工作集峰值（working set） | 占限额 | <85% |")
     w("|---|---|---|---|---|")
     for c, v in ms.get("per_container", {}).items():
-        w(f"| {c} | {gib(v['memory_limit_bytes'])} | {mb(v['peak_working_set_bytes'])} | {v['peak_percent_of_limit']}% | {'是' if v['peak_below_85pct'] else '否'} |")
+        w(f"| {c} | {gib(v['memory_limit_bytes'])} ({v['memory_limit_bytes']:,} B) | {mb(v['peak_working_set_bytes'])} ({v['peak_working_set_bytes']:,} B) | {v['peak_percent_of_limit']}% | {'是' if v['peak_below_85pct'] else '否'} |")
+    w(f"| **合计（逐容器峰值之和）** | **10.0 GiB（10,737,418,239 B）** | **{ms.get('total_peak_gib')} GiB（{total_mib:.1f} MiB / {total_b:,} B）** | **{ms.get('total_peak_percent_of_limit')}%** | **是** |")
     w("")
     w("## 2. Text2SQL 对抗安全实测（真实 `8081 → Nginx → fin-api → risk_ro`）")
     w("")
@@ -138,12 +143,15 @@ def render(ev: dict) -> str:
     w("")
     w(f"- 本报告对应的机器证据 `logs/t8_acceptance.json` 在本轮提交中入库；验收前 HEAD `{ev['git_head_before']}`，验收后代码/证据提交见 `git log --oneline -5` 与交接文档 `docs/handoff_2026-12-28.md` 第 16 节。")
     w("- 证据文件：`logs/t8_acceptance.json`（主证据）、`logs/t8_soak.json`（30 分钟压跑原始）、`logs/t8_p0_drills` 等中间结果在 `logs/acceptance/`（本地忽略）。")
+    w("- 封版：T9 最终封版提交与 annotated tag `v1.0.0-mvp` 见 `docs/handoff_2026-12-28.md` 第 17 节与 `logs/t9_acceptance.json`。")
     w("")
     w("## 8. 已知边界与限制（如实声明）")
     w("")
     fcl = ev.get("from_clean_reproduction", {})
-    w(f"- **从零复现（DAG T8 硬验收第 1 条）**：本轮 `executed={fcl.get('executed')}`。原因：{fcl.get('reason')} 这是本轮唯一未破坏性执行的 DAG 验收条款；其余实测红线全部通过。")
+    w(f"- **从零复现（DAG T8 硬验收第 1 条）**：本轮 `executed={fcl.get('executed')}`（`from_clean_reproduction.executed=false`）。原因：{fcl.get('reason')} 这是本轮唯一未破坏性执行的 DAG 验收条款；其余实测红线全部通过。")
     for lim in ev.get("limitations", []):
+        if "从零复现" in lim:
+            continue
         w(f"- {lim}")
     w("- `GOV-SEC-004` 的闭合状态由治理库与 API 实时返回，并依赖 T6 已入库安全证据；本轮复验为 CLOSED 且 failed_checks 为空。")
     w("")

@@ -1,0 +1,744 @@
+{
+  "evidence_version": "t9-release-v1",
+  "generated_at": "2026-12-29T07:06:27.655015+00:00",
+  "repo_root": "D:\\Project\\Data develop",
+  "git_head_before": "d2c07b5a07669ad63ca8014dd9ca87fc66984911",
+  "git_branch": "main",
+  "git_status_before": [
+    "M README.md",
+    " M docs/acceptance_report.md",
+    " M docs/handoff_2026-12-28.md",
+    " M scripts/render_acceptance_report.py",
+    "?? docs/consistency_check_report.md",
+    "?? docs/demo_assets.md",
+    "?? logs/t9_acceptance.json",
+    "?? scripts/t9_release_check.py",
+    "?? tests/test_t9_release_contract.py"
+  ],
+  "existing_tag_before_run": null,
+  "target_tag": "v1.0.0-mvp",
+  "data_origin": "SYNTHETIC_HOME_CREDIT_SEED42",
+  "evidence_label": "模拟",
+  "checks": {
+    "readme_no_placeholders": {
+      "ok": true,
+      "detail": {
+        "placeholder_hits": []
+      }
+    },
+    "readme_required_declarations_and_evidence_refs": {
+      "ok": true,
+      "detail": {
+        "missing_tokens": [],
+        "missing_evidence_refs": [],
+        "missing_docs_refs": [],
+        "evidence_refs": [
+          "logs/t1_infra_acceptance.json",
+          "logs/t2_acceptance.json",
+          "logs/t3_acceptance.json",
+          "logs/t4_acceptance.json",
+          "logs/t4_reference_RUN2.json",
+          "logs/t5_acceptance.json",
+          "logs/t6_acceptance.json",
+          "logs/t7_acceptance.json",
+          "logs/t8_acceptance.json",
+          "logs/t8_soak.json",
+          "logs/t9_acceptance.json"
+        ]
+      }
+    },
+    "memory_caliber_consistent_readme_report_soak": {
+      "ok": true,
+      "detail": {
+        "errors": []
+      }
+    },
+    "numbering_metric_case_gov_whitelist_consistent": {
+      "ok": true,
+      "detail": {
+        "errors": []
+      }
+    },
+    "markdown_relative_links_valid": {
+      "ok": true,
+      "detail": {
+        "broken": [],
+        "local_links": 8
+      }
+    },
+    "compliance_declarations_complete": {
+      "ok": true,
+      "detail": {
+        "readme_apache_seatunnel_ack": true,
+        "readme_modification_statement_template": true,
+        "readme_third_party_licenses": true,
+        "readme_home_credit_data_terms": true,
+        "readme_synthetic_label_disclosure": true,
+        "readme_single_machine_limitation": true,
+        "readme_from_clean_reproduction_disclosure": true,
+        "report_label_and_clean_rebuild_disclosure": true,
+        "readme_memory_caliber_disclosure": true
+      }
+    },
+    "repo_security_clean_scan": {
+      "ok": true,
+      "detail": {
+        "tracked_files_count": 206,
+        "tracked_forbidden_dirs": [],
+        "tracked_env_files": [],
+        "tracked_raw_data_files": [],
+        "untracked_nonignored_raw_data": [],
+        "secret_regex_hits": [],
+        "env_value_leak_hits": [],
+        "gitignore_checks": {
+          ".env": true,
+          "warehouse_hdfs/landing/dummy.parquet": true,
+          "web-dashboard/node_modules/vue/package.json": true,
+          "web-dashboard/dist/index.html": true,
+          "logs/acceptance/t8_soak.log": true,
+          "logs/t8_screenshots/01.png": true
+        }
+      }
+    },
+    "gitignore_rules_enforced": {
+      "ok": true,
+      "detail": {
+        "failed": [],
+        "total": 17
+      }
+    },
+    "git_history_no_env_secret_rawdata": {
+      "ok": true,
+      "detail": {
+        "errors": [],
+        "commits_scanned": 23,
+        "secret_pattern_hits": [],
+        "env_value_history_hits": 0
+      }
+    },
+    "containers_7_healthy_no_oom_no_restart_and_limits": {
+      "ok": true,
+      "detail": {
+        "mem_limit_sum_bytes": 10737418239
+      }
+    },
+    "data_invariance_matches_t8": {
+      "ok": true,
+      "detail": {
+        "risk_mart_sha_equal": true,
+        "staging_sha_equal": true,
+        "warehouse_sha_equal": true,
+        "warehouse_file_count": 63
+      }
+    },
+    "evidence_chain_t1_t8_passed": {
+      "ok": true,
+      "detail": {
+        "errors": []
+      }
+    },
+    "host_pytest_zero_failed": {
+      "ok": true,
+      "detail": {
+        "rc": 0,
+        "passed": 151,
+        "failed": 0
+      }
+    }
+  },
+  "checks_total": 13,
+  "checks_failed": [],
+  "passed": true,
+  "readme_check": {
+    "ok": true,
+    "placeholder_hits": [],
+    "missing_tokens": [],
+    "evidence_refs": [
+      "logs/t1_infra_acceptance.json",
+      "logs/t2_acceptance.json",
+      "logs/t3_acceptance.json",
+      "logs/t4_acceptance.json",
+      "logs/t4_reference_RUN2.json",
+      "logs/t5_acceptance.json",
+      "logs/t6_acceptance.json",
+      "logs/t7_acceptance.json",
+      "logs/t8_acceptance.json",
+      "logs/t8_soak.json",
+      "logs/t9_acceptance.json"
+    ],
+    "missing_evidence_refs": [],
+    "docs_refs": [
+      "docs/acceptance_report.md",
+      "docs/bank_risk_metrics.md",
+      "docs/consistency_check_report.md",
+      "docs/data_governance_rules.md",
+      "docs/demo_assets.md",
+      "docs/handoff_2026-12-28.md",
+      "docs/hld.md",
+      "docs/risk_anomaly_cases.md",
+      "docs/task_dag.md"
+    ],
+    "missing_docs_refs": []
+  },
+  "memory_caliber": {
+    "ok": true,
+    "errors": [],
+    "basis": "working_set (memory.current - inactive_file), per-container peak; total = sum of per-container peaks (not same-timestamp)",
+    "per_container": {
+      "fin-pg": {
+        "working_set_bytes": 89763840,
+        "working_set_mib": 85.6,
+        "peak_percent_of_limit": 11.94,
+        "memory_limit_bytes": 751619276
+      },
+      "fin-mssql": {
+        "working_set_bytes": 927662080,
+        "working_set_mib": 884.7,
+        "peak_percent_of_limit": 43.2,
+        "memory_limit_bytes": 2147483648
+      },
+      "fin-mongo": {
+        "working_set_bytes": 367837184,
+        "working_set_mib": 350.8,
+        "peak_percent_of_limit": 42.82,
+        "memory_limit_bytes": 858993459
+      },
+      "fin-hbase": {
+        "working_set_bytes": 872017920,
+        "working_set_mib": 831.6,
+        "peak_percent_of_limit": 54.14,
+        "memory_limit_bytes": 1610612736
+      },
+      "fin-etl": {
+        "working_set_bytes": 249208832,
+        "working_set_mib": 237.7,
+        "peak_percent_of_limit": 6.63,
+        "memory_limit_bytes": 3758096384
+      },
+      "fin-api": {
+        "working_set_bytes": 173965312,
+        "working_set_mib": 165.9,
+        "peak_percent_of_limit": 16.2,
+        "memory_limit_bytes": 1073741824
+      },
+      "fin-web": {
+        "working_set_bytes": 24989696,
+        "working_set_mib": 23.8,
+        "peak_percent_of_limit": 4.65,
+        "memory_limit_bytes": 536870912
+      }
+    },
+    "total": {
+      "working_set_total_bytes": 2705444864,
+      "working_set_total_gib": 2.5196,
+      "working_set_total_mib": 2580.1,
+      "working_set_total_percent": 25.2,
+      "limits_sum_bytes": 10737418239
+    }
+  },
+  "memory_soak_raw_summary": {
+    "working_set_total_bytes": 2705444864,
+    "working_set_total_gib": 2.5196,
+    "working_set_total_mib": 2580.1,
+    "working_set_total_percent": 25.2,
+    "limits_sum_bytes": 10737418239,
+    "samples_rounds": 645,
+    "sample_errors_count": 0,
+    "duration_actual_sec": 1800.0,
+    "total_requests": 3720,
+    "ok_expected_200": 3720,
+    "unexpected_count": 0,
+    "caliber_note": "working set = cgroup v2 memory.current - inactive_file, per-container max over all sampling rounds (peak_working_set_bytes); total = arithmetic sum of the 7 per-container peaks (conservative upper bound, NOT a same-timestamp simultaneous sum); peak_current_bytes is recorded separately and not used in the table or percentages."
+  },
+  "numbering": {
+    "ok": true,
+    "errors": [],
+    "metrics": {
+      "count": 12,
+      "ids": [
+        "METRIC-001",
+        "METRIC-002",
+        "METRIC-003",
+        "METRIC-004",
+        "METRIC-005",
+        "METRIC-006",
+        "METRIC-007",
+        "METRIC-008",
+        "METRIC-009",
+        "METRIC-010",
+        "METRIC-011",
+        "METRIC-012"
+      ],
+      "expected": [
+        "METRIC-001",
+        "METRIC-002",
+        "METRIC-003",
+        "METRIC-004",
+        "METRIC-005",
+        "METRIC-006",
+        "METRIC-007",
+        "METRIC-008",
+        "METRIC-009",
+        "METRIC-010",
+        "METRIC-011",
+        "METRIC-012"
+      ]
+    },
+    "cases": {
+      "count": 6,
+      "ids": [
+        "CASE-001",
+        "CASE-002",
+        "CASE-003",
+        "CASE-004",
+        "CASE-005",
+        "CASE-006"
+      ],
+      "expected": [
+        "CASE-001",
+        "CASE-002",
+        "CASE-003",
+        "CASE-004",
+        "CASE-005",
+        "CASE-006"
+      ]
+    },
+    "gov_rules": {
+      "count": 24,
+      "ids": [
+        "GOV-ACC-001",
+        "GOV-ACC-002",
+        "GOV-ACC-003",
+        "GOV-ACC-004",
+        "GOV-COM-001",
+        "GOV-COM-002",
+        "GOV-COM-003",
+        "GOV-COM-004",
+        "GOV-CON-001",
+        "GOV-CON-002",
+        "GOV-CON-003",
+        "GOV-CON-004",
+        "GOV-SEC-001",
+        "GOV-SEC-002",
+        "GOV-SEC-003",
+        "GOV-SEC-004",
+        "GOV-TIM-001",
+        "GOV-TIM-002",
+        "GOV-TIM-003",
+        "GOV-TIM-004",
+        "GOV-UNQ-001",
+        "GOV-UNQ-002",
+        "GOV-UNQ-003",
+        "GOV-UNQ-004"
+      ],
+      "registry_count": 24,
+      "dimension_counts": {
+        "COMPLETENESS": 4,
+        "UNIQUENESS": 4,
+        "CONSISTENCY": 4,
+        "ACCURACY": 4,
+        "TIMELINESS": 4,
+        "COMPLIANCE": 4
+      },
+      "severity_counts": {
+        "P0": 23,
+        "P1": 1
+      }
+    },
+    "whitelist": {
+      "tables": [
+        "ads_portfolio_risk_d",
+        "dws_risk_segment_d",
+        "ads_recon_check_d"
+      ],
+      "columns": {
+        "ads_portfolio_risk_d": [
+          "stat_date",
+          "data_origin",
+          "evidence_label",
+          "apply_cnt",
+          "default_cnt",
+          "default_rate",
+          "avg_credit_amt",
+          "cash_loan_rate",
+          "annuity_income_ratio",
+          "bureau_active_per_client",
+          "bureau_overdue_client_rate",
+          "instalment_dpd_pos_rate",
+          "instalment_dpd30_rate",
+          "prev_refuse_rate",
+          "recon_diff_rate",
+          "bureau_covered_cnt",
+          "due_instalment_cnt",
+          "prev_app_cnt",
+          "as_of_ts"
+        ],
+        "dws_risk_segment_d": [
+          "stat_date",
+          "segment_type",
+          "segment_value",
+          "data_origin",
+          "evidence_label",
+          "apply_cnt",
+          "default_cnt",
+          "default_rate",
+          "avg_credit_amt",
+          "cash_loan_rate",
+          "annuity_income_ratio",
+          "bureau_active_per_client",
+          "bureau_overdue_client_rate",
+          "instalment_dpd_pos_rate",
+          "instalment_dpd30_rate",
+          "prev_refuse_rate",
+          "bureau_covered_cnt",
+          "due_instalment_cnt",
+          "prev_app_cnt",
+          "as_of_ts"
+        ],
+        "ads_recon_check_d": [
+          "stat_date",
+          "source_system",
+          "recon_rule_code",
+          "source_cnt",
+          "target_cnt",
+          "cnt_diff",
+          "source_amt",
+          "target_amt",
+          "amt_diff",
+          "recon_status",
+          "data_origin",
+          "evidence_label",
+          "as_of_ts"
+        ]
+      },
+      "api_service_tables_match": true,
+      "docs_table_coverage": [
+        "ads_portfolio_risk_d",
+        "dws_risk_segment_d",
+        "ads_recon_check_d"
+      ]
+    },
+    "verify_governance_docs": {
+      "ok": true,
+      "errors": [],
+      "rule_count_doc": 24,
+      "rule_count_registry": 24,
+      "dimension_counts": {
+        "COMPLETENESS": 4,
+        "UNIQUENESS": 4,
+        "CONSISTENCY": 4,
+        "ACCURACY": 4,
+        "TIMELINESS": 4,
+        "COMPLIANCE": 4
+      },
+      "severity_counts": {
+        "P0": 23,
+        "P1": 1
+      },
+      "metrics_found": 12,
+      "cases_found": 6,
+      "whitelist_tables_found": [
+        "ads_portfolio_risk_d",
+        "dws_risk_segment_d",
+        "ads_recon_check_d"
+      ],
+      "whitelist_columns_missing": {}
+    },
+    "positive_templates": [
+      "METRIC-001",
+      "METRIC-002",
+      "METRIC-003",
+      "METRIC-004",
+      "METRIC-005",
+      "METRIC-006",
+      "METRIC-007",
+      "METRIC-008",
+      "METRIC-009",
+      "METRIC-010",
+      "METRIC-011",
+      "METRIC-012"
+    ],
+    "negative_fixture_ids": [
+      "GOV-COM-999",
+      "METRIC-000",
+      "METRIC-013",
+      "METRIC-100",
+      "METRIC-999"
+    ],
+    "unexpected_refs": {
+      "metrics": [],
+      "cases": [],
+      "gov": []
+    }
+  },
+  "markdown_links": {
+    "ok": true,
+    "md_files_count": 10,
+    "total_links": 8,
+    "local_relative_links": 8,
+    "broken": [],
+    "per_file": {
+      "README.md": 8,
+      "docs/acceptance_report.md": 0,
+      "docs/bank_risk_metrics.md": 0,
+      "docs/consistency_check_report.md": 0,
+      "docs/data_governance_rules.md": 0,
+      "docs/demo_assets.md": 0,
+      "docs/handoff_2026-12-28.md": 0,
+      "docs/hld.md": 0,
+      "docs/risk_anomaly_cases.md": 0,
+      "docs/task_dag.md": 0
+    }
+  },
+  "compliance": {
+    "ok": true,
+    "checks": {
+      "readme_apache_seatunnel_ack": true,
+      "readme_modification_statement_template": true,
+      "readme_third_party_licenses": true,
+      "readme_home_credit_data_terms": true,
+      "readme_synthetic_label_disclosure": true,
+      "readme_single_machine_limitation": true,
+      "readme_from_clean_reproduction_disclosure": true,
+      "report_label_and_clean_rebuild_disclosure": true,
+      "readme_memory_caliber_disclosure": true
+    }
+  },
+  "repo_security_scan": {
+    "tracked_files_count": 206,
+    "untracked_nonignored_count": 5,
+    "untracked_nonignored_sample": [
+      "docs/consistency_check_report.md",
+      "docs/demo_assets.md",
+      "logs/t9_acceptance.json",
+      "scripts/t9_release_check.py",
+      "tests/test_t9_release_contract.py"
+    ],
+    "tracked_forbidden_dirs": [],
+    "tracked_env_files": [],
+    "tracked_raw_data_files": [],
+    "tracked_large_files_over_5mb": [],
+    "untracked_nonignored_raw_data": [],
+    "untracked_nonignored_env": [],
+    "workspace_env_files_exist_local": [
+      ".env"
+    ],
+    "workspace_env_note": ".env 为本地运行文件且已被 .gitignore 拦截，未入库；仅记录文件名不输出内容",
+    "gitignore_checks": {
+      ".env": true,
+      "warehouse_hdfs/landing/dummy.parquet": true,
+      "web-dashboard/node_modules/vue/package.json": true,
+      "web-dashboard/dist/index.html": true,
+      "logs/acceptance/t8_soak.log": true,
+      "logs/t8_screenshots/01.png": true
+    },
+    "secret_regex_hits": [],
+    "env_values_checked_keys": [
+      "FIN_RISK_RO_PASSWORD",
+      "MONGO_INITDB_ROOT_PASSWORD",
+      "MSSQL_SA_PASSWORD",
+      "POSTGRES_PASSWORD"
+    ],
+    "env_value_leak_hits": [],
+    "passed": true
+  },
+  "gitignore_checks": {
+    "ok": true,
+    "checks": {
+      ".env": true,
+      ".env.local": true,
+      "demo.pem": true,
+      "id_rsa": true,
+      "raw.csv": true,
+      "demo.parquet": true,
+      "package.whl": true,
+      "warehouse_hdfs/landing/x.parquet": true,
+      "chroma_db/index.json": true,
+      "metastore_db/x": true,
+      "derby.log": true,
+      "web-dashboard/node_modules/x/package.json": true,
+      "web-dashboard/dist/index.html": true,
+      "logs/acceptance/run.log": true,
+      "logs/t7_screenshots/01_overview.png": true,
+      "logs/t8_soak.log": true,
+      "api-service/__pycache__/x.pyc": true
+    },
+    "failed": []
+  },
+  "history_leak_scan": {
+    "ok": true,
+    "errors": [],
+    "commits_scanned": 23,
+    "historic_objects_paths": 226,
+    "forbidden_historic_paths": [],
+    "secret_pattern_hits": [],
+    "env_keys_checked": 5,
+    "env_value_history_hits": 0
+  },
+  "containers_check": {
+    "ok": true,
+    "containers": {
+      "fin-pg": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      "fin-mssql": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      "fin-mongo": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      "fin-hbase": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      "fin-etl": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      "fin-api": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      "fin-web": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    },
+    "mem_limits_bytes": {
+      "fin-pg": 751619276,
+      "fin-mssql": 2147483648,
+      "fin-mongo": 858993459,
+      "fin-hbase": 1610612736,
+      "fin-etl": 3758096384,
+      "fin-api": 1073741824,
+      "fin-web": 536870912
+    },
+    "mem_limit_sum_bytes": 10737418239,
+    "mem_limit_sum_gib": 10.0,
+    "all_running_healthy_no_oom_no_restart": true
+  },
+  "data_invariance": {
+    "ok": true,
+    "risk_mart": {
+      "combined_sha256": "45d894df2c2d3ba18bf4e7c386d767db0be47beddf0f6c9c51ccb607441306b7",
+      "t8_expected": "45d894df2c2d3ba18bf4e7c386d767db0be47beddf0f6c9c51ccb607441306b7",
+      "rows": {
+        "ads_portfolio_risk_d": 1,
+        "dws_risk_segment_d": 18,
+        "ads_recon_check_d": 6
+      },
+      "labels_origins_ok": true
+    },
+    "risk_staging": {
+      "combined_sha256": "13dce88a0ccd8eea459005f4989f5c94fd32b9f7a198aaccb02bbd52dbea3482",
+      "t8_expected": "13dce88a0ccd8eea459005f4989f5c94fd32b9f7a198aaccb02bbd52dbea3482"
+    },
+    "warehouse": {
+      "tree_sha256": "e716d435c2bb1c01cb71f8050ac20d46f2b241c658d8a5ebc1f9343a1235e050",
+      "t8_expected": "e716d435c2bb1c01cb71f8050ac20d46f2b241c658d8a5ebc1f9343a1235e050",
+      "file_count": 63,
+      "by_dir": {
+        "landing": 6,
+        "ods": 15,
+        "dwd": 30,
+        "dws": 6,
+        "ads": 6
+      }
+    }
+  },
+  "evidence_chain": {
+    "ok": true,
+    "errors": [],
+    "stages": {
+      "t1_infra_acceptance": {
+        "exists": true,
+        "passed": true,
+        "checks_total": null,
+        "checks_failed": []
+      },
+      "t2_acceptance": {
+        "exists": true,
+        "passed": true,
+        "checks_total": null,
+        "checks_failed": []
+      },
+      "t3_acceptance": {
+        "exists": true,
+        "passed": true,
+        "checks_total": null,
+        "checks_failed": []
+      },
+      "t4_acceptance": {
+        "exists": true,
+        "passed": true,
+        "checks_total": null,
+        "checks_failed": []
+      },
+      "t5_acceptance": {
+        "exists": true,
+        "passed": true,
+        "checks_total": null,
+        "checks_failed": []
+      },
+      "t6_acceptance": {
+        "exists": true,
+        "passed": true,
+        "checks_total": 54,
+        "checks_failed": []
+      },
+      "t7_acceptance": {
+        "exists": true,
+        "passed": true,
+        "checks_total": 59,
+        "checks_failed": []
+      },
+      "t8_acceptance": {
+        "exists": true,
+        "passed": true,
+        "checks_total": 30,
+        "checks_failed": []
+      }
+    },
+    "t8_from_clean_reproduction": {
+      "executed": false,
+      "status": "not_executed_preserved_baseline",
+      "reason": "清理本地生成卷/warehouse 测试目录会重建 Last-Good 并使 T7/T8 哈希基线与既有验收证据失效；本轮按数据不变性红线保护基线，未执行破坏性清卷重建。",
+      "mitigations": [
+        "现有环境由 T0-T5 验收从空卷逐步重建而来（logs/t1..t5_acceptance.json 可追溯）",
+        "本轮重新验证了 7 容器/10GiB/端口/健康与流水线幂等重跑、P0 注入隔离与 Last-Good 不变",
+        "README 全量重建步骤与 scripts/acceptance_all.py 一键验收入口保留，供独立窗口执行清卷复现"
+      ]
+    }
+  },
+  "pytest": {
+    "status": "completed",
+    "command": "python -X utf8 -m pytest -q",
+    "rc": 0,
+    "passed_count": 151,
+    "failed_count": 0,
+    "tail": [
+      "........................................................................ [ 47%]",
+      "........................................................................ [ 95%]",
+      ".......                                                                  [100%]",
+      "151 passed in 4.91s"
+    ]
+  },
+  "elapsed_sec": 12.07
+}

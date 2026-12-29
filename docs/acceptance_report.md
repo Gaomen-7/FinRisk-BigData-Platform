@@ -1,6 +1,7 @@
-# FinRisk-BigData-Platform 验收报告（T8 版）
+# FinRisk-BigData-Platform 验收报告（T8 综合验收证据 · T9 封版最终版）
 
-- 数据源标签：`data_origin=SYNTHETIC_HOME_CREDIT_SEED42`，`evidence_label=模拟`（全项目为确定性仿真数据 `模拟`，非真实银行生产数据）。
+- 文档状态：**T9 封版最终版**（2026-12-29）。编号/链接/合规一致性见 `docs/consistency_check_report.md`，封版终检机器证据见 `logs/t9_acceptance.json`。
+- 数据源标签：`data_origin=SYNTHETIC_HOME_CREDIT_SEED42`，`evidence_label=模拟`（全项目为确定性仿真数据 `模拟`，非真实银行生产数据）；工程性能/吞吐/延迟/内存/拦截率/测试数为「实测」。
 - 批次/统计日期：`T2-20261228-SEED42` / `2026-12-28`。
 - 生成时间：2026-12-29T06:08:11.778234+00:00；完成时间：2026-12-29T06:08:17.095719+00:00；验收脚本总耗时：566.22 s。
 - 基线提交（验收前）：`0471a44`；机器可读证据：`logs/t8_acceptance.json`（30 项检查，`passed=true`）；30 分钟压跑证据：`logs/t8_soak.json`；原始日志/中间产物：本地 `logs/acceptance/`（不提交 Git）。
@@ -24,17 +25,19 @@
 ### 30 分钟全链路压跑（`scripts/t8_soak.py`，经 8081 全栈只读/降级接口）
 
 - 实际时长 1800.0 s；总请求 3720，预期 200 成功 3720，非预期 0；cgroup v2 采样 645 轮、采样错误 0。
-- 常态有效内存（`memory.current − inactive_file`）峰值合计 **2.5196 GiB**（占总限额 25.2%）；容器 `OOMKilled=false`、`RestartCount=0`、结束全 healthy。
+- **内存口径（唯一口径）**：有效工作集（working set）= cgroup v2 `memory.current − inactive_file`；每容器取全部采样轮次中的最大值 `peak_working_set_bytes`，表中“有效工作集峰值”与“占限额”均按该字段计算（`peak_percent_of_limit = peak_working_set_bytes / mem_limit`）。原始证据 `logs/t8_soak.json` 中另含 `peak_current_bytes`（`memory.current` 原值，未扣可回收 page cache），**不参与本表与百分比**。
+- 合计有效工作集峰值 **2,705,444,864 B = 2.5196 GiB（2580.1 MiB），占总限额 25.2%**：为 7 容器各自 `peak_working_set_bytes` 的算术和（保守上界，**非同时间戳瞬时总和**；任一采样时刻 7 容器同时合计 ≤ 该值）。各容器均 < 85% 红线；容器 `OOMKilled=false`、`RestartCount=0`、结束全 healthy。
 
-| 容器 | 限额 | 有效内存峰值 | 占限额 | <85% |
+| 容器 | 限额 | 有效工作集峰值（working set） | 占限额 | <85% |
 |---|---|---|---|---|
-| fin-pg | 0.700 GiB | 85.6 MiB | 11.94% | 是 |
-| fin-mssql | 2.000 GiB | 884.7 MiB | 43.2% | 是 |
-| fin-mongo | 0.800 GiB | 350.8 MiB | 42.82% | 是 |
-| fin-hbase | 1.500 GiB | 831.6 MiB | 54.14% | 是 |
-| fin-etl | 3.500 GiB | 237.7 MiB | 6.63% | 是 |
-| fin-api | 1.000 GiB | 165.9 MiB | 16.2% | 是 |
-| fin-web | 0.500 GiB | 23.8 MiB | 4.65% | 是 |
+| fin-pg | 0.700 GiB (751,619,276 B) | 85.6 MiB (89,763,840 B) | 11.94% | 是 |
+| fin-mssql | 2.000 GiB (2,147,483,648 B) | 884.7 MiB (927,662,080 B) | 43.2% | 是 |
+| fin-mongo | 0.800 GiB (858,993,459 B) | 350.8 MiB (367,837,184 B) | 42.82% | 是 |
+| fin-hbase | 1.500 GiB (1,610,612,736 B) | 831.6 MiB (872,017,920 B) | 54.14% | 是 |
+| fin-etl | 3.500 GiB (3,758,096,384 B) | 237.7 MiB (249,208,832 B) | 6.63% | 是 |
+| fin-api | 1.000 GiB (1,073,741,824 B) | 165.9 MiB (173,965,312 B) | 16.2% | 是 |
+| fin-web | 0.500 GiB (536,870,912 B) | 23.8 MiB (24,989,696 B) | 4.65% | 是 |
+| **合计（逐容器峰值之和）** | **10.0 GiB（10,737,418,239 B）** | **2.5196 GiB（2580.1 MiB / 2,705,444,864 B）** | **25.2%** | **是** |
 
 ## 2. Text2SQL 对抗安全实测（真实 `8081 → Nginx → fin-api → risk_ro`）
 
@@ -112,11 +115,11 @@
 
 - 本报告对应的机器证据 `logs/t8_acceptance.json` 在本轮提交中入库；验收前 HEAD `0471a44`，验收后代码/证据提交见 `git log --oneline -5` 与交接文档 `docs/handoff_2026-12-28.md` 第 16 节。
 - 证据文件：`logs/t8_acceptance.json`（主证据）、`logs/t8_soak.json`（30 分钟压跑原始）、`logs/t8_p0_drills` 等中间结果在 `logs/acceptance/`（本地忽略）。
+- 封版：T9 最终封版提交与 annotated tag `v1.0.0-mvp` 见 `docs/handoff_2026-12-28.md` 第 17 节与 `logs/t9_acceptance.json`。
 
 ## 8. 已知边界与限制（如实声明）
 
-- **从零复现（DAG T8 硬验收第 1 条）**：本轮 `executed=False`。原因：清理本地生成卷/warehouse 测试目录会重建 Last-Good 并使 T7/T8 哈希基线与既有验收证据失效；本轮按数据不变性红线保护基线，未执行破坏性清卷重建。 这是本轮唯一未破坏性执行的 DAG 验收条款；其余实测红线全部通过。
-- DAG T8 硬验收第 1 条『从零复现』未在本轮破坏性执行，仅作为已记录缺口；其余实测项全部通过。
+- **从零复现（DAG T8 硬验收第 1 条）**：本轮 `executed=False`（`from_clean_reproduction.executed=false`）。原因：清理本地生成卷/warehouse 测试目录会重建 Last-Good 并使 T7/T8 哈希基线与既有验收证据失效；本轮按数据不变性红线保护基线，未执行破坏性清卷重建。 这是本轮唯一未破坏性执行的 DAG 验收条款；其余实测红线全部通过。
 - HBase/Mongo 降级为真实停容器演练；LLM 超时通过 fin-api 容器内独立 uvicorn 实例 + mock 慢 LLM 进行，不触碰线上 8000。
 - E2E 覆盖 8081 前端六标签视图与 Text2SQL 正向/拦截；Console Error 中 422 负向用例的浏览器网络日志单列为预期，非预期 console/page error 为 0。
 - `GOV-SEC-004` 的闭合状态由治理库与 API 实时返回，并依赖 T6 已入库安全证据；本轮复验为 CLOSED 且 failed_checks 为空。
