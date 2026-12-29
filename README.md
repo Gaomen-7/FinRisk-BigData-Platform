@@ -1,7 +1,62 @@
 # FinRisk-BigData-Platform
 
+![Version](https://img.shields.io/badge/version-v1.0.0--mvp-blue)
+![Stage](https://img.shields.io/badge/stage-T0--T9%20complete-brightgreen)
+![Tests](https://img.shields.io/badge/host%20pytest-151%20passed-success)
+![Python](https://img.shields.io/badge/Python-3.13-3776AB)
+![Java](https://img.shields.io/badge/Java-17-orange)
+![Vue](https://img.shields.io/badge/Vue-3-42b883)
+![SeaTunnel](https://img.shields.io/badge/Apache%20SeaTunnel-3.1.0-007396)
+![Data](https://img.shields.io/badge/data-SYNTHETIC%20%C2%B7%20%E6%A8%A1%E6%8B%9F-yellow)
+
 > 面向银行零售信贷风控与监管对账的多源大数据治理与白名单 Text2SQL 平台（7 天 MVP，v1.0.0-mvp 封版）。
-> 工期：**2026-12-28 ~ 2027-01-04**；P0 主线：**T0–T9 全部完成**；T8 综合验收 30/30 PASS，T9 封版终检 13/13 PASS（证据：`logs/t8_acceptance.json`、`logs/t9_acceptance.json`）。
+> 工期：**2026-12-28 ~ 2027-01-04（提前完工）**；P0 主线：**T0–T9 全部完成**；T8 综合验收 30/30 PASS，T9 封版终检 13/13 PASS（证据：`logs/t8_acceptance.json`、`logs/t9_acceptance.json`）。
+
+## 一分钟速览
+
+- **一条链路**：MSSQL / MongoDB / CSV 多源 → Apache SeaTunnel Zeta → Parquet 数仓（ODS/DWD/DWS/ADS）→ PostgreSQL 服务表与 HBase 画像 → FastAPI → Nginx + Vue3 驾驶舱。
+- **一组硬指标**：7 容器合计限额 **10.0 GiB**；30 分钟压跑有效工作集峰值 **2.5196 GiB（25.2%）**；8 并发 560 请求 **100%** 预期成功；跨源对账 **6/6 PASS**、差异率 **0.00%**；24 条治理规则（P0 命中 Exit 2 阻断并保留 Last-Good）。
+- **一条安全边界**：Text2SQL 仅限 3 张 `risk_mart` 白名单汇总表 + `sqlglot` AST 只读拦截 + RAG 限源 + 无 Key/超时模板降级；T8 **166 条**活体对抗 0 穿透 / 0 HTTP 500。
+- **一套可复现证据**：宿主机 `pytest` **151 passed / 0 failed**、容器 `pytest` 200 passed、前端 Vitest 28 passed、Playwright E2E passed；业务数值基于 `SYNTHETIC_HOME_CREDIT_SEED42` 统一标 **「模拟」**，工程性能/内存/安全/测试数标 **「实测」**。
+- **边界如实披露**：单机伪分布式 MVP（无 HA）；T8 未执行破坏性清卷重建（`from_clean_reproduction.executed=false`），详见第 5.5 / 8 节。
+
+## 目录
+
+- [1. 背景](#1-背景) · [2. 问题](#2-问题) · [3. 数据](#3-数据) · [4. 方法](#4-方法)
+- [5. 结果（真实证据回填）](#5-结果t8t9-真实证据回填)
+- [6. AI：白名单 Text2SQL 与限源 RAG](#6-ai白名单-text2sql-与限源-rag)
+- [7. 运行（快速启动手册）](#7-运行快速启动手册)
+- [8. 局限（含单机伪分布式局限声明）](#8-局限含单机伪分布式局限声明)
+- [9. 开源合规与致谢](#9-开源合规与致谢)
+- [文档导航与仓库结构](#文档导航与仓库结构)
+
+## 文档导航与仓库结构
+
+| 文档 | 内容 |
+| --- | --- |
+| [`docs/hld.md`](docs/hld.md) | 总体架构、组件选型、内存预算与降级边界 |
+| [`docs/task_dag.md`](docs/task_dag.md) | T0–T9 任务 DAG、逐日排期与每阶段验收口径 |
+| [`docs/bank_risk_metrics.md`](docs/bank_risk_metrics.md) | 12 项风控指标口径（`METRIC-001`~`METRIC-012`）与 3 张白名单表 Schema |
+| [`docs/risk_anomaly_cases.md`](docs/risk_anomaly_cases.md) | 6 个风险异常案例（`CASE-001`~`CASE-006`） |
+| [`docs/data_governance_rules.md`](docs/data_governance_rules.md) | 24 条六维治理规则（`GOV-*`，P0 23 / P1 1） |
+| [`docs/acceptance_report.md`](docs/acceptance_report.md) | T8 综合验收报告（T9 封版最终版，含全部实测表） |
+| [`docs/consistency_check_report.md`](docs/consistency_check_report.md) | T9 编号/链接/内存口径/合规/历史泄漏交叉审计报告 |
+| [`docs/demo_assets.md`](docs/demo_assets.md) | 驾驶舱截图清单、5 分钟演示动线与重放命令 |
+| [`docs/handoff_2026-12-28.md`](docs/handoff_2026-12-28.md) | 全流程交接文档（含 T1–T9 逐阶段回执与封版记录） |
+
+```text
+FinRisk-BigData-Platform/
+├── README.md                 # 项目入口（本文件）
+├── docker/                   # compose + fin-etl/fin-hbase/fin-api/fin-web 镜像与配置
+├── scripts/                  # T1–T9 验收脚本、SeaTunnel/PySpark/流水线/发布脚本
+├── sql/                      # MSSQL 源库、PostgreSQL 服务表与治理账本 DDL
+├── governance/               # 24 条治理规则、白名单模型与口径校验
+├── api-service/              # FastAPI 指标接口 + 白名单 Text2SQL + RAG
+├── web-dashboard/            # Vue3 风控与监管对账驾驶舱（Nginx 同源反代）
+├── tests/                    # 宿主机契约/证据/封版回归测试（151 条）
+├── docs/                     # 架构、指标、案例、规则、验收与审计报告
+└── logs/                     # 只提交轻量验收证据 logs/t*.json（原始日志本地忽略）
+```
 
 ## 1. 背景
 
