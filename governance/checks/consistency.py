@@ -28,9 +28,32 @@ def check_con_001(ctx) -> RuleResult:
         "installments_to_application": _not_in(py_list(inst, "sk_id_curr"), app_keys),
         "installments_to_previous": _not_in(py_list(inst, "sk_id_prev"), prev_keys),
     }
-    total = sum(orphans.values())
-    observed = {"orphans": orphans, "unexplained_orphans": total, "declared_exclusions": 0}
-    return make_result("GOV-CON-001", DIM, "P0", total == 0, observed, "unexplained_orphans=0")
+    declared_exclusions = 0
+    installments_to_previous = orphans["installments_to_previous"]
+    if ctx.data_origin == "KAGGLE_HOME_CREDIT":
+        landing = ctx.read_manifest(ctx.landing_dir())
+        rq = (landing.get("real_data_quality") or {}).get("installments_orphan_sk_id_prev", {})
+        declared_exclusions = int(rq.get("declared_exclusion_for_gov_con_001", 0) or 0)
+    # Every other orphan dimension must be zero. The only allowed real-data
+    # pre-existing orphan class is installments->previous, and only up to the
+    # count transparently declared in the landing manifest (raw slice count).
+    unexplained = (
+        orphans["bureau_to_application"]
+        + orphans["previous_to_application"]
+        + orphans["installments_to_application"]
+        + max(0, installments_to_previous - declared_exclusions)
+    )
+    observed = {
+        "orphans": orphans,
+        "unexplained_orphans": unexplained,
+        "declared_exclusions": declared_exclusions,
+        "declared_exclusion_scope": "installments_to_previous (real Home Credit pre-existing orphan rows)"
+                                   if declared_exclusions else "",
+        "declared_exclusion_utilized": min(installments_to_previous, declared_exclusions),
+        "dwd_installments_to_previous": installments_to_previous,
+    }
+    return make_result("GOV-CON-001", DIM, "P0", unexplained == 0, observed,
+                       "unexplained_orphans=0 (declared real-data installments_to_previous exclusion allowed only in KAGGLE_HOME_CREDIT mode)")
 
 
 def check_con_002(ctx) -> RuleResult:

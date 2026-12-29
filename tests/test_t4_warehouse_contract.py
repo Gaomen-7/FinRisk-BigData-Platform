@@ -38,8 +38,10 @@ def test_t4_spark_jobs_exist_and_stop_spark():
         assert "spark.stop()" in src, f"{name} must stop SparkSession"
         assert "SYNTHETIC_HOME_CREDIT_SEED42" in src or "sc.ORIGIN" in src
     common = (JOBS / "spark_common.py").read_text(encoding="utf-8")
-    assert 'ORIGIN = "SYNTHETIC_HOME_CREDIT_SEED42"' in common
-    assert 'LABEL = "模拟"' in common
+    # v1.0.0-mvp default synthetic label must remain the fallback; v1.1.0-real
+    # may select the Kaggle real-source labels through environment variables.
+    assert 'SYNTHETIC_HOME_CREDIT_SEED42' in common and "FIN_DATA_ORIGIN" in common
+    assert '模拟' in common and "FIN_EVIDENCE_LABEL" in common
     assert 'STATE_ROOT / "derby"' in common
 
 

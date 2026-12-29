@@ -1,0 +1,8 @@
+{
+  "job": "spark_dwd",
+  "phase": "spark",
+  "status": "STAGED",
+  "stage_spec": "/warehouse_hdfs/_state/_staging/dwd_V11_HC50K_RUN1_5da31b77/dwd_stage_spec.json",
+  "batch_id": "KAGGLE-20261229-HC50K",
+  "run_tag": "V11_HC50K_RUN1"
+}

@@ -23,7 +23,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from governance.model import (  # noqa: E402
-    BATCH_RE, DATE_RE, DEFAULT_SLA_MINUTES, LABEL, ORIGIN, SCHEMA_RE, GateContext,
+    BATCH_RE, DATE_RE, DEFAULT_SLA_MINUTES, LABEL, ORIGIN, ORIGIN_LABEL_PAIRS, SCHEMA_RE, GateContext,
     decide_exit, validate_isolation,
 )
 from governance.rules import run_all, summarize  # noqa: E402
@@ -55,6 +55,9 @@ def build_parser() -> StrictParser:
     p.add_argument("--statement-timeout-ms", type=int, default=30000)
     p.add_argument("--db-host", default=None)
     p.add_argument("--db-port", type=int, default=None)
+    p.add_argument("--data-origin", default=None)
+    p.add_argument("--evidence-label", default=None)
+    p.add_argument("--core-only", action="store_true")
     p.add_argument("--out", default=None)
     return p
 
@@ -111,6 +114,13 @@ def main(argv: list[str] | None = None) -> int:
         if args.drill_id and not args.drill:
             raise ArgError("--drill-id is only valid together with --drill")
         ledger_batch_id = args.drill_id if args.drill else args.batch_id
+        landing_manifest = Path(args.warehouse_root) / "landing" / "home_credit" / args.batch_id / "manifest.json"
+        landing_doc = json.loads(landing_manifest.read_text(encoding="utf-8")) if landing_manifest.is_file() else {}
+        origin = args.data_origin or landing_doc.get("data_origin") or os.environ.get("FIN_DATA_ORIGIN") or ORIGIN
+        label = args.evidence_label or landing_doc.get("evidence_label") or os.environ.get("FIN_EVIDENCE_LABEL") or LABEL
+        if (origin, label) not in ORIGIN_LABEL_PAIRS:
+            raise ArgError(f"illegal data_origin/evidence_label pairing: {origin}/{label}")
+        core_only = bool(args.core_only or landing_doc.get("core_only") is True)
         try:
             validate_isolation(drill=args.drill, staging_schema=args.staging_schema,
                                warehouse_root=args.warehouse_root, ledger_batch_id=ledger_batch_id)
@@ -146,7 +156,7 @@ def main(argv: list[str] | None = None) -> int:
         conn.execute(
             "INSERT INTO public.gov_etl_runs (run_id, batch_id, job_name, data_origin, evidence_label, "
             "status, started_at, last_heartbeat_at, config_hash) VALUES (%s,%s,%s,%s,%s,'RUNNING',now(),now(),%s)",
-            (run_id, ledger_batch_id, job_name, ORIGIN, LABEL, cfg_hash))
+            (run_id, ledger_batch_id, job_name, origin, label, cfg_hash))
     except Exception as exc:
         emit_error({"error": "INFRASTRUCTURE_ERROR", "message": f"database unavailable: {type(exc).__name__}: {exc}",
               "exit_code": 1, "batch_id": args.batch_id, "ledger_batch_id": ledger_batch_id,
@@ -173,7 +183,7 @@ def main(argv: list[str] | None = None) -> int:
             run_id=run_id, staging_schema=args.staging_schema, warehouse_root=args.warehouse_root,
             drill=args.drill, sla_minutes=args.sla_minutes, tim_mode=tim_mode,
             expected_cutoff_ts=args.expected_cutoff_ts, orchestrator_run_id=args.orchestrator_run_id,
-            gap_started_at=gate_started,
+            gap_started_at=gate_started, data_origin=origin, evidence_label=label, core_only=core_only,
         )
 
         def _progress(res):
@@ -182,7 +192,7 @@ def main(argv: list[str] | None = None) -> int:
 
         results = run_all(ctx, on_result=_progress)
         # Independent audit transaction: P0 block always persists all 24 rows.
-        params = [r.to_db_params(run_id, ledger_batch_id, ORIGIN, LABEL) for r in results]
+        params = [r.to_db_params(run_id, ledger_batch_id, origin, label) for r in results]
         with conn.transaction():
             with conn.cursor() as cur:
                 cur.executemany(
@@ -223,8 +233,9 @@ def main(argv: list[str] | None = None) -> int:
         "drill": bool(args.drill),
         "staging_schema": args.staging_schema,
         "warehouse_root": args.warehouse_root,
-        "data_origin": ORIGIN,
-        "evidence_label": LABEL,
+        "core_only": core_only,
+        "data_origin": origin,
+        "evidence_label": label,
         "failed_rule_ids": summary["failed_rule_ids"],
         "failed_p0_rule_ids": summary["p0_failed"],
         "failed_p1_rule_ids": summary["p1_failed"],

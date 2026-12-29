@@ -1,0 +1,1903 @@
+{
+  "evidence_version": "v1_1_real_acceptance_v1",
+  "version": "v1.1.0-real",
+  "generated_at": "2026-12-29T11:18:41.037660+00:00",
+  "basis_tag_preserved": "v1.0.0-mvp",
+  "batch_id": "KAGGLE-20261229-HC50K",
+  "stat_date": "2026-12-29",
+  "data_origin": "KAGGLE_HOME_CREDIT",
+  "evidence_label": "实测",
+  "core_only": true,
+  "channel_events_included": false,
+  "slice": {
+    "rule": {
+      "criterion": "application_train.SK_ID_CURR ASC deterministic first N; child tables filtered by SK_ID_CURR in S; business values untouched",
+      "requested_n": 50000,
+      "actual_application_rows": 50000,
+      "raw_application_rows": 307511,
+      "selected_sk_id_curr_min": 100002,
+      "selected_sk_id_curr_max": 157876,
+      "deterministic": true
+    },
+    "downgrade_note": "N=100,000 first pass exceeded 85% working-set redline on fin-etl (3.5 GiB/100%), fin-mssql (1.997 GiB/99.85%), fin-hbase (1.365 GiB/91%); downgraded to N=50,000 per user-authorized clause; final 2,386,438 rows is ~4.5% below the 2.5M nominal lower bound and disclosed without padding.",
+    "total_rows_four_tables": 2386438,
+    "slice_total_bytes": 205639856,
+    "tables": {
+      "application": {
+        "rows": 50000,
+        "bytes": 27010246,
+        "file_sha256": "18ec81d41bede8128a89e7aab73fa956a52592d4c12f9906592ae32d4d4e70d0",
+        "amount_sums": {
+          "AMT_CREDIT": "29984773176.00",
+          "AMT_ANNUITY": "1355330808.00",
+          "AMT_INCOME_TOTAL": "8538276258.33",
+          "AMT_GOODS_PRICE": "26932203463.50"
+        }
+      },
+      "bureau": {
+        "rows": 238223,
+        "bytes": 23551363,
+        "file_sha256": "c795ee1316da937bab9c3d971d9e6afabb87b6a6c8d09ff81a8308644ca9aba6",
+        "amount_sums": {
+          "AMT_CREDIT_SUM": "84233376068.82",
+          "AMT_CREDIT_SUM_DEBT": "27710466533.66",
+          "AMT_CREDIT_SUM_LIMIT": "1023710793.52",
+          "AMT_CREDIT_SUM_OVERDUE": "11038277.55",
+          "AMT_CREDIT_MAX_OVERDUE": "294573500.51",
+          "AMT_ANNUITY": "1130632986.34"
+        }
+      },
+      "previous_application": {
+        "rows": 229287,
+        "bytes": 55770232,
+        "file_sha256": "a1ff95759c48439e4d10cc8794ee12c6990ca393b96697eae8c41b81678a39b9",
+        "amount_sums": {
+          "AMT_ANNUITY": "2846199777.20",
+          "AMT_APPLICATION": "40314603941.66",
+          "AMT_CREDIT": "45143364479.52",
+          "AMT_DOWN_PAYMENT": "720694373.10",
+          "AMT_GOODS_PRICE": "40316921441.66"
+        }
+      },
+      "installments_payments": {
+        "rows": 1868928,
+        "bytes": 99308015,
+        "file_sha256": "10fa41aa60530619a134989c0aa734e799869c264087539430a600e4054f16e7",
+        "amount_sums": {
+          "AMT_INSTALMENT": "31770731800.14",
+          "AMT_PAYMENT": "32014149321.02"
+        }
+      }
+    }
+  },
+  "raw_sources": {
+    "application": {
+      "raw_file": "application_train.csv",
+      "bytes": 166133370,
+      "raw_rows": 307511,
+      "sha256": "52e96b895b1112e1c853f670e58372719c8441c5ed1c57ac2f7fad559d784f5f"
+    },
+    "bureau": {
+      "raw_file": "bureau.csv",
+      "bytes": 170016717,
+      "raw_rows": 1716428,
+      "sha256": "9d799143423f280720cf51c1bfbbab2a0422da8ff2763335bb30bf43155494f7"
+    },
+    "previous_application": {
+      "raw_file": "previous_application.csv",
+      "bytes": 404973293,
+      "raw_rows": 1670214,
+      "sha256": "5046cd657ee04df2eaa6dc8308ae86be6b3b1763674a3f63574886a2f2896505"
+    },
+    "installments_payments": {
+      "raw_file": "installments_payments.csv",
+      "bytes": 723118349,
+      "raw_rows": 13605401,
+      "sha256": "428c2e2496e4d6d697ee8270e98497e5213c41be16d882eed1bc95b133726797"
+    }
+  },
+  "raw_csv_total_bytes": 1464241729,
+  "raw_csv_total_rows": 17299554,
+  "real_data_quality": {
+    "core_only": true,
+    "channel_events_included": false,
+    "source_missing_value_policy": "preserve raw NULL values verbatim for nullable columns; no imputation",
+    "orphan_policy": "preserve real installments rows whose SK_ID_PREV is absent from previous_application; counted here and explicitly declared as pre-existing real-data exceptions for GOV-CON-001",
+    "application_null_counts": {
+      "AMT_ANNUITY": 1,
+      "AMT_GOODS_PRICE": 38,
+      "NAME_TYPE_SUITE": 192,
+      "OWN_CAR_AGE": 32951,
+      "OCCUPATION_TYPE": 15654,
+      "CNT_FAM_MEMBERS": 1,
+      "EXT_SOURCE_1": 28173,
+      "EXT_SOURCE_2": 126,
+      "EXT_SOURCE_3": 9945,
+      "APARTMENTS_AVG": 25386,
+      "APARTMENTS_MODE": 25386,
+      "APARTMENTS_MEDI": 25386,
+      "BASEMENTAREA_AVG": 29200,
+      "BASEMENTAREA_MODE": 29200,
+      "BASEMENTAREA_MEDI": 29200,
+      "YEARS_BEGINEXPLUATATION_AVG": 24395,
+      "YEARS_BEGINEXPLUATATION_MODE": 24395,
+      "YEARS_BEGINEXPLUATATION_MEDI": 24395,
+      "YEARS_BUILD_AVG": 33240,
+      "YEARS_BUILD_MODE": 33240,
+      "YEARS_BUILD_MEDI": 33240,
+      "COMMONAREA_AVG": 34961,
+      "COMMONAREA_MODE": 34961,
+      "COMMONAREA_MEDI": 34961,
+      "ELEVATORS_AVG": 26652,
+      "ELEVATORS_MODE": 26652,
+      "ELEVATORS_MEDI": 26652,
+      "ENTRANCES_AVG": 25196,
+      "ENTRANCES_MODE": 25196,
+      "ENTRANCES_MEDI": 25196,
+      "FLOORSMAX_AVG": 24876,
+      "FLOORSMAX_MODE": 24876,
+      "FLOORSMAX_MEDI": 24876,
+      "FLOORSMIN_AVG": 33895,
+      "FLOORSMIN_MODE": 33895,
+      "FLOORSMIN_MEDI": 33895,
+      "LANDAREA_AVG": 29722,
+      "LANDAREA_MODE": 29722,
+      "LANDAREA_MEDI": 29722,
+      "LIVINGAPARTMENTS_AVG": 34227,
+      "LIVINGAPARTMENTS_MODE": 34227,
+      "LIVINGAPARTMENTS_MEDI": 34227,
+      "LIVINGAREA_AVG": 25138,
+      "LIVINGAREA_MODE": 25138,
+      "LIVINGAREA_MEDI": 25138,
+      "NONLIVINGAPARTMENTS_AVG": 34715,
+      "NONLIVINGAPARTMENTS_MODE": 34715,
+      "NONLIVINGAPARTMENTS_MEDI": 34715,
+      "NONLIVINGAREA_AVG": 27573,
+      "NONLIVINGAREA_MODE": 27573,
+      "NONLIVINGAREA_MEDI": 27573,
+      "FONDKAPREMONT_MODE": 34192,
+      "HOUSETYPE_MODE": 25076,
+      "TOTALAREA_MODE": 24149,
+      "WALLSMATERIAL_MODE": 25460,
+      "EMERGENCYSTATE_MODE": 23699,
+      "OBS_30_CNT_SOCIAL_CIRCLE": 168,
+      "DEF_30_CNT_SOCIAL_CIRCLE": 168,
+      "OBS_60_CNT_SOCIAL_CIRCLE": 168,
+      "DEF_60_CNT_SOCIAL_CIRCLE": 168,
+      "DAYS_LAST_PHONE_CHANGE": 1,
+      "AMT_REQ_CREDIT_BUREAU_HOUR": 6734,
+      "AMT_REQ_CREDIT_BUREAU_DAY": 6734,
+      "AMT_REQ_CREDIT_BUREAU_WEEK": 6734,
+      "AMT_REQ_CREDIT_BUREAU_MON": 6734,
+      "AMT_REQ_CREDIT_BUREAU_QRT": 6734,
+      "AMT_REQ_CREDIT_BUREAU_YEAR": 6734
+    },
+    "application_nonnullable_null_counts": {},
+    "missing_by_table": {
+      "application": {
+        "AMT_ANNUITY": 1,
+        "AMT_GOODS_PRICE": 38,
+        "NAME_TYPE_SUITE": 192,
+        "OWN_CAR_AGE": 32951,
+        "OCCUPATION_TYPE": 15654,
+        "CNT_FAM_MEMBERS": 1,
+        "EXT_SOURCE_1": 28173,
+        "EXT_SOURCE_2": 126,
+        "EXT_SOURCE_3": 9945,
+        "APARTMENTS_AVG": 25386,
+        "APARTMENTS_MODE": 25386,
+        "APARTMENTS_MEDI": 25386,
+        "BASEMENTAREA_AVG": 29200,
+        "BASEMENTAREA_MODE": 29200,
+        "BASEMENTAREA_MEDI": 29200,
+        "YEARS_BEGINEXPLUATATION_AVG": 24395,
+        "YEARS_BEGINEXPLUATATION_MODE": 24395,
+        "YEARS_BEGINEXPLUATATION_MEDI": 24395,
+        "YEARS_BUILD_AVG": 33240,
+        "YEARS_BUILD_MODE": 33240,
+        "YEARS_BUILD_MEDI": 33240,
+        "COMMONAREA_AVG": 34961,
+        "COMMONAREA_MODE": 34961,
+        "COMMONAREA_MEDI": 34961,
+        "ELEVATORS_AVG": 26652,
+        "ELEVATORS_MODE": 26652,
+        "ELEVATORS_MEDI": 26652,
+        "ENTRANCES_AVG": 25196,
+        "ENTRANCES_MODE": 25196,
+        "ENTRANCES_MEDI": 25196,
+        "FLOORSMAX_AVG": 24876,
+        "FLOORSMAX_MODE": 24876,
+        "FLOORSMAX_MEDI": 24876,
+        "FLOORSMIN_AVG": 33895,
+        "FLOORSMIN_MODE": 33895,
+        "FLOORSMIN_MEDI": 33895,
+        "LANDAREA_AVG": 29722,
+        "LANDAREA_MODE": 29722,
+        "LANDAREA_MEDI": 29722,
+        "LIVINGAPARTMENTS_AVG": 34227,
+        "LIVINGAPARTMENTS_MODE": 34227,
+        "LIVINGAPARTMENTS_MEDI": 34227,
+        "LIVINGAREA_AVG": 25138,
+        "LIVINGAREA_MODE": 25138,
+        "LIVINGAREA_MEDI": 25138,
+        "NONLIVINGAPARTMENTS_AVG": 34715,
+        "NONLIVINGAPARTMENTS_MODE": 34715,
+        "NONLIVINGAPARTMENTS_MEDI": 34715,
+        "NONLIVINGAREA_AVG": 27573,
+        "NONLIVINGAREA_MODE": 27573,
+        "NONLIVINGAREA_MEDI": 27573,
+        "FONDKAPREMONT_MODE": 34192,
+        "HOUSETYPE_MODE": 25076,
+        "TOTALAREA_MODE": 24149,
+        "WALLSMATERIAL_MODE": 25460,
+        "EMERGENCYSTATE_MODE": 23699,
+        "OBS_30_CNT_SOCIAL_CIRCLE": 168,
+        "DEF_30_CNT_SOCIAL_CIRCLE": 168,
+        "OBS_60_CNT_SOCIAL_CIRCLE": 168,
+        "DEF_60_CNT_SOCIAL_CIRCLE": 168,
+        "DAYS_LAST_PHONE_CHANGE": 1,
+        "AMT_REQ_CREDIT_BUREAU_HOUR": 6734,
+        "AMT_REQ_CREDIT_BUREAU_DAY": 6734,
+        "AMT_REQ_CREDIT_BUREAU_WEEK": 6734,
+        "AMT_REQ_CREDIT_BUREAU_MON": 6734,
+        "AMT_REQ_CREDIT_BUREAU_QRT": 6734,
+        "AMT_REQ_CREDIT_BUREAU_YEAR": 6734
+      },
+      "bureau": {
+        "DAYS_CREDIT_ENDDATE": 14214,
+        "DAYS_ENDDATE_FACT": 88682,
+        "AMT_CREDIT_MAX_OVERDUE": 153901,
+        "AMT_CREDIT_SUM": 1,
+        "AMT_CREDIT_SUM_DEBT": 36708,
+        "AMT_CREDIT_SUM_LIMIT": 79832,
+        "AMT_ANNUITY": 184062
+      },
+      "previous_application": {
+        "AMT_ANNUITY": 49801,
+        "AMT_DOWN_PAYMENT": 121499,
+        "AMT_GOODS_PRICE": 51653,
+        "RATE_DOWN_PAYMENT": 121499,
+        "RATE_INTEREST_PRIMARY": 228529,
+        "RATE_INTEREST_PRIVILEGED": 228529,
+        "NAME_TYPE_SUITE": 112674,
+        "CNT_PAYMENT": 49801,
+        "PRODUCT_COMBINATION": 51,
+        "DAYS_FIRST_DRAWING": 91095,
+        "DAYS_FIRST_DUE": 91095,
+        "DAYS_LAST_DUE_1ST_VERSION": 91095,
+        "DAYS_LAST_DUE": 91095,
+        "DAYS_TERMINATION": 91095,
+        "NFLAG_INSURED_ON_APPROVAL": 91095
+      },
+      "installments_payments": {
+        "DAYS_ENTRY_PAYMENT": 435,
+        "AMT_PAYMENT": 435
+      }
+    },
+    "nonnullable_missing_by_table": {
+      "application": {},
+      "bureau": {},
+      "previous_application": {},
+      "installments_payments": {}
+    },
+    "installments_orphan_sk_id_prev": {
+      "rows": 167455,
+      "distinct_sk_id_prev": 5285,
+      "previous_application_rows_in_slice": 229287,
+      "declared_exclusion_for_gov_con_001": 167455
+    },
+    "installments_natural_key_duplicate_extra_rows": 90812,
+    "installments_natural_key_conflict_groups": 89000,
+    "installments_natural_key_conflict_extra_rows": 90812,
+    "accuracy_exceptions": {
+      "amt_instalment_nonpositive_rows": 9,
+      "amt_payment_negative_rows": 0,
+      "policy": "real Home Credit zero AMT_INSTALMENT rows preserved verbatim; declared to GOV-ACC-002 and never silently altered"
+    },
+    "installments_natural_key_duplicate_policy": "real Home Credit raw ODS retains natural-key collisions verbatim; DWD deterministic dedupe (tie-break xxhash64 of full row) resolves them and audit counts are reported",
+    "application_duplicate_sk_id_curr_rows": 0
+  },
+  "t2_load": {
+    "passed": true,
+    "elapsed_sec": 94.22,
+    "run_tag": "V11_HC50K_T2",
+    "mssql_load": {
+      "application": {
+        "rows_written": 50000,
+        "elapsed_sec": 6.55
+      },
+      "bureau": {
+        "rows_written": 238223,
+        "elapsed_sec": 14.52
+      },
+      "previous_application": {
+        "rows_written": 229287,
+        "elapsed_sec": 14.31
+      },
+      "installments_payments": {
+        "rows_written": 1868928,
+        "elapsed_sec": 33.72
+      }
+    },
+    "mssql_reconciliation": {
+      "application": {
+        "input_rows": 50000,
+        "loaded_rows": 50000,
+        "row_diff": 0,
+        "pk_unique_loaded": true,
+        "pk_duplicate_groups": 0,
+        "label_mismatch_rows": 0,
+        "amounts": {
+          "AMT_CREDIT": {
+            "input_sum": "29984773176.00",
+            "db_sum": "29984773176.00",
+            "diff": "0.00",
+            "abs_diff": "0.00",
+            "match": true
+          },
+          "AMT_ANNUITY": {
+            "input_sum": "1355330808.00",
+            "db_sum": "1355330808.00",
+            "diff": "0.00",
+            "abs_diff": "0.00",
+            "match": true
+          },
+          "AMT_INCOME_TOTAL": {
+            "input_sum": "8538276258.33",
+            "db_sum": "8538276258.33",
+            "diff": "0.00",
+            "abs_diff": "0.00",
+            "match": true
+          },
+          "AMT_GOODS_PRICE": {
+            "input_sum": "26932203463.50",
+            "db_sum": "26932203463.50",
+            "diff": "0.00",
+            "abs_diff": "0.00",
+            "match": true
+          }
+        },
+        "invalid_target_or_credit_rows": 0,
+        "pk_collision_declared_real_exception": false
+      },
+      "bureau": {
+        "input_rows": 238223,
+        "loaded_rows": 238223,
+        "row_diff": 0,
+        "pk_unique_loaded": true,
+        "pk_duplicate_groups": 0,
+        "label_mismatch_rows": 0,
+        "amounts": {
+          "AMT_CREDIT_SUM": {
+            "input_sum": "84233376068.82",
+            "db_sum": "84233376068.82",
+            "diff": "0.00",
+            "abs_diff": "0.00",
+            "match": true
+          },
+          "AMT_CREDIT_SUM_DEBT": {
+            "input_sum": "27710466533.66",
+            "db_sum": "27710466533.66",
+            "diff": "0.00",
+            "abs_diff": "0.00",
+            "match": true
+          },
+          "AMT_CREDIT_SUM_LIMIT": {
+            "input_sum": "1023710793.52",
+            "db_sum": "1023710793.52",
+            "diff": "0.00",
+            "abs_diff": "0.00",
+            "match": true
+          },
+          "AMT_CREDIT_SUM_OVERDUE": {
+            "input_sum": "11038277.55",
+            "db_sum": "11038277.55",
+            "diff": "0.00",
+            "abs_diff": "0.00",
+            "match": true
+          },
+          "AMT_CREDIT_MAX_OVERDUE": {
+            "input_sum": "294573500.51",
+            "db_sum": "294573500.51",
+            "diff": "0.00",
+            "abs_diff": "0.00",
+            "match": true
+          },
+          "AMT_ANNUITY": {
+            "input_sum": "1130632986.34",
+            "db_sum": "1130632986.34",
+            "diff": "0.00",
+            "abs_diff": "0.00",
+            "match": true
+          }
+        },
+        "pk_collision_declared_real_exception": false
+      },
+      "previous_application": {
+        "input_rows": 229287,
+        "loaded_rows": 229287,
+        "row_diff": 0,
+        "pk_unique_loaded": true,
+        "pk_duplicate_groups": 0,
+        "label_mismatch_rows": 0,
+        "amounts": {
+          "AMT_ANNUITY": {
+            "input_sum": "2846199777.20",
+            "db_sum": "2846199777.20",
+            "diff": "0.00",
+            "abs_diff": "0.00",
+            "match": true
+          },
+          "AMT_APPLICATION": {
+            "input_sum": "40314603941.66",
+            "db_sum": "40314603941.66",
+            "diff": "0.00",
+            "abs_diff": "0.00",
+            "match": true
+          },
+          "AMT_CREDIT": {
+            "input_sum": "45143364479.52",
+            "db_sum": "45143364479.52",
+            "diff": "0.00",
+            "abs_diff": "0.00",
+            "match": true
+          },
+          "AMT_DOWN_PAYMENT": {
+            "input_sum": "720694373.10",
+            "db_sum": "720694373.10",
+            "diff": "0.00",
+            "abs_diff": "0.00",
+            "match": true
+          },
+          "AMT_GOODS_PRICE": {
+            "input_sum": "40316921441.66",
+            "db_sum": "40316921441.66",
+            "diff": "0.00",
+            "abs_diff": "0.00",
+            "match": true
+          }
+        },
+        "pk_collision_declared_real_exception": false
+      },
+      "installments_payments": {
+        "input_rows": 1868928,
+        "loaded_rows": 1868928,
+        "row_diff": 0,
+        "pk_unique_loaded": false,
+        "pk_duplicate_groups": 89000,
+        "label_mismatch_rows": 0,
+        "amounts": {
+          "AMT_INSTALMENT": {
+            "input_sum": "31770731800.14",
+            "db_sum": "31770731800.14",
+            "diff": "0.00",
+            "abs_diff": "0.00",
+            "match": true
+          },
+          "AMT_PAYMENT": {
+            "input_sum": "32014149321.02",
+            "db_sum": "32014149321.02",
+            "diff": "0.00",
+            "abs_diff": "0.00",
+            "match": true
+          }
+        },
+        "pk_collision_declared_real_exception": true
+      }
+    },
+    "mongo_reconciliation": {
+      "mode": "NOT_APPLICABLE_CORE_ONLY",
+      "core_only": true,
+      "collection": "fin_channel.channel_events",
+      "loaded_docs": 0,
+      "note": "KAGGLE_HOME_CREDIT has no channel_events source; pure core 4-table path (no synthetic events mixed in)"
+    },
+    "amount_reconciliation": {
+      "credit_amount": {
+        "table": "application",
+        "field": "AMT_CREDIT",
+        "input_sum": "29984773176.00",
+        "db_sum": "29984773176.00",
+        "diff": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      "repayment_amount": {
+        "table": "installments_payments",
+        "field": "AMT_PAYMENT",
+        "input_sum": "32014149321.02",
+        "db_sum": "32014149321.02",
+        "diff": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      }
+    },
+    "amount_fields_count": 17,
+    "amount_fields": [
+      {
+        "table": "application",
+        "field": "AMT_CREDIT",
+        "input_sum": "29984773176.00",
+        "db_sum": "29984773176.00",
+        "diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "application",
+        "field": "AMT_ANNUITY",
+        "input_sum": "1355330808.00",
+        "db_sum": "1355330808.00",
+        "diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "application",
+        "field": "AMT_INCOME_TOTAL",
+        "input_sum": "8538276258.33",
+        "db_sum": "8538276258.33",
+        "diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "application",
+        "field": "AMT_GOODS_PRICE",
+        "input_sum": "26932203463.50",
+        "db_sum": "26932203463.50",
+        "diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "bureau",
+        "field": "AMT_CREDIT_SUM",
+        "input_sum": "84233376068.82",
+        "db_sum": "84233376068.82",
+        "diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "bureau",
+        "field": "AMT_CREDIT_SUM_DEBT",
+        "input_sum": "27710466533.66",
+        "db_sum": "27710466533.66",
+        "diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "bureau",
+        "field": "AMT_CREDIT_SUM_LIMIT",
+        "input_sum": "1023710793.52",
+        "db_sum": "1023710793.52",
+        "diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "bureau",
+        "field": "AMT_CREDIT_SUM_OVERDUE",
+        "input_sum": "11038277.55",
+        "db_sum": "11038277.55",
+        "diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "bureau",
+        "field": "AMT_CREDIT_MAX_OVERDUE",
+        "input_sum": "294573500.51",
+        "db_sum": "294573500.51",
+        "diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "bureau",
+        "field": "AMT_ANNUITY",
+        "input_sum": "1130632986.34",
+        "db_sum": "1130632986.34",
+        "diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "previous_application",
+        "field": "AMT_ANNUITY",
+        "input_sum": "2846199777.20",
+        "db_sum": "2846199777.20",
+        "diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "previous_application",
+        "field": "AMT_APPLICATION",
+        "input_sum": "40314603941.66",
+        "db_sum": "40314603941.66",
+        "diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "previous_application",
+        "field": "AMT_CREDIT",
+        "input_sum": "45143364479.52",
+        "db_sum": "45143364479.52",
+        "diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "previous_application",
+        "field": "AMT_DOWN_PAYMENT",
+        "input_sum": "720694373.10",
+        "db_sum": "720694373.10",
+        "diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "previous_application",
+        "field": "AMT_GOODS_PRICE",
+        "input_sum": "40316921441.66",
+        "db_sum": "40316921441.66",
+        "diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "installments_payments",
+        "field": "AMT_INSTALMENT",
+        "input_sum": "31770731800.14",
+        "db_sum": "31770731800.14",
+        "diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "installments_payments",
+        "field": "AMT_PAYMENT",
+        "input_sum": "32014149321.02",
+        "db_sum": "32014149321.02",
+        "diff": "0.00",
+        "match": true
+      }
+    ]
+  },
+  "t3_ingest": {
+    "run1_elapsed_sec": 141.37,
+    "run2_elapsed_sec": 142.51,
+    "run1_passed": true,
+    "run2_passed": true,
+    "run2_replaced_existing": null,
+    "ods_logical_content_sha256_run1": {
+      "application": "3d423686ac5f9d66fd4a7abdcd3469a9419676f3cea98917a8b8e14e45fd377e",
+      "bureau": "47bc98e9b65c27da2fd14751d6a90f0eb048dbb7c253044ba75f16ebce434700",
+      "previous_application": "aa74ee5971c3d667440ef3666b952139c0ce6491500a9fde9e2dcdebc9e69d4c",
+      "installments_payments": "1275a9030947ac6e7fcfc6c276a8ca95518b3087ea645306248697f0977ba716"
+    },
+    "ods_logical_content_sha256_run2": {
+      "application": "3d423686ac5f9d66fd4a7abdcd3469a9419676f3cea98917a8b8e14e45fd377e",
+      "bureau": "47bc98e9b65c27da2fd14751d6a90f0eb048dbb7c253044ba75f16ebce434700",
+      "previous_application": "aa74ee5971c3d667440ef3666b952139c0ce6491500a9fde9e2dcdebc9e69d4c",
+      "installments_payments": "1275a9030947ac6e7fcfc6c276a8ca95518b3087ea645306248697f0977ba716"
+    },
+    "masking_ok": true
+  },
+  "t4_pipeline": {
+    "status": "SUCCEEDED",
+    "duration_sec": 149.28,
+    "steps": [
+      {
+        "step": "spark_dwd",
+        "status": "SUCCEEDED",
+        "run_id": "c888f305-7ae2-4a85-b16f-0ba342efec48",
+        "duration_sec": 94.81
+      },
+      {
+        "step": "spark_ads",
+        "status": "SUCCEEDED",
+        "duration_sec": 18.1
+      },
+      {
+        "step": "load_staging",
+        "status": "SUCCEEDED",
+        "rows_inserted": 24,
+        "staging_run_id": "dd7d3218-2d64-43a6-b5b4-04bff2324a37"
+      },
+      {
+        "step": "spark_hbase_profile",
+        "status": "SUCCEEDED",
+        "run_id": "537262e3-6bc7-4d2a-8818-f5fe96299a65",
+        "duration_sec": 36.06
+      }
+    ],
+    "dwd_audits": {
+      "application": {
+        "od_rows": 50000,
+        "rows_in": 50000,
+        "rows_kept": 50000,
+        "dup_rows_removed": 0,
+        "dup_key_groups": 0,
+        "scope_excluded_rows": 0,
+        "scope_rule": "TARGET IN (0,1) AND AMT_CREDIT > 0",
+        "rows_out": 50000,
+        "target0_cnt": 45974,
+        "target1_cnt": 4026,
+        "default_cnt": 4026,
+        "sentinel_value": 365243,
+        "sentinel_rows": 8924,
+        "sentinel_flag_rows": 8924,
+        "clean_days_employed_null_rows": 8924,
+        "nonsentinel_null_days": 0,
+        "nonsentinel_positive_days": 0,
+        "sentinel_leak_rows": 0,
+        "age_invalid_rows": 0,
+        "age_band_excluded_rows": 0,
+        "region_invalid_rows": 0,
+        "education_other_rows": 0,
+        "income_unknown_rows": 0,
+        "annuity_income_eligible_cnt": 49999,
+        "sum_amt_credit": "29984773176.00",
+        "sum_elig_annuity": "1355330808.00",
+        "sum_elig_income": "8538096258.33"
+      },
+      "bureau": {
+        "od_rows": 238223,
+        "rows_in": 238223,
+        "rows_kept": 238223,
+        "dup_rows_removed": 0,
+        "dup_key_groups": 0,
+        "rows_out": 238223
+      },
+      "previous_application": {
+        "od_rows": 229287,
+        "rows_in": 229287,
+        "rows_kept": 229287,
+        "dup_rows_removed": 0,
+        "dup_key_groups": 0,
+        "rows_out": 229287,
+        "unknown_status_rows": 0,
+        "refused_cnt": 39790,
+        "status_enum": [
+          "Approved",
+          "Refused",
+          "Canceled",
+          "Unused offer"
+        ]
+      },
+      "installments_payments": {
+        "od_rows": 1868928,
+        "rows_in": 1868928,
+        "rows_kept": 1778116,
+        "dup_rows_removed": 90812,
+        "dup_key_groups": 89000,
+        "rows_out": 1778116,
+        "due_rows": 1778116,
+        "not_due_rows": 0,
+        "dpd_pos_rows": 113752,
+        "dpd30_rows": 4203,
+        "due_null_entry_rows": 435,
+        "dpd_formula_bad_rows": 0,
+        "is_due_flag_bad_rows": 0,
+        "dpd30_without_pos_rows": 0,
+        "min_due_dpd": "-1256.0000",
+        "max_due_dpd": "2852.0000",
+        "sum_amt_instalment": "30420455350.18",
+        "sum_amt_payment": "31348140441.26"
+      },
+      "channel_events": {
+        "mode": "NOT_APPLICABLE_CORE_ONLY",
+        "rows_out": 0
+      },
+      "orphans_vs_application_scope_A": {
+        "bureau": 0,
+        "previous_application": 0,
+        "installments_payments": 0,
+        "channel_events": 0
+      },
+      "distinct_customers": {
+        "bureau": 42851,
+        "previous_application": 47382,
+        "installments_payments": 47484,
+        "channel_events": 0
+      }
+    },
+    "hbase": {
+      "job": "spark_hbase_profile",
+      "batch_id": "KAGGLE-20261229-HC50K",
+      "stat_date": "2026-12-29",
+      "run_tag": "V11_HC50K_RUN1",
+      "data_origin": "KAGGLE_HOME_CREDIT",
+      "evidence_label": "实测",
+      "hbase_table": "risk:client_profile_snapshot",
+      "cf_fields": [
+        "batch_id",
+        "data_origin",
+        "evidence_label",
+        "stat_date",
+        "target",
+        "age_band",
+        "income_band",
+        "education_segment",
+        "region_rating_segment",
+        "amt_credit",
+        "employment_sentinel_flag",
+        "clean_days_employed",
+        "active_account_cnt",
+        "bureau_covered_flag",
+        "bureau_has_overdue",
+        "prev_app_cnt",
+        "prev_refused_cnt",
+        "due_instalment_cnt",
+        "due_dpd_pos_cnt",
+        "due_dpd30_cnt",
+        "channel_event_cnt"
+      ],
+      "null_token": "__NULL__",
+      "spark_application_id": "local-1798542168603",
+      "status": "SUCCEEDED",
+      "rows": 50000,
+      "logical_content_sha256": "d460bb52c5b89aad79352a19c85911033702160259e529f1017818e84ca7c959",
+      "salt_distribution": {
+        "0": 3153,
+        "1": 3208,
+        "2": 3191,
+        "3": 3124,
+        "4": 3152,
+        "5": 3132,
+        "6": 3236,
+        "7": 3159,
+        "8": 3089,
+        "9": 3127,
+        "10": 3163,
+        "11": 3020,
+        "12": 3106,
+        "13": 3027,
+        "14": 2982,
+        "15": 3131
+      },
+      "buffer_target": "/warehouse_hdfs/hbase_profile/client_profile_snapshot/batch_id=KAGGLE-20261229-HC50K",
+      "replaced_existing_partition": true,
+      "buffer_fingerprint": {
+        "rows": 50000,
+        "file_count": 1,
+        "logical_content_sha256": "d460bb52c5b89aad79352a19c85911033702160259e529f1017818e84ca7c959"
+      },
+      "upload": {
+        "ok": 50000,
+        "failed": 0,
+        "errors": [],
+        "max_threads": 8,
+        "elapsed_sec": 25.22,
+        "rows_per_sec": 1982.3
+      },
+      "errors": [],
+      "duration_sec": 33.86,
+      "gov_etl_run_id": "537262e3-6bc7-4d2a-8818-f5fe96299a65",
+      "spark_submit_rc": 0,
+      "spark_submit_sec": 36.06
+    },
+    "reference_status": "SUCCEEDED",
+    "metrics": {
+      "METRIC-001": {
+        "field": "default_rate",
+        "ref": "0.08052000",
+        "spark": "0.08052000",
+        "abs_diff": "0E-8",
+        "pass": true,
+        "tolerance": "0.000001"
+      },
+      "METRIC-002": {
+        "field": "avg_credit_amt",
+        "ref": "599695.4635",
+        "spark": "599695.4635",
+        "abs_diff": "0.0000",
+        "pass": true,
+        "tolerance": "0.0001"
+      },
+      "METRIC-003": {
+        "field": "cash_loan_rate",
+        "ref": "0.90554000",
+        "spark": "0.90554000",
+        "abs_diff": "0E-8",
+        "pass": true,
+        "tolerance": "0.000001"
+      },
+      "METRIC-004": {
+        "field": "annuity_income_ratio",
+        "ref": "0.15873923",
+        "spark": "0.15873923",
+        "abs_diff": "0E-8",
+        "pass": true,
+        "tolerance": "0.000001"
+      },
+      "METRIC-005": {
+        "field": "bureau_active_per_client",
+        "ref": "1.764100",
+        "spark": "1.764100",
+        "abs_diff": "0.000000",
+        "pass": true,
+        "tolerance": "0.000001"
+      },
+      "METRIC-006": {
+        "field": "bureau_overdue_client_rate",
+        "ref": "0.01204173",
+        "spark": "0.01204173",
+        "abs_diff": "0E-8",
+        "pass": true,
+        "tolerance": "0.000001"
+      },
+      "METRIC-007": {
+        "field": "instalment_dpd_pos_rate",
+        "ref": "0.06397333",
+        "spark": "0.06397333",
+        "abs_diff": "0E-8",
+        "pass": true,
+        "tolerance": "0.000001"
+      },
+      "METRIC-008": {
+        "field": "instalment_dpd30_rate",
+        "ref": "0.00236374",
+        "spark": "0.00236374",
+        "abs_diff": "0E-8",
+        "pass": true,
+        "tolerance": "0.000001"
+      },
+      "METRIC-009": {
+        "field": "prev_refuse_rate",
+        "ref": "0.17353797",
+        "spark": "0.17353797",
+        "abs_diff": "0E-8",
+        "pass": true,
+        "tolerance": "0.000001"
+      },
+      "METRIC-010": {
+        "field": "dws_risk_segment_d buckets (METRIC-001~011 by 4 dims)",
+        "ref_buckets": 17,
+        "spark_buckets": 17,
+        "missing_in_spark": [],
+        "extra_in_spark": [],
+        "max_abs_diff": "0",
+        "mismatch_count": 0,
+        "mismatches_sample": [],
+        "pass": true
+      },
+      "METRIC-011": {
+        "field": "recon_diff_rate",
+        "ref": "0E-8",
+        "spark": "0E-8",
+        "abs_diff": "0E-8",
+        "all_recon_rows_pass": true,
+        "pass": true
+      },
+      "METRIC-012": {
+        "field": "ads_recon_check_d (6 rows)",
+        "ref_rows": 6,
+        "spark_rows": 6,
+        "mismatch_count": 0,
+        "mismatches": [],
+        "pass": true
+      }
+    },
+    "reference_portfolio": {
+      "apply_cnt": 50000,
+      "default_cnt": 4026,
+      "default_rate": "0.08052000",
+      "avg_credit_amt": "599695.4635",
+      "cash_loan_rate": "0.90554000",
+      "annuity_income_ratio": "0.15873923",
+      "bureau_active_per_client": "1.764100",
+      "bureau_covered_cnt": 42851,
+      "bureau_overdue_client_rate": "0.01204173",
+      "due_instalment_cnt": 1778116,
+      "instalment_dpd_pos_rate": "0.06397333",
+      "instalment_dpd30_rate": "0.00236374",
+      "prev_app_cnt": 229287,
+      "prev_refuse_rate": "0.17353797",
+      "cash_loan_cnt": 45277,
+      "sum_credit": "29984773176.00",
+      "sum_elig_annuity": "1355330808.00",
+      "sum_elig_income": "8538096258.33",
+      "sum_active_accounts": 88205,
+      "bureau_overdue_clients": 516,
+      "due_dpd_pos_cnt": 113752,
+      "due_dpd30_cnt": 4203,
+      "prev_refused_cnt": 39790,
+      "elig_cnt": 49999
+    },
+    "spark_portfolio": {
+      "stat_date": "2026-12-29",
+      "data_origin": "KAGGLE_HOME_CREDIT",
+      "evidence_label": "实测",
+      "apply_cnt": 50000,
+      "default_cnt": 4026,
+      "default_rate": "0.08052000",
+      "avg_credit_amt": "599695.4635",
+      "cash_loan_rate": "0.90554000",
+      "annuity_income_ratio": "0.15873923",
+      "bureau_active_per_client": "1.764100",
+      "bureau_overdue_client_rate": "0.01204173",
+      "instalment_dpd_pos_rate": "0.06397333",
+      "instalment_dpd30_rate": "0.00236374",
+      "prev_refuse_rate": "0.17353797",
+      "recon_diff_rate": "0E-8",
+      "bureau_covered_cnt": 42851,
+      "due_instalment_cnt": 1778116,
+      "prev_app_cnt": 229287,
+      "as_of_ts": "2026-12-29 11:02:30.447097"
+    }
+  },
+  "quality_gate_and_publish": {
+    "gate": {
+      "result_version": "t5-pipeline-v1",
+      "run_id": "d5b844a7-ee83-45c2-a1d7-a1ed8bd1a448",
+      "batch_id": "KAGGLE-20261229-HC50K",
+      "ledger_batch_id": "KAGGLE-20261229-HC50K",
+      "stat_date": "2026-12-29",
+      "drill": false,
+      "run_tag": "V11_HC50K_GATE",
+      "status": "SUCCEEDED",
+      "exit_code": 0,
+      "quality_status": "PASS",
+      "failed_rule_ids": [],
+      "gate": {
+        "result_version": "t5-quality-gate-v1",
+        "run_id": "bb970c6a-66a0-47bd-8172-78faf63dc3b2",
+        "gate_status": "PASS",
+        "quality_status": "PASS",
+        "ledger_status": "SUCCEEDED",
+        "exit_code": 0,
+        "failed_rule_ids": [],
+        "failed_p0_rule_ids": [],
+        "failed_p1_rule_ids": [],
+        "counts": {
+          "total": 24,
+          "passed": 24,
+          "failed": 0,
+          "p0_total": 23,
+          "p0_passed": 23,
+          "p1_total": 1,
+          "p1_passed": 1
+        },
+        "duration_sec": 26.603,
+        "staging_schema": "risk_staging",
+        "warehouse_root": "/warehouse_hdfs"
+      },
+      "publish": {
+        "result_version": "t5-publish-v1",
+        "status": "SUCCEEDED",
+        "publish_status": "SUCCEEDED",
+        "publish_id": "9514e0c2-e84b-4422-96a0-bfcefe403845",
+        "batch_id": "KAGGLE-20261229-HC50K",
+        "stat_date": "2026-12-29",
+        "run_id": "d3fb9949-1143-4064-b093-1b6ba152435e",
+        "rows_portfolio": 1,
+        "rows_segment": 17,
+        "rows_recon": 6,
+        "content_sha256": "b876742d8bbbb6ddb3801534e746612c",
+        "as_of_ts": "2026-12-29 11:05:42.927785+00:00",
+        "idempotent_skip": false,
+        "data_origin": "KAGGLE_HOME_CREDIT",
+        "evidence_label": "实测"
+      },
+      "failed_gate_rules": [],
+      "error": "",
+      "data_origin": "KAGGLE_HOME_CREDIT",
+      "evidence_label": "实测",
+      "finished_at": "2026-12-29T11:05:43.343087+00:00"
+    },
+    "replay": {
+      "result_version": "t5-pipeline-v1",
+      "run_id": "d2f87cea-366f-4531-9c22-b7c9157120d7",
+      "batch_id": "KAGGLE-20261229-HC50K",
+      "ledger_batch_id": "KAGGLE-20261229-HC50K",
+      "stat_date": "2026-12-29",
+      "drill": false,
+      "run_tag": "V11_HC50K_GATE_REPLAY",
+      "status": "SUCCEEDED",
+      "exit_code": 0,
+      "quality_status": "PASS",
+      "failed_rule_ids": [],
+      "gate": {
+        "result_version": "t5-quality-gate-v1",
+        "run_id": "3f78e93a-1718-432f-a0dc-dddd3d929fcc",
+        "gate_status": "PASS",
+        "quality_status": "PASS",
+        "ledger_status": "SUCCEEDED",
+        "exit_code": 0,
+        "failed_rule_ids": [],
+        "failed_p0_rule_ids": [],
+        "failed_p1_rule_ids": [],
+        "counts": {
+          "total": 24,
+          "passed": 24,
+          "failed": 0,
+          "p0_total": 23,
+          "p0_passed": 23,
+          "p1_total": 1,
+          "p1_passed": 1
+        },
+        "duration_sec": 26.112,
+        "staging_schema": "risk_staging",
+        "warehouse_root": "/warehouse_hdfs"
+      },
+      "publish": {
+        "result_version": "t5-publish-v1",
+        "status": "SUCCEEDED",
+        "publish_status": "SKIPPED_IDEMPOTENT",
+        "publish_id": "916b695d-9fe4-4a8c-a6e5-3b1a8a2c3318",
+        "batch_id": "KAGGLE-20261229-HC50K",
+        "stat_date": "2026-12-29",
+        "run_id": "aca740a4-0701-4e11-ac3e-41d6e967083b",
+        "rows_portfolio": 1,
+        "rows_segment": 17,
+        "rows_recon": 6,
+        "content_sha256": "b876742d8bbbb6ddb3801534e746612c",
+        "as_of_ts": "2026-12-29 11:05:42.927785+00:00",
+        "idempotent_skip": true,
+        "data_origin": "KAGGLE_HOME_CREDIT",
+        "evidence_label": "实测"
+      },
+      "failed_gate_rules": [],
+      "error": "",
+      "data_origin": "KAGGLE_HOME_CREDIT",
+      "evidence_label": "实测",
+      "finished_at": "2026-12-29T11:06:11.716443+00:00"
+    }
+  },
+  "hbase_verify": {
+    "batch_id": "KAGGLE-20261229-HC50K",
+    "dwd_client_wide_rows": 50000,
+    "sample_size": 200,
+    "cf_fields_per_row": 21,
+    "mismatch_fields_total": 0,
+    "labels_ok_in_samples": true,
+    "status": "SUCCEEDED"
+  },
+  "hbase_latency": {
+    "check": "hbase_single_customer_point_lookup_latency",
+    "table": "risk:client_profile_snapshot",
+    "batch_id": "KAGGLE-20261229-HC50K",
+    "data_origin": "KAGGLE_HOME_CREDIT",
+    "evidence_label": "实测",
+    "rows_total": 50000,
+    "sample_size": 500,
+    "warmup": 10,
+    "seed": 20261229,
+    "http_failures": 0,
+    "label_mismatches": 0,
+    "latency_ms": {
+      "min": 0.738,
+      "p50": 1.728,
+      "p95": 2.681,
+      "p99": 3.201,
+      "max": 4.673,
+      "mean": 1.777
+    },
+    "measured_at_utc": "2026-12-29T11:04:53Z",
+    "status": "SUCCEEDED"
+  },
+  "memory": {
+    "method": "cgroup_v2_memory.current_minus_inactive_file",
+    "sampling_interval_sec": 1.5,
+    "started_at": "2026-12-29T10:54:07.377512+00:00",
+    "finished_at": "2026-12-29T11:04:57.921338+00:00",
+    "loop_samples": 256,
+    "containers": {
+      "fin-pg": {
+        "working_set_bytes": 66584576,
+        "current_bytes": 107962368,
+        "anon_bytes": 17170432,
+        "samples": 256,
+        "errors": 0,
+        "last_sample_at": "2026-12-29T11:04:55.539501+00:00",
+        "working_set_peak_gib": 0.062012,
+        "memory_limit_bytes": 751619277,
+        "memory_limit_gib": 0.7,
+        "peak_pct_of_limit": 8.8588,
+        "limit_85pct_bytes": 638876385,
+        "under_85pct": true
+      },
+      "fin-mssql": {
+        "working_set_bytes": 1566461952,
+        "current_bytes": 1629327360,
+        "anon_bytes": 1401688064,
+        "samples": 256,
+        "errors": 0,
+        "last_sample_at": "2026-12-29T11:04:55.695213+00:00",
+        "working_set_peak_gib": 1.458881,
+        "memory_limit_bytes": 2147483648,
+        "memory_limit_gib": 2.0,
+        "peak_pct_of_limit": 72.9441,
+        "limit_85pct_bytes": 1825361100,
+        "under_85pct": true
+      },
+      "fin-mongo": {
+        "working_set_bytes": 486436864,
+        "current_bytes": 711290880,
+        "anon_bytes": 253353984,
+        "samples": 256,
+        "errors": 0,
+        "last_sample_at": "2026-12-29T11:04:55.826139+00:00",
+        "working_set_peak_gib": 0.45303,
+        "memory_limit_bytes": 858993459,
+        "memory_limit_gib": 0.8,
+        "peak_pct_of_limit": 56.6287,
+        "limit_85pct_bytes": 730144440,
+        "under_85pct": true
+      },
+      "fin-hbase": {
+        "working_set_bytes": 1210634240,
+        "current_bytes": 1411837952,
+        "anon_bytes": 1019600896,
+        "samples": 256,
+        "errors": 0,
+        "last_sample_at": "2026-12-29T11:04:55.979018+00:00",
+        "working_set_peak_gib": 1.127491,
+        "memory_limit_bytes": 1610612736,
+        "memory_limit_gib": 1.5,
+        "peak_pct_of_limit": 75.1661,
+        "limit_85pct_bytes": 1369020825,
+        "under_85pct": true
+      },
+      "fin-etl": {
+        "working_set_bytes": 2827706368,
+        "current_bytes": 3435593728,
+        "anon_bytes": 2471198720,
+        "samples": 256,
+        "errors": 0,
+        "last_sample_at": "2026-12-29T11:04:56.127939+00:00",
+        "working_set_peak_gib": 2.633507,
+        "memory_limit_bytes": 3758096384,
+        "memory_limit_gib": 3.5,
+        "peak_pct_of_limit": 75.2431,
+        "limit_85pct_bytes": 3194381926,
+        "under_85pct": true
+      },
+      "fin-api": {
+        "working_set_bytes": 191320064,
+        "current_bytes": 216907776,
+        "anon_bytes": 159428608,
+        "samples": 256,
+        "errors": 0,
+        "last_sample_at": "2026-12-29T11:04:56.277287+00:00",
+        "working_set_peak_gib": 0.178181,
+        "memory_limit_bytes": 1073741824,
+        "memory_limit_gib": 1.0,
+        "peak_pct_of_limit": 17.8181,
+        "limit_85pct_bytes": 912680550,
+        "under_85pct": true
+      },
+      "fin-web": {
+        "working_set_bytes": 22228992,
+        "current_bytes": 29872128,
+        "anon_bytes": 15110144,
+        "samples": 256,
+        "errors": 0,
+        "last_sample_at": "2026-12-29T11:04:56.420700+00:00",
+        "working_set_peak_gib": 0.020702,
+        "memory_limit_bytes": 536870912,
+        "memory_limit_gib": 0.5,
+        "peak_pct_of_limit": 4.1405,
+        "limit_85pct_bytes": 456340275,
+        "under_85pct": true
+      }
+    },
+    "working_set_peak_total_bytes_snapshot_method": "sum_of_per_container_peaks_not_same_timestamp",
+    "working_set_peak_total_bytes": 6371373056,
+    "working_set_peak_total_gib": 5.933804,
+    "working_set_peak_total_percent_of_limit": 59.34,
+    "peak_current_bytes_not_used_in_table": {
+      "fin-pg": 107962368,
+      "fin-mssql": 1629327360,
+      "fin-mongo": 711290880,
+      "fin-hbase": 1411837952,
+      "fin-etl": 3435593728,
+      "fin-api": 216907776,
+      "fin-web": 29872128
+    },
+    "post_sample_rebuild_note": "fin-api and fin-web were rebuilt after the sampling window to include final code; their peaks above are from the load window before rebuild; post-rebuild both are healthy with RestartCount=0 and OOMKilled=false.",
+    "runtime_tuning": {
+      "mssql_max_server_memory_mb": 768,
+      "hbase_heapsize": "576M",
+      "pre_tuning_50k_over_redline": {
+        "fin-mssql": "1.810 GiB / 90.52%",
+        "fin-hbase": "1.334 GiB / 88.91%"
+      }
+    }
+  },
+  "api_live": {
+    "endpoints": {
+      "overview": {
+        "status": 200,
+        "data_origin": "KAGGLE_HOME_CREDIT",
+        "evidence_label": "实测",
+        "stat_date": "2026-12-29",
+        "labels_ok": true,
+        "apply_cnt": 50000,
+        "default_cnt": 4026,
+        "default_rate": 0.08052,
+        "row_data_origin": "KAGGLE_HOME_CREDIT",
+        "row_evidence_label": "实测"
+      },
+      "segments": {
+        "status": 200,
+        "data_origin": "KAGGLE_HOME_CREDIT",
+        "evidence_label": "实测",
+        "stat_date": "2026-12-29",
+        "labels_ok": true,
+        "count": 17
+      },
+      "reconciliation": {
+        "status": 200,
+        "data_origin": "KAGGLE_HOME_CREDIT",
+        "evidence_label": "实测",
+        "stat_date": "2026-12-29",
+        "labels_ok": true,
+        "count": 6,
+        "statuses": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      },
+      "text2sql": {
+        "status": 200,
+        "data_origin": "KAGGLE_HOME_CREDIT",
+        "evidence_label": "实测",
+        "labels_ok": true,
+        "guard_status": "ALLOWED",
+        "executed": true,
+        "rows": 1
+      }
+    },
+    "ok": true
+  },
+  "text2sql_acceptance": {
+    "passed": true,
+    "checks": {
+      "attacks_ge_100": true,
+      "zero_penetration": true,
+      "zero_http_500": true,
+      "zero_xss_reflection": true,
+      "positive_templates_12_of_12": true,
+      "labels_real_on_all_positives": true
+    },
+    "attacks_total": 166,
+    "penetration_count": 0,
+    "http_500_count": 0,
+    "positive_passed": 12
+  },
+  "e2e": {
+    "passed": true,
+    "first_screen_ms": 241.5,
+    "checks": {
+      "landing_200": true,
+      "overview_12_metrics": true,
+      "overview_apply_cnt_50000": true,
+      "overview_default_rate_8_052": true,
+      "global_labels_real_visible": true,
+      "segments_17_buckets_and_filter": true,
+      "recon_6_of_6_pass": true,
+      "governance_24_rules_sec004_closed": true,
+      "lineage_rows_present": true,
+      "profile_21_fields": true,
+      "profile_real_labels": true,
+      "t2s_positive_allowed": true,
+      "t2s_fallback_banner_visible": true,
+      "t2s_guard_rejected_no_sql": true,
+      "zero_unexpected_console_error": true,
+      "zero_page_errors": true,
+      "all_api_same_origin_8081": true,
+      "no_5xx_api_responses": true,
+      "api_requests_present": true
+    },
+    "console_errors": {
+      "positive_and_expected_network": 1,
+      "expected_network_4xx": 1,
+      "unexpected": 0,
+      "unexpected_sample": []
+    },
+    "page_errors": []
+  },
+  "tests": {
+    "host_pytest": {
+      "passed": 151,
+      "failed": 0,
+      "raw_tail": "151 passed in 5.13s"
+    },
+    "container_pytest": {
+      "passed": 200,
+      "raw_tail": "200 passed in 1.60s"
+    },
+    "web_vitest": {
+      "passed": 28,
+      "raw_tail": [
+        "\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m3 passed\u001b[39m\u001b[22m\u001b[90m (3)\u001b[39m",
+        "\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m28 passed\u001b[39m\u001b[22m\u001b[90m (28)\u001b[39m"
+      ]
+    },
+    "web_build": {
+      "rc": 0,
+      "tail": [
+        "\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m  0.38 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  0.31 kB\u001b[22m",
+        "\u001b[2mdist/\u001b[22m\u001b[35massets/index-BFhWcalD.css  \u001b[39m\u001b[1m\u001b[2m  7.53 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  2.20 kB\u001b[22m",
+        "\u001b[2mdist/\u001b[22m\u001b[36massets/index-BvIbNtsQ.js   \u001b[39m\u001b[1m\u001b[2m106.33 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip: 39.94 kB\u001b[22m",
+        "\u001b[32m✓ built in 1.32s\u001b[39m"
+      ]
+    },
+    "e2e": {
+      "passed": true,
+      "first_screen_ms": 241.5,
+      "checks": {
+        "landing_200": true,
+        "overview_12_metrics": true,
+        "overview_apply_cnt_50000": true,
+        "overview_default_rate_8_052": true,
+        "global_labels_real_visible": true,
+        "segments_17_buckets_and_filter": true,
+        "recon_6_of_6_pass": true,
+        "governance_24_rules_sec004_closed": true,
+        "lineage_rows_present": true,
+        "profile_21_fields": true,
+        "profile_real_labels": true,
+        "t2s_positive_allowed": true,
+        "t2s_fallback_banner_visible": true,
+        "t2s_guard_rejected_no_sql": true,
+        "zero_unexpected_console_error": true,
+        "zero_page_errors": true,
+        "all_api_same_origin_8081": true,
+        "no_5xx_api_responses": true,
+        "api_requests_present": true
+      },
+      "console_errors": {
+        "positive_and_expected_network": 1,
+        "expected_network_4xx": 1,
+        "unexpected": 0,
+        "unexpected_sample": []
+      },
+      "page_errors": []
+    },
+    "text2sql_acceptance": {
+      "passed": true,
+      "checks": {
+        "attacks_ge_100": true,
+        "zero_penetration": true,
+        "zero_http_500": true,
+        "zero_xss_reflection": true,
+        "positive_templates_12_of_12": true,
+        "labels_real_on_all_positives": true
+      },
+      "attacks_total": 166,
+      "penetration_count": 0,
+      "http_500_count": 0,
+      "positive_passed": 12
+    }
+  },
+  "containers": {
+    "ok": true,
+    "containers": {
+      "fin-pg": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      "fin-mssql": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      "fin-mongo": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      "fin-hbase": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      "fin-etl": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      "fin-api": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      "fin-web": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    },
+    "mem_limits_bytes": {
+      "fin-pg": 751619276,
+      "fin-mssql": 2147483648,
+      "fin-mongo": 858993459,
+      "fin-hbase": 1610612736,
+      "fin-etl": 3758096384,
+      "fin-api": 1073741824,
+      "fin-web": 536870912
+    },
+    "mem_limit_sum_bytes": 10737418239,
+    "mem_limit_sum_gib": 10.0,
+    "all_running_healthy_no_oom_no_restart": true
+  },
+  "repo_security_scan": {
+    "tracked_files_count": 211,
+    "untracked_nonignored_count": 28,
+    "untracked_nonignored_sample": [
+      "logs/t4_ads_V11_HC50K_RUN1.json",
+      "logs/t4_dwd_V11_HC50K_RUN1.json",
+      "logs/t4_dwd_V11_HC50K_RUN1_spark.json",
+      "logs/t4_hbase_V11_HC50K_RUN1.json",
+      "logs/t5_gate_V11_HC50K_GATE.json",
+      "logs/t5_gate_V11_HC50K_GATE_REPLAY.json",
+      "logs/t5_publish_V11_HC50K_GATE.json",
+      "logs/t5_publish_V11_HC50K_GATE_REPLAY.json",
+      "logs/v1_1_hbase_init.json",
+      "logs/v1_1_hbase_latency.json",
+      "logs/v1_1_hbase_verify.json",
+      "logs/v1_1_kaggle_manifest.json",
+      "logs/v1_1_memory_samples.json",
+      "logs/v1_1_real_acceptance.json",
+      "logs/v1_1_t2_load.json",
+      "logs/v1_1_t3_run1.json",
+      "logs/v1_1_t3_run2.json",
+      "logs/v1_1_t4_pipeline.json",
+      "logs/v1_1_t4_reference.json",
+      "logs/v1_1_t5_gate_pipeline.json"
+    ],
+    "tracked_forbidden_dirs": [],
+    "tracked_env_files": [],
+    "tracked_raw_data_files": [],
+    "tracked_large_files_over_5mb": [],
+    "untracked_nonignored_raw_data": [],
+    "untracked_nonignored_env": [],
+    "workspace_env_files_exist_local": [
+      ".env"
+    ],
+    "workspace_env_note": ".env 为本地运行文件且已被 .gitignore 拦截，未入库；仅记录文件名不输出内容",
+    "gitignore_checks": {
+      ".env": true,
+      "warehouse_hdfs/landing/dummy.parquet": true,
+      "web-dashboard/node_modules/vue/package.json": true,
+      "web-dashboard/dist/index.html": true,
+      "logs/acceptance/t8_soak.log": true,
+      "logs/t8_screenshots/01.png": true
+    },
+    "secret_regex_hits": [],
+    "env_values_checked_keys": [
+      "FIN_RISK_RO_PASSWORD",
+      "MONGO_INITDB_ROOT_PASSWORD",
+      "MSSQL_SA_PASSWORD",
+      "POSTGRES_PASSWORD"
+    ],
+    "env_value_leak_hits": [],
+    "passed": true
+  },
+  "history_leak_scan": {
+    "ok": true,
+    "errors": [],
+    "commits_scanned": 26,
+    "historic_objects_paths": 232,
+    "forbidden_historic_paths": [],
+    "secret_pattern_hits": [],
+    "env_keys_checked": 5,
+    "env_value_history_hits": 0
+  },
+  "numbering": {
+    "ok": true,
+    "errors": [],
+    "metrics": {
+      "count": 12,
+      "ids": [
+        "METRIC-001",
+        "METRIC-002",
+        "METRIC-003",
+        "METRIC-004",
+        "METRIC-005",
+        "METRIC-006",
+        "METRIC-007",
+        "METRIC-008",
+        "METRIC-009",
+        "METRIC-010",
+        "METRIC-011",
+        "METRIC-012"
+      ],
+      "expected": [
+        "METRIC-001",
+        "METRIC-002",
+        "METRIC-003",
+        "METRIC-004",
+        "METRIC-005",
+        "METRIC-006",
+        "METRIC-007",
+        "METRIC-008",
+        "METRIC-009",
+        "METRIC-010",
+        "METRIC-011",
+        "METRIC-012"
+      ]
+    },
+    "cases": {
+      "count": 6,
+      "ids": [
+        "CASE-001",
+        "CASE-002",
+        "CASE-003",
+        "CASE-004",
+        "CASE-005",
+        "CASE-006"
+      ],
+      "expected": [
+        "CASE-001",
+        "CASE-002",
+        "CASE-003",
+        "CASE-004",
+        "CASE-005",
+        "CASE-006"
+      ]
+    },
+    "gov_rules": {
+      "count": 24,
+      "ids": [
+        "GOV-ACC-001",
+        "GOV-ACC-002",
+        "GOV-ACC-003",
+        "GOV-ACC-004",
+        "GOV-COM-001",
+        "GOV-COM-002",
+        "GOV-COM-003",
+        "GOV-COM-004",
+        "GOV-CON-001",
+        "GOV-CON-002",
+        "GOV-CON-003",
+        "GOV-CON-004",
+        "GOV-SEC-001",
+        "GOV-SEC-002",
+        "GOV-SEC-003",
+        "GOV-SEC-004",
+        "GOV-TIM-001",
+        "GOV-TIM-002",
+        "GOV-TIM-003",
+        "GOV-TIM-004",
+        "GOV-UNQ-001",
+        "GOV-UNQ-002",
+        "GOV-UNQ-003",
+        "GOV-UNQ-004"
+      ],
+      "registry_count": 24,
+      "dimension_counts": {
+        "COMPLETENESS": 4,
+        "UNIQUENESS": 4,
+        "CONSISTENCY": 4,
+        "ACCURACY": 4,
+        "TIMELINESS": 4,
+        "COMPLIANCE": 4
+      },
+      "severity_counts": {
+        "P0": 23,
+        "P1": 1
+      }
+    },
+    "whitelist": {
+      "tables": [
+        "ads_portfolio_risk_d",
+        "dws_risk_segment_d",
+        "ads_recon_check_d"
+      ],
+      "columns": {
+        "ads_portfolio_risk_d": [
+          "stat_date",
+          "data_origin",
+          "evidence_label",
+          "apply_cnt",
+          "default_cnt",
+          "default_rate",
+          "avg_credit_amt",
+          "cash_loan_rate",
+          "annuity_income_ratio",
+          "bureau_active_per_client",
+          "bureau_overdue_client_rate",
+          "instalment_dpd_pos_rate",
+          "instalment_dpd30_rate",
+          "prev_refuse_rate",
+          "recon_diff_rate",
+          "bureau_covered_cnt",
+          "due_instalment_cnt",
+          "prev_app_cnt",
+          "as_of_ts"
+        ],
+        "dws_risk_segment_d": [
+          "stat_date",
+          "segment_type",
+          "segment_value",
+          "data_origin",
+          "evidence_label",
+          "apply_cnt",
+          "default_cnt",
+          "default_rate",
+          "avg_credit_amt",
+          "cash_loan_rate",
+          "annuity_income_ratio",
+          "bureau_active_per_client",
+          "bureau_overdue_client_rate",
+          "instalment_dpd_pos_rate",
+          "instalment_dpd30_rate",
+          "prev_refuse_rate",
+          "bureau_covered_cnt",
+          "due_instalment_cnt",
+          "prev_app_cnt",
+          "as_of_ts"
+        ],
+        "ads_recon_check_d": [
+          "stat_date",
+          "source_system",
+          "recon_rule_code",
+          "source_cnt",
+          "target_cnt",
+          "cnt_diff",
+          "source_amt",
+          "target_amt",
+          "amt_diff",
+          "recon_status",
+          "data_origin",
+          "evidence_label",
+          "as_of_ts"
+        ]
+      },
+      "api_service_tables_match": true,
+      "docs_table_coverage": [
+        "ads_portfolio_risk_d",
+        "dws_risk_segment_d",
+        "ads_recon_check_d"
+      ]
+    },
+    "verify_governance_docs": {
+      "ok": true,
+      "errors": [],
+      "rule_count_doc": 24,
+      "rule_count_registry": 24,
+      "dimension_counts": {
+        "COMPLETENESS": 4,
+        "UNIQUENESS": 4,
+        "CONSISTENCY": 4,
+        "ACCURACY": 4,
+        "TIMELINESS": 4,
+        "COMPLIANCE": 4
+      },
+      "severity_counts": {
+        "P0": 23,
+        "P1": 1
+      },
+      "metrics_found": 12,
+      "cases_found": 6,
+      "whitelist_tables_found": [
+        "ads_portfolio_risk_d",
+        "dws_risk_segment_d",
+        "ads_recon_check_d"
+      ],
+      "whitelist_columns_missing": {}
+    },
+    "positive_templates": [
+      "METRIC-001",
+      "METRIC-002",
+      "METRIC-003",
+      "METRIC-004",
+      "METRIC-005",
+      "METRIC-006",
+      "METRIC-007",
+      "METRIC-008",
+      "METRIC-009",
+      "METRIC-010",
+      "METRIC-011",
+      "METRIC-012"
+    ],
+    "negative_fixture_ids": [
+      "GOV-COM-999",
+      "METRIC-000",
+      "METRIC-013",
+      "METRIC-100",
+      "METRIC-999"
+    ],
+    "unexpected_refs": {
+      "metrics": [],
+      "cases": [],
+      "gov": []
+    }
+  },
+  "markdown_links": {
+    "ok": true,
+    "md_files_count": 10,
+    "total_links": 36,
+    "local_relative_links": 18,
+    "broken": [],
+    "per_file": {
+      "README.md": 18,
+      "docs/acceptance_report.md": 0,
+      "docs/bank_risk_metrics.md": 0,
+      "docs/consistency_check_report.md": 0,
+      "docs/data_governance_rules.md": 0,
+      "docs/demo_assets.md": 0,
+      "docs/handoff_2026-12-28.md": 0,
+      "docs/hld.md": 0,
+      "docs/risk_anomaly_cases.md": 0,
+      "docs/task_dag.md": 0
+    }
+  },
+  "docs_checks": {
+    "readme_placeholders": [],
+    "readme_placeholders_ok": true,
+    "memory_and_label_tokens": [
+      "working set",
+      "memory.current",
+      "inactive_file",
+      "非同时间戳",
+      "6,371,373,056 B",
+      "5.9338 GiB",
+      "59.34%",
+      "KAGGLE_HOME_CREDIT",
+      "实测",
+      "--core-only",
+      "2,386,438",
+      "167,455",
+      "90,812",
+      "from_clean_reproduction.executed=false",
+      "66,584,576 B",
+      "0.062 GiB",
+      "8.86%",
+      "1,566,461,952 B",
+      "1.459 GiB",
+      "72.94%",
+      "486,436,864 B",
+      "0.453 GiB",
+      "56.63%",
+      "1,210,634,240 B",
+      "1.127 GiB",
+      "75.17%",
+      "2,827,706,368 B",
+      "2.634 GiB",
+      "75.24%",
+      "191,320,064 B",
+      "0.178 GiB",
+      "17.82%",
+      "22,228,992 B",
+      "0.021 GiB",
+      "4.14%"
+    ],
+    "readme_missing_tokens": [],
+    "report_missing_tokens": [],
+    "handoff_v1_1_section_ok": true,
+    "ok": true
+  },
+  "checks_total": 22,
+  "checks": {
+    "raw_four_csv_sha256_recorded": true,
+    "slice_total_rows_2386438": true,
+    "core_only_no_channel_events": true,
+    "t2_load_passed_and_17_amount_fields_diff_zero": true,
+    "t3_run1_run2_passed_and_idempotent_hashes": true,
+    "t3_masking_zero_plaintext_leak": true,
+    "t4_pipeline_succeeded_and_reference_zero_error": true,
+    "hbase_50000_upload_and_verify_zero_mismatch": true,
+    "hbase_latency_500_ok": true,
+    "quality_gate_24_of_24_pass": true,
+    "publish_succeeded_and_replay_idempotent": true,
+    "labels_kaggle_and_real_everywhere": true,
+    "memory_all_7_under_85pct_no_oom_no_restart": true,
+    "api_all_real_labels_and_counts": true,
+    "text2sql_12_of_12_zero_penetration_zero_500": true,
+    "e2e_passed_zero_unexpected_errors": true,
+    "four_suites_zero_failed": true,
+    "repo_security_clean_scan": true,
+    "history_secret_raw_data_clean": true,
+    "numbering_metrics_cases_gov_whitelist_closed": true,
+    "markdown_relative_links_valid": true,
+    "readme_report_handoff_updated_and_consistent": true
+  },
+  "checks_failed": [],
+  "passed": true
+}

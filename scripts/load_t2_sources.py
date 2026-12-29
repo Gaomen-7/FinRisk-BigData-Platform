@@ -31,7 +31,7 @@ import json
 import os
 import sys
 import time
-from decimal import Decimal, getcontext
+from decimal import Decimal, ROUND_HALF_UP, getcontext
 from pathlib import Path
 from typing import Any
 
@@ -70,7 +70,7 @@ def parse_val(raw: str, sql_type: str):
     if sql_type in ("BIGINT", "INT", "TINYINT"):
         return int(raw)
     if sql_type.startswith("DECIMAL"):
-        return D(raw)
+        return D(raw).quantize(D("0.01"), rounding=ROUND_HALF_UP)
     if sql_type == "FLOAT":
         return float(raw)
     return raw
@@ -134,9 +134,16 @@ def scan_input(input_dir: Path, schema: dict, manifest: dict) -> dict[str, dict]
                 for f in amount_fields:
                     raw = rec[idx[f]]
                     if raw != "":
-                        sums[f] += D(raw)
+                        # canonical DECIMAL(18,2) per-row half-up quantization (real Kaggle has 3-dp amounts)
+                        sums[f] += D(raw).quantize(CENT, rounding=ROUND_HALF_UP)
         if m_entry.get("rows") is not None and int(m_entry["rows"]) != rows:
             raise ValueError(f"{table}: row count mismatch vs manifest ({rows} != {m_entry['rows']})")
+        manifest_sums = m_entry.get("amount_sums") or {}
+        for f, v in sums.items():
+            if f in manifest_sums:
+                mval = D(str(manifest_sums[f])).quantize(CENT)
+                if v.quantize(CENT) != mval:
+                    raise ValueError(f"{table}.{f}: amount sum mismatch vs manifest ({v} != {mval})")
         out[table] = {
             "file": fname,
             "file_sha256": file_sha,
@@ -205,7 +212,7 @@ def ensure_mssql_database(conn_cfg: dict) -> None:
         conn.close()
 
 
-def ensure_mssql_schema(conn, schema: dict) -> None:
+def ensure_mssql_schema(conn, schema: dict, relax_installments_pk: bool = False) -> None:
     cur = conn.cursor()
     cur.execute("IF NOT EXISTS (SELECT 1 FROM sys.schemas WHERE name='core') EXEC('CREATE SCHEMA core')")
     cur.execute("DROP TABLE IF EXISTS core._t2_dummy")
@@ -222,9 +229,20 @@ def ensure_mssql_schema(conn, schema: dict) -> None:
             null_sql = "NULL" if c["nullable"] else "NOT NULL"
             defs.append(f"[{c['name']}] {c['sql_type']} {null_sql}")
         pk = ", ".join(["[batch_id]"] + [f"[{k}]" for k in tschema["primary_key"]])
-        defs.append(f"CONSTRAINT [PK_{table}] PRIMARY KEY ({pk})")
+        if not (relax_installments_pk and table == "installments_payments"):
+            defs.append(f"CONSTRAINT [PK_{table}] PRIMARY KEY ({pk})")
         ddl = f"IF OBJECT_ID('core.[{table}]', 'U') IS NULL CREATE TABLE core.[{table}] ({', '.join(defs)})"
         cur.execute(ddl)
+        if relax_installments_pk and table == "installments_payments":
+            # Real Kaggle installments_payments contains 178,896 natural-key groups with conflicting
+            # payment rows. Preserve every raw row verbatim in MSSQL/ODS (no silent row loss);
+            # the DWD layer resolves collisions via deterministic xxhash64 dedupe and reports audits.
+            cur.execute(
+                "IF EXISTS (SELECT 1 FROM sys.key_constraints "
+                "WHERE name='PK_installments_payments' "
+                "AND parent_object_id=OBJECT_ID('core.[installments_payments]')) "
+                "ALTER TABLE core.[installments_payments] DROP CONSTRAINT [PK_installments_payments]"
+            )
     conn.commit()
     cur.close()
 
@@ -326,6 +344,7 @@ def reconcile_mssql(conn, schema: dict, batch_id: str, origin: str, label: str,
             "loaded_rows": db_rows,
             "row_diff": input_stats[table]["rows"] - db_rows,
             "pk_unique_loaded": distinct_cnt == db_rows,
+            "pk_duplicate_groups": dup_groups,
             "label_mismatch_rows": label_mismatch,
             "amounts": amt_recon,
             **extra,
@@ -454,6 +473,8 @@ def main() -> int:
     ap.add_argument("--result-out", required=True)
     ap.add_argument("--chunk-size", type=int, default=2000)
     ap.add_argument("--schema", default=None)
+    ap.add_argument("--core-only", action="store_true",
+                    help="real source without channel_events: load/verify only the four core MSSQL tables")
     args = ap.parse_args()
 
     env = dict(os.environ)
@@ -462,6 +483,7 @@ def main() -> int:
     manifest = json.loads((input_dir / "manifest.json").read_text(encoding="utf-8"))
     origin = manifest["data_origin"]
     label = manifest["evidence_label"]
+    core_only = bool(args.core_only or manifest.get("core_only") is True)
     # label mapping enforcement
     expected_label = schema["data_origins"].get(origin, {}).get("evidence_label")
     if expected_label != label:
@@ -476,6 +498,7 @@ def main() -> int:
         "input_dir": str(input_dir),
         "data_origin": origin,
         "evidence_label": label,
+        "core_only": core_only,
         "schema_hash": manifest.get("schema_hash"),
         "input_manifest_hash": manifest.get("input_manifest_hash"),
         "seed": manifest.get("seed"),
@@ -498,10 +521,13 @@ def main() -> int:
         ci = hdr.index("SK_ID_CURR")
         for rec in rd:
             client_ids.add(int(rec[ci]))
-    events_stats = scan_channel_events(input_dir, schema, manifest, client_ids)
+    if core_only:
+        events_stats = {"included": False, "mode": "NOT_APPLICABLE_CORE_ONLY", "rows": 0}
+    else:
+        events_stats = scan_channel_events(input_dir, schema, manifest, client_ids)
     result["input"] = {"tables": input_stats, "channel_events": events_stats}
 
-    total_input_rows = sum(v["rows"] for v in input_stats.values()) + events_stats["rows"]
+    total_input_rows = sum(v["rows"] for v in input_stats.values()) + (0 if core_only else events_stats["rows"])
     watermark = f"batch:{args.batch_id}:sha256:{manifest.get('input_manifest_hash', '')[:16]}"
     run_id = pg_start_run(pg_cfg, args.batch_id, origin, label, total_input_rows,
                           manifest.get("input_manifest_hash", ""), watermark)
@@ -517,7 +543,11 @@ def main() -> int:
             login_timeout=15, timeout=600, charset="UTF-8",
         )
         try:
-            ensure_mssql_schema(conn, schema)
+            relax_inst_pk = bool(
+                core_only and int((manifest.get("real_data_quality") or {}).get(
+                    "installments_natural_key_duplicate_extra_rows", 0) or 0) > 0
+            )
+            ensure_mssql_schema(conn, schema, relax_installments_pk=relax_inst_pk)
             mssql_load = {}
             for table in ["application", "bureau", "previous_application", "installments_payments"]:
                 mssql_load[table] = load_mssql_table(
@@ -527,19 +557,42 @@ def main() -> int:
             conn.close()
         result["mssql_load"] = mssql_load
         result["mssql_reconciliation"] = mssql_recon
+        result["mssql_pk_policy"] = {
+            "relax_installments_pk": relax_inst_pk,
+            "reason": (
+                "real Kaggle installments_payments natural-key collision groups preserved verbatim in MSSQL; "
+                "MSSQL primary key on installments_payments dropped for this batch, DWD deterministic dedupe resolves"
+            ) if relax_inst_pk else "standard composite PK enforced",
+        }
 
-        mongo_recon = load_mongo(env, input_dir, schema, args.batch_id, origin, label, client_ids, events_stats)
+        if core_only:
+            mongo_recon = {
+                "mode": "NOT_APPLICABLE_CORE_ONLY", "core_only": True,
+                "collection": "fin_channel.channel_events", "loaded_docs": 0,
+                "note": "KAGGLE_HOME_CREDIT has no channel_events source; pure core 4-table path (no synthetic events mixed in)",
+            }
+        else:
+            mongo_recon = load_mongo(env, input_dir, schema, args.batch_id, origin, label, client_ids, events_stats)
         result["mongo_reconciliation"] = mongo_recon
 
-        total_written = sum(v["loaded_rows"] for v in mssql_recon.values()) + mongo_recon["loaded_docs"]
+        total_written = sum(v["loaded_rows"] for v in mssql_recon.values()) + (0 if core_only else mongo_recon["loaded_docs"])
 
         # ---- assertions -----
         errors: list[str] = list(result["errors"])
+        declared_pk_dup_groups = int((manifest.get("real_data_quality") or {}).get(
+                "installments_natural_key_conflict_groups", 0) or 0) if core_only else 0
         for table, r in mssql_recon.items():
             if r["row_diff"] != 0:
                 errors.append(f"{table}: row_diff={r['row_diff']}")
-            if not r["pk_unique_loaded"]:
-                errors.append(f"{table}: pk not unique")
+            pk_exception_ok = (
+                core_only and table == "installments_payments"
+                and not r["pk_unique_loaded"]
+                and int(r.get("pk_duplicate_groups", 0)) == declared_pk_dup_groups
+                and declared_pk_dup_groups > 0
+            )
+            r["pk_collision_declared_real_exception"] = bool(pk_exception_ok)
+            if not r["pk_unique_loaded"] and not pk_exception_ok:
+                errors.append(f"{table}: pk not unique (groups={r.get('pk_duplicate_groups')})")
             if r["label_mismatch_rows"] != 0:
                 errors.append(f"{table}: label_mismatch_rows={r['label_mismatch_rows']}")
             for f, a in r["amounts"].items():
@@ -547,16 +600,17 @@ def main() -> int:
                     errors.append(f"{table}.{f}: amount diff={a['diff']}")
             if r.get("invalid_target_or_credit_rows", 0) != 0:
                 errors.append(f"{table}: invalid TARGET/AMT_CREDIT rows={r['invalid_target_or_credit_rows']}")
-        if mongo_recon["row_diff"] != 0:
-            errors.append(f"mongo channel_events row_diff={mongo_recon['row_diff']}")
-        if mongo_recon["distinct_event_ids"] != mongo_recon["loaded_docs"]:
-            errors.append("mongo event_id not unique in loaded docs")
-        if not mongo_recon["unique_index_ok"]:
-            errors.append("mongo unique index ux_channel_events_event_id missing or not unique")
-        if mongo_recon["orphan_sk_id_curr"] != 0:
-            errors.append(f"mongo orphan SK_ID_CURR={mongo_recon['orphan_sk_id_curr']}")
-        if mongo_recon["label_mismatch_docs"] != 0:
-            errors.append(f"mongo label_mismatch_docs={mongo_recon['label_mismatch_docs']}")
+        if not core_only:
+            if mongo_recon["row_diff"] != 0:
+                errors.append(f"mongo channel_events row_diff={mongo_recon['row_diff']}")
+            if mongo_recon["distinct_event_ids"] != mongo_recon["loaded_docs"]:
+                errors.append("mongo event_id not unique in loaded docs")
+            if not mongo_recon["unique_index_ok"]:
+                errors.append("mongo unique index ux_channel_events_event_id missing or not unique")
+            if mongo_recon["orphan_sk_id_curr"] != 0:
+                errors.append(f"mongo orphan SK_ID_CURR={mongo_recon['orphan_sk_id_curr']}")
+            if mongo_recon["label_mismatch_docs"] != 0:
+                errors.append(f"mongo label_mismatch_docs={mongo_recon['label_mismatch_docs']}")
         if errors:
             raise RuntimeError("; ".join(errors))
 

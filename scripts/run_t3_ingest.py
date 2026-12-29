@@ -804,7 +804,9 @@ def main() -> int:
         result["evidence_label"] = label
         result["schema_hash"] = input_manifest.get("schema_hash") or baseline.get("schema_hash")
         result["input_manifest_hash"] = input_manifest.get("input_manifest_hash") or baseline.get("input_manifest_hash")
-        result["seed"] = input_manifest.get("seed", baseline.get("seed", 42))
+        result["seed"] = input_manifest.get("seed") if origin != META_ORIGIN else input_manifest.get("seed", baseline.get("seed", 42))
+        result["real_core_only"] = bool(args.core_only and origin != META_ORIGIN)
+        result["channel_events_included"] = not bool(args.core_only)
         result["input_manifest_path"] = str(landing_manifest)
         result["baseline_path"] = str(baseline_path)
 
@@ -816,10 +818,11 @@ def main() -> int:
             rows = tb.get("rows", mr.get("input_rows"))
             amounts = tb.get("amount_sums", {f: (mr.get("amounts", {}).get(f, {}).get("input_sum")) for f in amount_fields(schema, table)})
             expected[table] = {"rows": int(rows), "amount_sums": {k: f"{q2(v):.2f}" for k, v in amounts.items()}}
-        mongo_in = baseline.get("input", {}).get("channel_events", {})
-        mongo_recon = baseline.get("mongo_reconciliation", {})
+        mongo_in = baseline.get("input", {}).get("channel_events", {}) or {}
+        mongo_recon = baseline.get("mongo_reconciliation", {}) or {}
+        mongo_rows_raw = mongo_in.get("rows", mongo_recon.get("input_docs"))
         expected["channel_events"] = {
-            "rows": int(mongo_in.get("rows", mongo_recon.get("input_docs"))),
+            "rows": int(mongo_rows_raw) if mongo_rows_raw is not None else 0,
             "amount_sums": {},
         }
         result["t2_expected"] = expected
@@ -928,6 +931,7 @@ def main() -> int:
                 "seed": result["seed"],
                 "schema_hash": result["schema_hash"],
                 "input_manifest_hash": result["input_manifest_hash"],
+                "core_only": bool(args.core_only),
                 "run_tag": args.run_tag,
                 "run_id": run_id,
                 "seatunnel_job_id": jinfo.get("job_id"),
@@ -1059,6 +1063,20 @@ def main() -> int:
         if not reconciliation["all_amount_diff_zero"]:
             raise RuntimeError("ODS fixed-point amount reconciliation failed")
 
+        result["ods_manifests"] = {}
+        for t in active_tables:
+            mp = Path(result["ods_target"][t]["path"]) / "manifest.json"
+            mdoc = json.loads(mp.read_text(encoding="utf-8"))
+            result["ods_manifests"][t] = {
+                "rows": mdoc.get("rows"),
+                "logical_content_sha256": mdoc.get("logical_content_sha256"),
+                "parquet_set_sha256": mdoc.get("parquet_set_sha256"),
+                "amount_sums": mdoc.get("amount_sums"),
+                "masked_fields": mdoc.get("masked_fields"),
+                "metadata_null_rows": mdoc.get("metadata_null_rows"),
+                "label_mismatch_rows": mdoc.get("label_mismatch_rows"),
+            }
+
         # ---- Phase 4: masking & join-key consistency on published ODS ----
         key_verify = verify_ods_keys_and_masks(ods_root, schema, args.batch_id, source,
                                                tables=active_tables)
@@ -1072,25 +1090,55 @@ def main() -> int:
         for table, dm in key_verify["distinct_match_source"].items():
             if not all(dm.values()):
                 raise RuntimeError(f"{table}: hashed distinct count mismatch vs source {dm}")
+        declared_orphan_distinct = 0
+        if result.get("real_core_only"):
+            rq = (input_manifest.get("real_data_quality") or {}).get("installments_orphan_sk_id_prev", {})
+            declared_orphan_distinct = int(rq.get("distinct_sk_id_prev", 0) or 0)
         for table, orph in key_verify["join_orphans"].items():
-            if any(int(v) != 0 for v in orph.values()):
-                raise RuntimeError(f"{table}: hashed join-key orphan check failed {orph}")
-        result["join_consistency_zero_orphans"] = True
+            for k, v in orph.items():
+                if int(v) == 0:
+                    continue
+                allowed_real_orphan = (
+                    result.get("real_core_only") and table == "installments_payments"
+                    and k == "sk_id_prev_not_in_previous_application"
+                    and int(v) == declared_orphan_distinct
+                )
+                if not allowed_real_orphan:
+                    raise RuntimeError(f"{table}: hashed join-key orphan check failed {orph}")
+        result["join_consistency_zero_orphans"] = (
+            all(int(v) == 0 for orph in key_verify["join_orphans"].values() for v in orph.values())
+        )
+        result["join_consistency_declared_real_orphans"] = {
+            "observed_distinct_installments_sk_id_prev_not_in_previous": int(
+                key_verify["join_orphans"]["installments_payments"].get(
+                    "sk_id_prev_not_in_previous_application", 0)),
+            "declared_in_landing_manifest": declared_orphan_distinct,
+            "policy": "pre-existing real Home Credit orphan installments rows preserved and disclosed; "
+                      "all other join-key orphans must be zero",
+        }
 
         # ---- Phase 5: finish ledger ----
-        if args.core_only:
+        if args.core_only and not result.get("real_core_only"):
             pg_finish(pg_cfg, run_id, "DEGRADED", 0, rows_written=total_rows,
                       error_summary="MONGO_UNAVAILABLE_CORE_ONLY: channel_events enrich skipped; last-good partition preserved")
             result["degraded"] = True
             result["degraded_reason"] = "MONGO_UNAVAILABLE_CORE_ONLY"
             result["degraded_label"] = "渠道事件未采集（降级）；核心四表照常校验"
             result["channel_events_partition_untouched"] = True
+            ledger_status = "DEGRADED"
         else:
             pg_finish(pg_cfg, run_id, "SUCCEEDED", 0, rows_written=total_rows)
+            result["degraded"] = False
+            if result.get("real_core_only"):
+                result["core_only_mode"] = "REAL_SOURCE_CORE_ONLY_NO_CHANNEL_EVENTS"
+                result["core_only_note"] = (
+                    "KAGGLE_HOME_CREDIT has no channel_events table; pure core 4-table ingest, "
+                    "no synthetic events mixed in")
+            ledger_status = "SUCCEEDED"
         result["pg"] = {
             "run_id": run_id,
             "job_name": "seatunnel_ingest",
-            "status": "DEGRADED" if args.core_only else "SUCCEEDED",
+            "status": ledger_status,
             "exit_code": 0,
             "rows_read": expected_total,
             "rows_written": total_rows,
@@ -1106,7 +1154,7 @@ def main() -> int:
         }
         log("t3_ingest_done", "T3 SeaTunnel Zeta ODS ingest finished", run_tag=args.run_tag,
             batch_id=args.batch_id, total_rows=total_rows, run_id=run_id,
-            status=result["pg"]["status"], degraded=bool(args.core_only),
+            status=result["pg"]["status"], degraded=bool(result.get("degraded", False)),
             data_origin=origin, evidence_label=label,
             elapsed_sec=round(time.time() - t_all, 2))
     except Exception as exc:  # noqa: BLE001

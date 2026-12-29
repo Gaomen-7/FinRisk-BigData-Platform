@@ -295,8 +295,12 @@ class GateContext:
                  run_id: str, staging_schema: str, warehouse_root: str, drill: bool,
                  sla_minutes: float = DEFAULT_SLA_MINUTES, tim_mode: str = "historical",
                  expected_cutoff_ts: str | None = None, orchestrator_run_id: str | None = None,
-                 gap_started_at: dt.datetime | None = None):
+                 gap_started_at: dt.datetime | None = None,
+                 data_origin: str = ORIGIN, evidence_label: str = LABEL, core_only: bool = False):
         self.conn = conn
+        self.data_origin = data_origin
+        self.evidence_label = evidence_label
+        self.core_only = bool(core_only)
         self.batch_id = batch_id
         self.ledger_batch_id = ledger_batch_id
         self.stat_date = stat_date

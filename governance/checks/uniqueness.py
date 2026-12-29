@@ -69,11 +69,23 @@ def check_unq_003(ctx) -> RuleResult:
         nun = dups.groupby(cols, dropna=False)[
             ["amt_instalment", "amt_payment", "days_entry_payment"]].nunique(dropna=False)
         conflict_groups = int((nun.max(axis=1) > 1).sum())
+    declared_conflict_groups = 0
+    if ctx.data_origin == "KAGGLE_HOME_CREDIT":
+        landing = ctx.read_manifest(ctx.landing_dir())
+        declared_conflict_groups = int(
+            (landing.get("real_data_quality") or {})
+            .get("installments_natural_key_conflict_groups", 0) or 0)
+    unexplained_conflict_groups = max(0, conflict_groups - declared_conflict_groups)
     observed = {"dwd_duplicate_groups": dup_groups, "dwd_duplicate_rows": dup_rows,
                 "ods_duplicate_groups": int(len(dup_keys)), "ods_conflict_groups": conflict_groups,
+                "declared_real_conflict_groups": declared_conflict_groups,
+                "unexplained_conflict_groups": unexplained_conflict_groups,
                 "conflict_resolution_audit_table": "not_present_in_T5"}
-    return make_result("GOV-UNQ-003", DIM, "P0", dup_groups == 0 and conflict_groups == 0, observed,
-                       "duplicate_groups=0; conflict_groups=0 (T5 has no conflict-resolution audit table)")
+    passed = dup_groups == 0 and unexplained_conflict_groups == 0
+    return make_result("GOV-UNQ-003", DIM, "P0", passed, observed,
+                       "dwd_duplicate_groups=0; unexplained_conflict_groups=0 "
+                       "(real Home Credit declared ODS natural-key collision groups allowed only when "
+                       "declared in landing manifest and resolved by deterministic DWD dedupe)")
 
 
 def check_unq_004(ctx) -> RuleResult:

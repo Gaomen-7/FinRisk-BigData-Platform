@@ -30,8 +30,9 @@ STAGING_ROOT = STATE_ROOT / "_staging"
 TRASH_ROOT = STATE_ROOT / "_trash"
 LOG_DIR = Path(os.environ.get("FIN_LOG_DIR", "/logs"))
 
-ORIGIN = "SYNTHETIC_HOME_CREDIT_SEED42"
-LABEL = "模拟"
+ORIGIN = os.environ.get("FIN_DATA_ORIGIN", "SYNTHETIC_HOME_CREDIT_SEED42").strip() or "SYNTHETIC_HOME_CREDIT_SEED42"
+LABEL = os.environ.get("FIN_EVIDENCE_LABEL", "模拟").strip() or "模拟"
+CORE_ONLY = os.environ.get("FIN_CORE_ONLY", "0").strip().lower() in ("1", "true", "yes", "on")
 META_COLUMNS = ["batch_id", "data_origin", "evidence_label"]
 DEFAULT_BATCH = "T2-20261228-SEED42"
 DEFAULT_STAT_DATE = "2026-12-28"

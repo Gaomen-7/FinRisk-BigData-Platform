@@ -1,0 +1,293 @@
+{
+  "run_tag": "V11_HC50K_T2",
+  "started_at": "2026-12-29T10:54:14.573572+00:00",
+  "batch_id": "KAGGLE-20261229-HC50K",
+  "input_dir": "/warehouse_hdfs/landing/home_credit/KAGGLE-20261229-HC50K",
+  "data_origin": "KAGGLE_HOME_CREDIT",
+  "evidence_label": "实测",
+  "core_only": true,
+  "schema_hash": "6a17bc3223c3da6488504db9a7e832168fc38cad0d19e2d997930efb7ca1a349",
+  "input_manifest_hash": "f7cc231a9239e419b1de3340856c97c85e3612fb0d34c6cec7c3e5b34c074509",
+  "seed": null,
+  "errors": [],
+  "passed": true,
+  "input": {
+    "tables": {
+      "application": {
+        "file": "application.csv",
+        "file_sha256": "18ec81d41bede8128a89e7aab73fa956a52592d4c12f9906592ae32d4d4e70d0",
+        "rows": 50000,
+        "amount_sums": {
+          "AMT_CREDIT": "29984773176.00",
+          "AMT_ANNUITY": "1355330808.00",
+          "AMT_INCOME_TOTAL": "8538276258.33",
+          "AMT_GOODS_PRICE": "26932203463.50"
+        }
+      },
+      "bureau": {
+        "file": "bureau.csv",
+        "file_sha256": "c795ee1316da937bab9c3d971d9e6afabb87b6a6c8d09ff81a8308644ca9aba6",
+        "rows": 238223,
+        "amount_sums": {
+          "AMT_CREDIT_SUM": "84233376068.82",
+          "AMT_CREDIT_SUM_DEBT": "27710466533.66",
+          "AMT_CREDIT_SUM_LIMIT": "1023710793.52",
+          "AMT_CREDIT_SUM_OVERDUE": "11038277.55",
+          "AMT_CREDIT_MAX_OVERDUE": "294573500.51",
+          "AMT_ANNUITY": "1130632986.34"
+        }
+      },
+      "previous_application": {
+        "file": "previous_application.csv",
+        "file_sha256": "a1ff95759c48439e4d10cc8794ee12c6990ca393b96697eae8c41b81678a39b9",
+        "rows": 229287,
+        "amount_sums": {
+          "AMT_ANNUITY": "2846199777.20",
+          "AMT_APPLICATION": "40314603941.66",
+          "AMT_CREDIT": "45143364479.52",
+          "AMT_DOWN_PAYMENT": "720694373.10",
+          "AMT_GOODS_PRICE": "40316921441.66"
+        }
+      },
+      "installments_payments": {
+        "file": "installments_payments.csv",
+        "file_sha256": "10fa41aa60530619a134989c0aa734e799869c264087539430a600e4054f16e7",
+        "rows": 1868928,
+        "amount_sums": {
+          "AMT_INSTALMENT": "31770731800.14",
+          "AMT_PAYMENT": "32014149321.02"
+        }
+      }
+    },
+    "channel_events": {
+      "included": false,
+      "mode": "NOT_APPLICABLE_CORE_ONLY",
+      "rows": 0
+    }
+  },
+  "pg": {
+    "run_id": "505a1dee-d068-480e-a3c5-3b8ba06e8be7",
+    "job_name": "seed_source",
+    "status": "SUCCEEDED",
+    "exit_code": 0,
+    "rows_read": 2386438,
+    "rows_written": 2386438
+  },
+  "mssql_load": {
+    "application": {
+      "rows_written": 50000,
+      "elapsed_sec": 6.55
+    },
+    "bureau": {
+      "rows_written": 238223,
+      "elapsed_sec": 14.52
+    },
+    "previous_application": {
+      "rows_written": 229287,
+      "elapsed_sec": 14.31
+    },
+    "installments_payments": {
+      "rows_written": 1868928,
+      "elapsed_sec": 33.72
+    }
+  },
+  "mssql_reconciliation": {
+    "application": {
+      "input_rows": 50000,
+      "loaded_rows": 50000,
+      "row_diff": 0,
+      "pk_unique_loaded": true,
+      "pk_duplicate_groups": 0,
+      "label_mismatch_rows": 0,
+      "amounts": {
+        "AMT_CREDIT": {
+          "input_sum": "29984773176.00",
+          "db_sum": "29984773176.00",
+          "diff": "0.00",
+          "abs_diff": "0.00",
+          "match": true
+        },
+        "AMT_ANNUITY": {
+          "input_sum": "1355330808.00",
+          "db_sum": "1355330808.00",
+          "diff": "0.00",
+          "abs_diff": "0.00",
+          "match": true
+        },
+        "AMT_INCOME_TOTAL": {
+          "input_sum": "8538276258.33",
+          "db_sum": "8538276258.33",
+          "diff": "0.00",
+          "abs_diff": "0.00",
+          "match": true
+        },
+        "AMT_GOODS_PRICE": {
+          "input_sum": "26932203463.50",
+          "db_sum": "26932203463.50",
+          "diff": "0.00",
+          "abs_diff": "0.00",
+          "match": true
+        }
+      },
+      "invalid_target_or_credit_rows": 0,
+      "pk_collision_declared_real_exception": false
+    },
+    "bureau": {
+      "input_rows": 238223,
+      "loaded_rows": 238223,
+      "row_diff": 0,
+      "pk_unique_loaded": true,
+      "pk_duplicate_groups": 0,
+      "label_mismatch_rows": 0,
+      "amounts": {
+        "AMT_CREDIT_SUM": {
+          "input_sum": "84233376068.82",
+          "db_sum": "84233376068.82",
+          "diff": "0.00",
+          "abs_diff": "0.00",
+          "match": true
+        },
+        "AMT_CREDIT_SUM_DEBT": {
+          "input_sum": "27710466533.66",
+          "db_sum": "27710466533.66",
+          "diff": "0.00",
+          "abs_diff": "0.00",
+          "match": true
+        },
+        "AMT_CREDIT_SUM_LIMIT": {
+          "input_sum": "1023710793.52",
+          "db_sum": "1023710793.52",
+          "diff": "0.00",
+          "abs_diff": "0.00",
+          "match": true
+        },
+        "AMT_CREDIT_SUM_OVERDUE": {
+          "input_sum": "11038277.55",
+          "db_sum": "11038277.55",
+          "diff": "0.00",
+          "abs_diff": "0.00",
+          "match": true
+        },
+        "AMT_CREDIT_MAX_OVERDUE": {
+          "input_sum": "294573500.51",
+          "db_sum": "294573500.51",
+          "diff": "0.00",
+          "abs_diff": "0.00",
+          "match": true
+        },
+        "AMT_ANNUITY": {
+          "input_sum": "1130632986.34",
+          "db_sum": "1130632986.34",
+          "diff": "0.00",
+          "abs_diff": "0.00",
+          "match": true
+        }
+      },
+      "pk_collision_declared_real_exception": false
+    },
+    "previous_application": {
+      "input_rows": 229287,
+      "loaded_rows": 229287,
+      "row_diff": 0,
+      "pk_unique_loaded": true,
+      "pk_duplicate_groups": 0,
+      "label_mismatch_rows": 0,
+      "amounts": {
+        "AMT_ANNUITY": {
+          "input_sum": "2846199777.20",
+          "db_sum": "2846199777.20",
+          "diff": "0.00",
+          "abs_diff": "0.00",
+          "match": true
+        },
+        "AMT_APPLICATION": {
+          "input_sum": "40314603941.66",
+          "db_sum": "40314603941.66",
+          "diff": "0.00",
+          "abs_diff": "0.00",
+          "match": true
+        },
+        "AMT_CREDIT": {
+          "input_sum": "45143364479.52",
+          "db_sum": "45143364479.52",
+          "diff": "0.00",
+          "abs_diff": "0.00",
+          "match": true
+        },
+        "AMT_DOWN_PAYMENT": {
+          "input_sum": "720694373.10",
+          "db_sum": "720694373.10",
+          "diff": "0.00",
+          "abs_diff": "0.00",
+          "match": true
+        },
+        "AMT_GOODS_PRICE": {
+          "input_sum": "40316921441.66",
+          "db_sum": "40316921441.66",
+          "diff": "0.00",
+          "abs_diff": "0.00",
+          "match": true
+        }
+      },
+      "pk_collision_declared_real_exception": false
+    },
+    "installments_payments": {
+      "input_rows": 1868928,
+      "loaded_rows": 1868928,
+      "row_diff": 0,
+      "pk_unique_loaded": false,
+      "pk_duplicate_groups": 89000,
+      "label_mismatch_rows": 0,
+      "amounts": {
+        "AMT_INSTALMENT": {
+          "input_sum": "31770731800.14",
+          "db_sum": "31770731800.14",
+          "diff": "0.00",
+          "abs_diff": "0.00",
+          "match": true
+        },
+        "AMT_PAYMENT": {
+          "input_sum": "32014149321.02",
+          "db_sum": "32014149321.02",
+          "diff": "0.00",
+          "abs_diff": "0.00",
+          "match": true
+        }
+      },
+      "pk_collision_declared_real_exception": true
+    }
+  },
+  "mssql_pk_policy": {
+    "relax_installments_pk": true,
+    "reason": "real Kaggle installments_payments natural-key collision groups preserved verbatim in MSSQL; MSSQL primary key on installments_payments dropped for this batch, DWD deterministic dedupe resolves"
+  },
+  "mongo_reconciliation": {
+    "mode": "NOT_APPLICABLE_CORE_ONLY",
+    "core_only": true,
+    "collection": "fin_channel.channel_events",
+    "loaded_docs": 0,
+    "note": "KAGGLE_HOME_CREDIT has no channel_events source; pure core 4-table path (no synthetic events mixed in)"
+  },
+  "amount_reconciliation": {
+    "credit_amount": {
+      "table": "application",
+      "field": "AMT_CREDIT",
+      "input_sum": "29984773176.00",
+      "db_sum": "29984773176.00",
+      "diff": "0.00",
+      "abs_diff": "0.00",
+      "match": true
+    },
+    "repayment_amount": {
+      "table": "installments_payments",
+      "field": "AMT_PAYMENT",
+      "input_sum": "32014149321.02",
+      "db_sum": "32014149321.02",
+      "diff": "0.00",
+      "abs_diff": "0.00",
+      "match": true
+    }
+  },
+  "finished_at": "2026-12-29T10:55:48.790794+00:00",
+  "elapsed_sec": 94.22
+}

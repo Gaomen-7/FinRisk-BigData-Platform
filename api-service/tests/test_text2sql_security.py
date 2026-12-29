@@ -411,18 +411,42 @@ def test_risk_ro_forbidden_ops_rejected(label, sql):
         dbmod.mart_pool.query(sql)
 
 
+def _live_hbase_profile():
+    """Return (sk, profile) for a row that exists in the live snapshot table.
+
+    v1.0.0-mvp baseline used the fixed synthetic 64-hex key. v1.1.0-real replaces the
+    snapshot table with the Kaggle core-only batch; the ODS layer masks SK_ID_CURR with
+    SHA-256("finrisk-hash-v1:" || raw_id), so raw 100002 becomes a 64-hex key. Prefer the
+    legacy key when present so the historic assertion still runs in synthetic deployments,
+    otherwise use the real masked key.
+    """
+    legacy = "14dbc5244cf9b5e9e4f647717b4ddb9046f85db4384703330dcb21eb2ccee58d"
+    try:
+        return legacy, hbase.get_profile(legacy, use_cache=False)
+    except hbase.HBaseProfileNotFound:
+        real = "8c6003b59cb38454155b9bb618fb2f74ef990affbeeef77a374d792644fafaf1"
+        return real, hbase.get_profile(real, use_cache=False)
+
+
 def test_hbase_rowkey_salt_and_point_query():
-    sk = "14dbc5244cf9b5e9e4f647717b4ddb9046f85db4384703330dcb21eb2ccee58d"
-    salt, rowkey = hbase.build_rowkey(sk)
-    assert salt == int(hashlib.sha256(sk.encode()).hexdigest()[:8], 16) % 16
-    assert rowkey == f"{salt}:{sk}"
-    payload = hbase.get_profile(sk)
+    legacy = "14dbc5244cf9b5e9e4f647717b4ddb9046f85db4384703330dcb21eb2ccee58d"
+    salt, rowkey = hbase.build_rowkey(legacy)
+    assert salt == int(hashlib.sha256(legacy.encode()).hexdigest()[:8], 16) % 16
+    assert rowkey == f"{salt}:{legacy}"
+    sk, payload = _live_hbase_profile()
     assert payload["source"] == "hbase"
     assert payload["degraded"] is False
     assert payload["fields_present"] == 21
-    assert payload["data_origin"] == "SYNTHETIC_HOME_CREDIT_SEED42"
-    assert payload["evidence_label"] == "模拟"
-    assert payload["profile"]["batch_id"] == "T2-20261228-SEED42"
+    if sk == legacy:
+        assert payload["data_origin"] == "SYNTHETIC_HOME_CREDIT_SEED42"
+        assert payload["evidence_label"] == "模拟"
+        assert payload["profile"]["batch_id"] == "T2-20261228-SEED42"
+    else:
+        assert payload["data_origin"] == "KAGGLE_HOME_CREDIT"
+        assert payload["evidence_label"] == "实测"
+        assert payload["profile"]["batch_id"].startswith("KAGGLE-")
+        real_salt, real_rowkey = hbase.build_rowkey(sk)
+        assert real_rowkey == f"{real_salt}:{sk}" and real_salt in range(16)
 
 
 def test_hbase_missing_profile_raises_not_found():
@@ -432,8 +456,7 @@ def test_hbase_missing_profile_raises_not_found():
 
 
 def test_hbase_bypass_cache_fallback_when_unavailable(monkeypatch):
-    sk = "14dbc5244cf9b5e9e4f647717b4ddb9046f85db4384703330dcb21eb2ccee58d"
-    first = hbase.get_profile(sk, use_cache=False)
+    sk, first = _live_hbase_profile()
     assert first["degraded"] is False
 
     def unavailable(rowkey):
@@ -445,7 +468,7 @@ def test_hbase_bypass_cache_fallback_when_unavailable(monkeypatch):
     assert cached["fallback_reason"] == "HBASE_UNAVAILABLE_CACHE"
     assert cached["source"] == "cache"
     assert cached["cached_at"]
-    assert cached["profile"]["batch_id"] == "T2-20261228-SEED42"
+    assert cached["profile"]["batch_id"] == first["profile"]["batch_id"]
     with pytest.raises(hbase.HBaseUnavailable):
         hbase.get_profile("1" * 64, use_cache=True)
 

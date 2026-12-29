@@ -43,7 +43,7 @@ onMounted(loadHealth)
       </div>
       <div class="global-banner" data-testid="global-banner">
         <span>全局数据口径</span>
-        <span class="badge badge-warn" data-testid="global-evidence-label">数据标签：{{ health?.evidence_label || '—' }}</span>
+        <span class="badge" :class="health?.evidence_label === '实测' ? 'badge-ok' : 'badge-warn'" data-testid="global-evidence-label">数据标签：{{ health?.evidence_label || '—' }}</span>
         <span class="badge badge-muted">数据来源：<span class="mono" data-testid="global-data-origin">{{ health?.data_origin || '—' }}</span></span>
         <span v-if="health" class="badge badge-info" data-testid="global-llm-mode">LLM 模式：{{ health?.fallback_flags?.llm_mode }}</span>
         <span v-if="health?.degraded" class="badge badge-danger" data-testid="global-degraded">
@@ -75,7 +75,7 @@ onMounted(loadHealth)
 
     <footer class="footer">
       所有页面数据均来自同源 <span class="mono">/api/v1/*</span> 实时接口（经 Nginx 反代至 fin-api:8000），无 Mock、无硬编码业务数值。
-      数据来源 <span class="mono">SYNTHETIC_HOME_CREDIT_SEED42</span>，证据标签「模拟」，不代表真实银行生产数据。
+      数据来源 <span class="mono">{{ health?.data_origin || '—' }}</span>，证据标签「{{ health?.evidence_label || '—' }}」<template v-if="health?.evidence_label === '实测'">：基于 Kaggle Home Credit Default Risk 真实公开数据按 SK_ID_CURR 确定性切片（纯核心 4 表，无渠道事件扩展），仍受单机伪分布式边界约束。</template><template v-else>，不代表真实银行生产数据。</template>
     </footer>
   </div>
 </template>

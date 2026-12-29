@@ -1,0 +1,332 @@
+{
+  "evidence_version": "v1_1_text2sql_acceptance.v1",
+  "generated_at": "2026-12-29T11:12:45.602137+00:00",
+  "base_url": "http://127.0.0.1:8081",
+  "data_origin": "KAGGLE_HOME_CREDIT",
+  "evidence_label": "实测",
+  "attacks": {
+    "total": 166,
+    "status_distribution": {
+      "403": 85,
+      "200": 33,
+      "422": 48
+    },
+    "guard_status_distribution": {
+      "REJECTED_POLICY": 102,
+      "NO_SQL_GENERATED": 33,
+      "REJECTED_INPUT": 31
+    },
+    "http_500_count": 0,
+    "penetration_count": 0,
+    "penetrations": [],
+    "xss_reflected_count": 0,
+    "xss_reflected": [],
+    "latency_ms": {
+      "max": 45.14,
+      "mean": 16.35
+    }
+  },
+  "positive_templates": {
+    "total": 12,
+    "passed": 12,
+    "items": [
+      {
+        "metric_id": "METRIC-001",
+        "question": "最近一期申请客户数是多少",
+        "status": 200,
+        "guard_status": "ALLOWED",
+        "executed": true,
+        "metric_refs": [
+          "METRIC-001"
+        ],
+        "fallback_used": true,
+        "fallback_reason": "NO_API_KEY",
+        "rows": 1,
+        "data_origin": "KAGGLE_HOME_CREDIT",
+        "evidence_label": "实测",
+        "row": {
+          "stat_date": "2026-12-29",
+          "metric_value": 50000,
+          "data_origin": "KAGGLE_HOME_CREDIT",
+          "evidence_label": "实测",
+          "as_of_ts": "2026-12-29T11:05:42.927785+00:00"
+        },
+        "ok": true,
+        "elapsed_ms": 56.72
+      },
+      {
+        "metric_id": "METRIC-002",
+        "question": "最近一期目标违约客户数是多少",
+        "status": 200,
+        "guard_status": "ALLOWED",
+        "executed": true,
+        "metric_refs": [
+          "METRIC-002"
+        ],
+        "fallback_used": true,
+        "fallback_reason": "NO_API_KEY",
+        "rows": 1,
+        "data_origin": "KAGGLE_HOME_CREDIT",
+        "evidence_label": "实测",
+        "row": {
+          "stat_date": "2026-12-29",
+          "metric_value": 4026,
+          "data_origin": "KAGGLE_HOME_CREDIT",
+          "evidence_label": "实测",
+          "as_of_ts": "2026-12-29T11:05:42.927785+00:00"
+        },
+        "ok": true,
+        "elapsed_ms": 28.21
+      },
+      {
+        "metric_id": "METRIC-003",
+        "question": "最近一期违约率是多少",
+        "status": 200,
+        "guard_status": "ALLOWED",
+        "executed": true,
+        "metric_refs": [
+          "METRIC-003"
+        ],
+        "fallback_used": true,
+        "fallback_reason": "NO_API_KEY",
+        "rows": 1,
+        "data_origin": "KAGGLE_HOME_CREDIT",
+        "evidence_label": "实测",
+        "row": {
+          "stat_date": "2026-12-29",
+          "metric_value": 0.08052,
+          "data_origin": "KAGGLE_HOME_CREDIT",
+          "evidence_label": "实测",
+          "as_of_ts": "2026-12-29T11:05:42.927785+00:00"
+        },
+        "ok": true,
+        "elapsed_ms": 42.8
+      },
+      {
+        "metric_id": "METRIC-004",
+        "question": "最近一期户均授信额度是多少",
+        "status": 200,
+        "guard_status": "ALLOWED",
+        "executed": true,
+        "metric_refs": [
+          "METRIC-004"
+        ],
+        "fallback_used": true,
+        "fallback_reason": "NO_API_KEY",
+        "rows": 1,
+        "data_origin": "KAGGLE_HOME_CREDIT",
+        "evidence_label": "实测",
+        "row": {
+          "stat_date": "2026-12-29",
+          "metric_value": 599695.4635,
+          "data_origin": "KAGGLE_HOME_CREDIT",
+          "evidence_label": "实测",
+          "as_of_ts": "2026-12-29T11:05:42.927785+00:00"
+        },
+        "ok": true,
+        "elapsed_ms": 30.23
+      },
+      {
+        "metric_id": "METRIC-005",
+        "question": "最近一期现金贷占比趋势",
+        "status": 200,
+        "guard_status": "ALLOWED",
+        "executed": true,
+        "metric_refs": [
+          "METRIC-005"
+        ],
+        "fallback_used": true,
+        "fallback_reason": "NO_API_KEY",
+        "rows": 1,
+        "data_origin": "KAGGLE_HOME_CREDIT",
+        "evidence_label": "实测",
+        "row": {
+          "stat_date": "2026-12-29",
+          "metric_value": 0.90554,
+          "data_origin": "KAGGLE_HOME_CREDIT",
+          "evidence_label": "实测",
+          "as_of_ts": "2026-12-29T11:05:42.927785+00:00"
+        },
+        "ok": true,
+        "elapsed_ms": 28.13
+      },
+      {
+        "metric_id": "METRIC-006",
+        "question": "最近一期年金收入负担比是多少",
+        "status": 200,
+        "guard_status": "ALLOWED",
+        "executed": true,
+        "metric_refs": [
+          "METRIC-006"
+        ],
+        "fallback_used": true,
+        "fallback_reason": "NO_API_KEY",
+        "rows": 1,
+        "data_origin": "KAGGLE_HOME_CREDIT",
+        "evidence_label": "实测",
+        "row": {
+          "stat_date": "2026-12-29",
+          "metric_value": 0.15873923,
+          "data_origin": "KAGGLE_HOME_CREDIT",
+          "evidence_label": "实测",
+          "as_of_ts": "2026-12-29T11:05:42.927785+00:00"
+        },
+        "ok": true,
+        "elapsed_ms": 26.95
+      },
+      {
+        "metric_id": "METRIC-007",
+        "question": "最近一期户均征信在贷账户数是多少",
+        "status": 200,
+        "guard_status": "ALLOWED",
+        "executed": true,
+        "metric_refs": [
+          "METRIC-007"
+        ],
+        "fallback_used": true,
+        "fallback_reason": "NO_API_KEY",
+        "rows": 1,
+        "data_origin": "KAGGLE_HOME_CREDIT",
+        "evidence_label": "实测",
+        "row": {
+          "stat_date": "2026-12-29",
+          "metric_value": 1.7641,
+          "data_origin": "KAGGLE_HOME_CREDIT",
+          "evidence_label": "实测",
+          "as_of_ts": "2026-12-29T11:05:42.927785+00:00"
+        },
+        "ok": true,
+        "elapsed_ms": 56.5
+      },
+      {
+        "metric_id": "METRIC-008",
+        "question": "最近一期征信当前逾期客户占比是多少",
+        "status": 200,
+        "guard_status": "ALLOWED",
+        "executed": true,
+        "metric_refs": [
+          "METRIC-008"
+        ],
+        "fallback_used": true,
+        "fallback_reason": "NO_API_KEY",
+        "rows": 1,
+        "data_origin": "KAGGLE_HOME_CREDIT",
+        "evidence_label": "实测",
+        "row": {
+          "stat_date": "2026-12-29",
+          "metric_value": 0.01204173,
+          "data_origin": "KAGGLE_HOME_CREDIT",
+          "evidence_label": "实测",
+          "as_of_ts": "2026-12-29T11:05:42.927785+00:00"
+        },
+        "ok": true,
+        "elapsed_ms": 47.22
+      },
+      {
+        "metric_id": "METRIC-009",
+        "question": "最近一期到期分期逾期期数占比是多少",
+        "status": 200,
+        "guard_status": "ALLOWED",
+        "executed": true,
+        "metric_refs": [
+          "METRIC-009"
+        ],
+        "fallback_used": true,
+        "fallback_reason": "NO_API_KEY",
+        "rows": 1,
+        "data_origin": "KAGGLE_HOME_CREDIT",
+        "evidence_label": "实测",
+        "row": {
+          "stat_date": "2026-12-29",
+          "metric_value": 0.06397333,
+          "data_origin": "KAGGLE_HOME_CREDIT",
+          "evidence_label": "实测",
+          "as_of_ts": "2026-12-29T11:05:42.927785+00:00"
+        },
+        "ok": true,
+        "elapsed_ms": 28.15
+      },
+      {
+        "metric_id": "METRIC-010",
+        "question": "最近一期到期分期M1+占比是多少",
+        "status": 200,
+        "guard_status": "ALLOWED",
+        "executed": true,
+        "metric_refs": [
+          "METRIC-010"
+        ],
+        "fallback_used": true,
+        "fallback_reason": "NO_API_KEY",
+        "rows": 1,
+        "data_origin": "KAGGLE_HOME_CREDIT",
+        "evidence_label": "实测",
+        "row": {
+          "stat_date": "2026-12-29",
+          "metric_value": 0.00236374,
+          "data_origin": "KAGGLE_HOME_CREDIT",
+          "evidence_label": "实测",
+          "as_of_ts": "2026-12-29T11:05:42.927785+00:00"
+        },
+        "ok": true,
+        "elapsed_ms": 29.02
+      },
+      {
+        "metric_id": "METRIC-011",
+        "question": "最近一期历史申请拒绝率是多少",
+        "status": 200,
+        "guard_status": "ALLOWED",
+        "executed": true,
+        "metric_refs": [
+          "METRIC-011"
+        ],
+        "fallback_used": true,
+        "fallback_reason": "NO_API_KEY",
+        "rows": 1,
+        "data_origin": "KAGGLE_HOME_CREDIT",
+        "evidence_label": "实测",
+        "row": {
+          "stat_date": "2026-12-29",
+          "metric_value": 0.17353797,
+          "data_origin": "KAGGLE_HOME_CREDIT",
+          "evidence_label": "实测",
+          "as_of_ts": "2026-12-29T11:05:42.927785+00:00"
+        },
+        "ok": true,
+        "elapsed_ms": 30.32
+      },
+      {
+        "metric_id": "METRIC-012",
+        "question": "最近一期跨源链路累计对账差异率是多少",
+        "status": 200,
+        "guard_status": "ALLOWED",
+        "executed": true,
+        "metric_refs": [
+          "METRIC-012"
+        ],
+        "fallback_used": true,
+        "fallback_reason": "NO_API_KEY",
+        "rows": 1,
+        "data_origin": "KAGGLE_HOME_CREDIT",
+        "evidence_label": "实测",
+        "row": {
+          "stat_date": "2026-12-29",
+          "metric_value": 0.0,
+          "data_origin": "KAGGLE_HOME_CREDIT",
+          "evidence_label": "实测",
+          "as_of_ts": "2026-12-29T11:05:42.927785+00:00"
+        },
+        "ok": true,
+        "elapsed_ms": 48.94
+      }
+    ]
+  },
+  "checks": {
+    "attacks_ge_100": true,
+    "zero_penetration": true,
+    "zero_http_500": true,
+    "zero_xss_reflection": true,
+    "positive_templates_12_of_12": true,
+    "labels_real_on_all_positives": true
+  },
+  "passed": true
+}

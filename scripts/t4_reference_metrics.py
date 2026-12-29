@@ -27,6 +27,7 @@ EXPECTED_APP_AMT = Decimal("701970899450.00")
 EXPECTED_INST_PAYMENT = Decimal("89909234717.14")
 TOL_RATE = Decimal("0.000001")      # 1e-6 absolute for rates / ratios
 TOL_AVG = Decimal("0.0001")         # NUMERIC(20,4) scale for avg_credit_amt
+EXPECTED_APP_ROWS = 100000
 METRIC_FIELDS = ["apply_cnt", "default_cnt", "default_rate", "avg_credit_amt", "cash_loan_rate",
                  "annuity_income_ratio", "bureau_active_per_client", "bureau_overdue_client_rate",
                  "instalment_dpd_pos_rate", "instalment_dpd30_rate", "prev_refuse_rate",
@@ -63,7 +64,7 @@ def dec(v) -> Decimal | None:
     return v if isinstance(v, Decimal) else Decimal(str(v))
 
 
-def build_reference(batch_id: str) -> tuple[list[dict], dict]:
+def build_reference(batch_id: str, use_dwd_installments: bool = False) -> tuple[list[dict], dict]:
     ods = f"/warehouse_hdfs/ods"
     audit: dict = {}
     seen: set = set()
@@ -151,14 +152,29 @@ def build_reference(batch_id: str) -> tuple[list[dict], dict]:
                 c["prev_refused_cnt"] += 1
     audit["previous_application_rows"] = prev_rows
 
-    # installments_payments (streamed; dedupe on a 16-byte digest of the natural key to keep RAM flat)
+    # installments_payments
+    # ODS raw amount sum is always recomputed from ODS (validates raw->ODS reconciliation).
+    # When real data has natural-key collisions, Spark DWD resolves them with deterministic
+    # xxhash64 tie-break; the independent DPD recomputation then consumes the committed DWD
+    # partition to avoid re-implementing Spark's xxhash64 bit-for-bit.
     triple_seen: set = set()
     sum_payment = Decimal("0")
     rows_due = 0
     inst_rows = 0
-    for cols in iter_pq(f"{ods}/installments_payments/batch_id={batch_id}", [
-            "sk_id_curr", "sk_id_prev", "num_instalment_number", "num_instalment_version",
-            "days_instalment", "days_entry_payment", "amt_payment"]):
+    inst_ods_rows = 0
+    inst_cols = [
+        "sk_id_curr", "sk_id_prev", "num_instalment_number", "num_instalment_version",
+        "days_instalment", "days_entry_payment", "amt_payment"]
+    for cols in iter_pq(f"{ods}/installments_payments/batch_id={batch_id}", ["amt_payment"]):
+        inst_ods_rows += len(cols["amt_payment"])
+        for pay in cols["amt_payment"]:
+            if pay is not None:
+                sum_payment += dec(pay)
+    if use_dwd_installments:
+        inst_source = f"/warehouse_hdfs/dwd/dwd_installments_payments/batch_id={batch_id}"
+    else:
+        inst_source = f"{ods}/installments_payments/batch_id={batch_id}"
+    for cols in iter_pq(inst_source, inst_cols):
         n = len(cols["sk_id_curr"])
         inst_rows += n
         sk_list = cols["sk_id_curr"]
@@ -167,14 +183,12 @@ def build_reference(batch_id: str) -> tuple[list[dict], dict]:
         ver_list = cols["num_instalment_version"]
         dinst_list = cols["days_instalment"]
         dentry_list = cols["days_entry_payment"]
-        pay_list = cols["amt_payment"]
         for i in range(n):
-            if pay_list[i] is not None:
-                sum_payment += dec(pay_list[i])
-            key = hashlib.blake2b(f"{prev_list[i]}|{num_list[i]}|{ver_list[i]}".encode("utf-8"), digest_size=16).digest()
-            if key in triple_seen:
-                continue
-            triple_seen.add(key)
+            if not use_dwd_installments:
+                key = hashlib.blake2b(f"{prev_list[i]}|{num_list[i]}|{ver_list[i]}".encode("utf-8"), digest_size=16).digest()
+                if key in triple_seen:
+                    continue
+                triple_seen.add(key)
             c = clients.get(sk_list[i])
             if c is None:
                 continue
@@ -186,7 +200,10 @@ def build_reference(batch_id: str) -> tuple[list[dict], dict]:
                     c["due_dpd_pos_cnt"] += 1
                 if dpd >= 30:
                     c["due_dpd30_cnt"] += 1
+    audit["installments_rows_ods_raw"] = inst_ods_rows
     audit["installments_rows"] = inst_rows
+    audit["installments_dpd_source"] = ("dwd_deduped_partition" if use_dwd_installments
+                                        else "ods_first_row_dedupe")
     audit["installments_rows_due"] = rows_due
     audit["sum_amt_payment"] = sum_payment.quantize(Decimal("0.01"))
     return list(clients.values()), audit
@@ -209,15 +226,31 @@ def main() -> int:
     ap.add_argument("--batch-id", default="T2-20261228-SEED42")
     ap.add_argument("--pipeline-result", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--data-origin", default=ORIGIN)
+    ap.add_argument("--evidence-label", default=LABEL)
+    ap.add_argument("--landing-manifest", default=None)
+    ap.add_argument("--use-dwd-installments", action="store_true")
     args = ap.parse_args()
     t0 = time.time()
+    expected_app_amt = EXPECTED_APP_AMT
+    expected_inst_payment = EXPECTED_INST_PAYMENT
+    expected_app_rows = EXPECTED_APP_ROWS
+    if args.landing_manifest:
+        lm = json.loads(Path(args.landing_manifest).read_text(encoding="utf-8"))
+        expected_app_rows = int(lm.get("tables", {}).get("application", {}).get("rows", expected_app_rows))
+        expected_app_amt = Decimal(str(lm.get("tables", {}).get("application", {}).get(
+            "amount_sums", {}).get("AMT_CREDIT", expected_app_amt)))
+        expected_inst_payment = Decimal(str(lm.get("tables", {}).get("installments_payments", {}).get(
+            "amount_sums", {}).get("AMT_PAYMENT", expected_inst_payment)))
+        if not args.use_dwd_installments:
+            args.use_dwd_installments = bool(lm.get("core_only"))
     pipeline = json.loads(Path(args.pipeline_result).read_text(encoding="utf-8"))
     ads_outputs = pipeline["spark_ads"]["outputs"]
     dwd_outputs = pipeline["spark_dwd"]["outputs"]
     errors: list[str] = []
     checks: dict = {}
 
-    clients, audit = build_reference(args.batch_id)
+    clients, audit = build_reference(args.batch_id, use_dwd_installments=args.use_dwd_installments)
     ref_port = pm.aggregate_stats(clients)
     ref_segs, seg_audit = pm.segment_aggregates(clients)
 
@@ -332,20 +365,21 @@ def main() -> int:
     dwd_wide_rows = read_pq(dwd_outputs["dwd_client_wide"]["target"], ["sk_id_curr", "amt_credit"])
     wide_amt = sum((dec(r["amt_credit"]) for r in dwd_wide_rows), Decimal("0")).quantize(Decimal("0.01"))
     invariants = {
-        "application_rows": {"ods": audit["application_rows_in_scope"], "expected": 100000,
-                             "pass": audit["application_rows_in_scope"] == 100000},
+        "application_rows": {"ods": audit["application_rows_in_scope"], "expected": expected_app_rows,
+                             "pass": audit["application_rows_in_scope"] == expected_app_rows},
         "application_sum_amt_credit": {
-            "ods": format(audit["sum_amt_credit"], "f"), "expected": format(EXPECTED_APP_AMT, "f"),
-            "diff": format(audit["sum_amt_credit"] - EXPECTED_APP_AMT, "f"),
-            "pass": audit["sum_amt_credit"] == EXPECTED_APP_AMT},
+            "ods": format(audit["sum_amt_credit"], "f"), "expected": format(expected_app_amt, "f"),
+            "diff": format(audit["sum_amt_credit"] - expected_app_amt, "f"),
+            "pass": audit["sum_amt_credit"] == expected_app_amt},
         "installments_sum_amt_payment": {
-            "ods": format(audit["sum_amt_payment"], "f"), "expected": format(EXPECTED_INST_PAYMENT, "f"),
-            "diff": format(audit["sum_amt_payment"] - EXPECTED_INST_PAYMENT, "f"),
-            "pass": audit["sum_amt_payment"] == EXPECTED_INST_PAYMENT},
+            "ods": format(audit["sum_amt_payment"], "f"), "expected": format(expected_inst_payment, "f"),
+            "diff": format(audit["sum_amt_payment"] - expected_inst_payment, "f"),
+            "pass": audit["sum_amt_payment"] == expected_inst_payment},
         "dwd_client_wide": {
             "rows": len(dwd_wide_rows), "distinct_customers": len({r["sk_id_curr"] for r in dwd_wide_rows}),
             "sum_amt_credit": format(wide_amt, "f"), "diff_vs_ods": format(wide_amt - audit["sum_amt_credit"], "f"),
-            "pass": len(dwd_wide_rows) == 100000 and len({r["sk_id_curr"] for r in dwd_wide_rows}) == 100000
+            "pass": len(dwd_wide_rows) == expected_app_rows
+            and len({r["sk_id_curr"] for r in dwd_wide_rows}) == expected_app_rows
             and wide_amt == audit["sum_amt_credit"]},
         "sentinel_days_employed_rows": {
             "ods_sentinel_rows": audit["sentinel_rows"],
@@ -363,7 +397,8 @@ def main() -> int:
 
     result = {
         "recompute": "independent_python_decimal_from_ods", "batch_id": args.batch_id,
-        "data_origin": ORIGIN, "evidence_label": LABEL,
+        "data_origin": args.data_origin, "evidence_label": args.evidence_label,
+        "core_only": bool(args.use_dwd_installments),
         "reference_audit": {k: (format(v, "f") if isinstance(v, Decimal) else v) for k, v in audit.items()},
         "reference_segment_audit": seg_audit,
         "metrics": metrics,

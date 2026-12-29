@@ -79,8 +79,8 @@ def check_com_003(ctx) -> RuleResult:
 def check_com_004(ctx) -> RuleResult:
     """GOV-COM-004: ODS _SUCCESS + manifest + schema contract + metadata labels + ingest ledger SUCCEEDED."""
     contract = schema_contract_columns()
-    expected_origin = "SYNTHETIC_HOME_CREDIT_SEED42"
-    expected_label = "模拟"
+    expected_origin = ctx.data_origin
+    expected_label = ctx.evidence_label
     details = {}
     violations = 0
     for t in CORE_TABLES:

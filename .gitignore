@@ -19,7 +19,9 @@ id_ed25519
 id_ed25519.*
 .ssh/
 
-# --- Local data lake / warehouse / metastore (large or generated state) ---
+# --- Local data lake / raw Kaggle inputs (never commit raw/sliced data) ---
+data/
+raw_data/
 warehouse_hdfs/
 spark-warehouse/
 metastore_db/
@@ -48,6 +50,11 @@ node_modules/
 logs/*
 !logs/.gitkeep
 !logs/t*.json
+!logs/v1_1_*.json
+# v1.1 temporary 100K first-pass/probe artifacts stay local (final evidence is HC50K)
+logs/*HC100K*
+logs/v1_1_t3_run2_manifest_snapshot.json
+logs/v1_1_t3_run2_replay.json
 *.log
 *.out
 *.pid

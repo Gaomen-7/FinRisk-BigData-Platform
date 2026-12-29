@@ -21,6 +21,20 @@ from governance.model import (  # noqa: E402
 )
 
 
+def resolve_labels(batch_id: str | None) -> tuple[str, str]:
+    if batch_id:
+        for base in (Path("/warehouse_hdfs"), ROOT / "warehouse_hdfs", Path("warehouse_hdfs")):
+            p = base / "landing" / "home_credit" / batch_id / "manifest.json"
+            if p.is_file():
+                try:
+                    doc = json.loads(p.read_text(encoding="utf-8"))
+                    if doc.get("data_origin") and doc.get("evidence_label"):
+                        return str(doc["data_origin"]), str(doc["evidence_label"])
+                except Exception:
+                    pass
+    return (os.environ.get("FIN_DATA_ORIGIN", ORIGIN), os.environ.get("FIN_EVIDENCE_LABEL", LABEL))
+
+
 def pg_cfg() -> dict:
     return {
         "host": os.environ.get("FIN_DB_HOST", "fin-pg"),
@@ -294,6 +308,8 @@ def main() -> int:
     p.set_defaults(fn=cmd_hold_lock)
 
     args = ap.parse_args()
+    global ORIGIN, LABEL
+    ORIGIN, LABEL = resolve_labels(getattr(args, "batch_id", None))
     try:
         return int(args.fn(args))
     except Exception as exc:

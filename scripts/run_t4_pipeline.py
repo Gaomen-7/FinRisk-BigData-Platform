@@ -216,8 +216,27 @@ def main() -> int:
     ap.add_argument("--jobs-dir", default="/spark-jobs")
     ap.add_argument("--scripts-dir", default="/scripts")
     ap.add_argument("--skip-hbase", action="store_true")
+    ap.add_argument("--core-only", action="store_true",
+                    help="real source has no channel_events: run DWD/preagg/wide without channel tables")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
+    global ORIGIN, LABEL
+    landing_manifest = WAREHOUSE / "landing" / "home_credit" / args.batch_id / "manifest.json"
+    if landing_manifest.is_file():
+        lm = json.loads(landing_manifest.read_text(encoding="utf-8"))
+        ORIGIN = lm.get("data_origin") or os.environ.get("FIN_DATA_ORIGIN", ORIGIN)
+        LABEL = lm.get("evidence_label") or os.environ.get("FIN_EVIDENCE_LABEL", LABEL)
+        if lm.get("core_only") is True:
+            args.core_only = True
+    else:
+        ORIGIN = os.environ.get("FIN_DATA_ORIGIN", ORIGIN)
+        LABEL = os.environ.get("FIN_EVIDENCE_LABEL", LABEL)
+    os.environ["FIN_DATA_ORIGIN"] = ORIGIN
+    os.environ["FIN_EVIDENCE_LABEL"] = LABEL
+    if args.core_only:
+        os.environ["FIN_CORE_ONLY"] = "1"
+    else:
+        os.environ.pop("FIN_CORE_ONLY", None)
     logs_dir = Path(args.logs_dir)
     logs_dir.mkdir(parents=True, exist_ok=True)
     jobs_dir, scripts_dir = Path(args.jobs_dir), Path(args.scripts_dir)
@@ -294,7 +313,9 @@ def main() -> int:
         finished = now()
         cfg_hash = hashlib.sha256(json.dumps({"job": "spark_ads", "batch": args.batch_id, "stat_date": args.stat_date,
                                               "run_tag": args.run_tag}).encode()).hexdigest()
-        ads_run_id = insert_ledger(conn, args.batch_id, "spark_ads", "SUCCEEDED", rc, 100000, ads_rows_written,
+        ads_rows_read = int((pipeline.get("spark_dwd", {}).get("fanout_guard", {}) or {}).get(
+            "application_scope_a_rows", 100000) or 100000)
+        ads_run_id = insert_ledger(conn, args.batch_id, "spark_ads", "SUCCEEDED", rc, ads_rows_read, ads_rows_written,
                                    started, finished, cfg_hash)
         pipeline["spark_ads"]["gov_etl_run_id"] = ads_run_id
         pipeline["steps"].append({"step": "load_staging", "status": "SUCCEEDED",

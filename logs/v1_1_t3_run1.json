@@ -1,0 +1,1168 @@
+{
+  "result_version": "t3_ingest_result.v1",
+  "run_tag": "V11_HC50K_RUN1",
+  "batch_id": "KAGGLE-20261229-HC50K",
+  "core_only": true,
+  "started_at": "2026-12-29T10:55:53.083083+00:00",
+  "ods_root": "/warehouse_hdfs/ods",
+  "jobs_dir": "/seatunnel-jobs/jobs",
+  "data_origin": "KAGGLE_HOME_CREDIT",
+  "evidence_label": "实测",
+  "errors": [],
+  "passed": true,
+  "jobs": {
+    "application": {
+      "job_id": "1190246824368144385",
+      "final_state": "FINISHED",
+      "exit_code": 0,
+      "elapsed_sec": 10.74,
+      "stdout_lines": 411,
+      "stderr_lines": 23,
+      "statistics": {
+        "total_read_count": 50000,
+        "total_write_count": 50000,
+        "total_failed_count": 0
+      },
+      "statistics_log_excerpt": [
+        "           Job Statistic Information",
+        "***********************************************",
+        "Start Time                : 2026-12-29 18:55:56",
+        "End Time                  : 2026-12-29 18:56:03",
+        "Total Time(s)             :                   7",
+        "Total Read Count          :               50000",
+        "Total Write Count         :               50000",
+        "Total Failed Count        :                   0"
+      ],
+      "error_tail": "",
+      "table": "application",
+      "config_template": "seatunnel/jobs/ods_application.conf",
+      "engine": "Apache SeaTunnel 3.1.0 Zeta (seatunnel.sh -e local)",
+      "masks": [
+        "SK_ID_CURR"
+      ],
+      "staging": {
+        "path": "/warehouse_hdfs/ods/_staging/V11_HC50K_RUN1_a5f827445d/application",
+        "rows": 50000,
+        "file_count": 1,
+        "logical_content_sha256": "3d423686ac5f9d66fd4a7abdcd3469a9419676f3cea98917a8b8e14e45fd377e",
+        "parquet_set_sha256": "41b60b63455f1f8e2ee20a08903662b2309e31210be4e436750a0eb590aec5af",
+        "mask_format_bad_rows": 0,
+        "amount_sums": {
+          "AMT_CREDIT": "29984773176.00",
+          "AMT_ANNUITY": "1355330808.00",
+          "AMT_INCOME_TOTAL": "8538276258.33",
+          "AMT_GOODS_PRICE": "26932203463.50"
+        }
+      },
+      "publish": {
+        "mechanism": "staging_rename_atomic_replace",
+        "staging_path": "/warehouse_hdfs/ods/_staging/V11_HC50K_RUN1_a5f827445d/application",
+        "target_path": "/warehouse_hdfs/ods/application/batch_id=KAGGLE-20261229-HC50K",
+        "replaced_existing_partition": true,
+        "staging_visible_to_consumers": false,
+        "published_at": "2026-12-29T10:57:39.498772+00:00"
+      }
+    },
+    "bureau": {
+      "job_id": "1190246886284460033",
+      "final_state": "FINISHED",
+      "exit_code": 0,
+      "elapsed_sec": 10.84,
+      "stdout_lines": 410,
+      "stderr_lines": 23,
+      "statistics": {
+        "total_read_count": 238223,
+        "total_write_count": 238223,
+        "total_failed_count": 0
+      },
+      "statistics_log_excerpt": [
+        "           Job Statistic Information",
+        "***********************************************",
+        "Start Time                : 2026-12-29 18:56:11",
+        "End Time                  : 2026-12-29 18:56:18",
+        "Total Time(s)             :                   7",
+        "Total Read Count          :              238223",
+        "Total Write Count         :              238223",
+        "Total Failed Count        :                   0"
+      ],
+      "error_tail": "",
+      "table": "bureau",
+      "config_template": "seatunnel/jobs/ods_bureau.conf",
+      "engine": "Apache SeaTunnel 3.1.0 Zeta (seatunnel.sh -e local)",
+      "masks": [
+        "SK_ID_CURR",
+        "SK_ID_BUREAU"
+      ],
+      "staging": {
+        "path": "/warehouse_hdfs/ods/_staging/V11_HC50K_RUN1_a5f827445d/bureau",
+        "rows": 238223,
+        "file_count": 1,
+        "logical_content_sha256": "47bc98e9b65c27da2fd14751d6a90f0eb048dbb7c253044ba75f16ebce434700",
+        "parquet_set_sha256": "8227c00d1db0327073f5cef4ee3429beab5a074dc9028b6c64bc1e8c6ba175f1",
+        "mask_format_bad_rows": 0,
+        "amount_sums": {
+          "AMT_CREDIT_SUM": "84233376068.82",
+          "AMT_CREDIT_SUM_DEBT": "27710466533.66",
+          "AMT_CREDIT_SUM_LIMIT": "1023710793.52",
+          "AMT_CREDIT_SUM_OVERDUE": "11038277.55",
+          "AMT_CREDIT_MAX_OVERDUE": "294573500.51",
+          "AMT_ANNUITY": "1130632986.34"
+        }
+      },
+      "publish": {
+        "mechanism": "staging_rename_atomic_replace",
+        "staging_path": "/warehouse_hdfs/ods/_staging/V11_HC50K_RUN1_a5f827445d/bureau",
+        "target_path": "/warehouse_hdfs/ods/bureau/batch_id=KAGGLE-20261229-HC50K",
+        "replaced_existing_partition": true,
+        "staging_visible_to_consumers": false,
+        "published_at": "2026-12-29T10:57:39.527534+00:00"
+      }
+    },
+    "previous_application": {
+      "job_id": "1190246954076995585",
+      "final_state": "FINISHED",
+      "exit_code": 0,
+      "elapsed_sec": 12.56,
+      "stdout_lines": 410,
+      "stderr_lines": 23,
+      "statistics": {
+        "total_read_count": 229287,
+        "total_write_count": 229287,
+        "total_failed_count": 0
+      },
+      "statistics_log_excerpt": [
+        "           Job Statistic Information",
+        "***********************************************",
+        "Start Time                : 2026-12-29 18:56:27",
+        "End Time                  : 2026-12-29 18:56:36",
+        "Total Time(s)             :                   8",
+        "Total Read Count          :              229287",
+        "Total Write Count         :              229287",
+        "Total Failed Count        :                   0"
+      ],
+      "error_tail": "",
+      "table": "previous_application",
+      "config_template": "seatunnel/jobs/ods_previous_application.conf",
+      "engine": "Apache SeaTunnel 3.1.0 Zeta (seatunnel.sh -e local)",
+      "masks": [
+        "SK_ID_PREV",
+        "SK_ID_CURR"
+      ],
+      "staging": {
+        "path": "/warehouse_hdfs/ods/_staging/V11_HC50K_RUN1_a5f827445d/previous_application",
+        "rows": 229287,
+        "file_count": 1,
+        "logical_content_sha256": "aa74ee5971c3d667440ef3666b952139c0ce6491500a9fde9e2dcdebc9e69d4c",
+        "parquet_set_sha256": "fd640001e29e0c60be2bd78789e6ad268007698c26a53ea5c9e40868bf138298",
+        "mask_format_bad_rows": 0,
+        "amount_sums": {
+          "AMT_ANNUITY": "2846199777.20",
+          "AMT_APPLICATION": "40314603941.66",
+          "AMT_CREDIT": "45143364479.52",
+          "AMT_DOWN_PAYMENT": "720694373.10",
+          "AMT_GOODS_PRICE": "40316921441.66"
+        }
+      },
+      "publish": {
+        "mechanism": "staging_rename_atomic_replace",
+        "staging_path": "/warehouse_hdfs/ods/_staging/V11_HC50K_RUN1_a5f827445d/previous_application",
+        "target_path": "/warehouse_hdfs/ods/previous_application/batch_id=KAGGLE-20261229-HC50K",
+        "replaced_existing_partition": true,
+        "staging_visible_to_consumers": false,
+        "published_at": "2026-12-29T10:57:39.553867+00:00"
+      }
+    },
+    "installments_payments": {
+      "job_id": "1190247042438397953",
+      "final_state": "FINISHED",
+      "exit_code": 0,
+      "elapsed_sec": 23.15,
+      "stdout_lines": 411,
+      "stderr_lines": 23,
+      "statistics": {
+        "total_read_count": 1868928,
+        "total_write_count": 1868928,
+        "total_failed_count": 0
+      },
+      "statistics_log_excerpt": [
+        "           Job Statistic Information",
+        "***********************************************",
+        "Start Time                : 2026-12-29 18:56:48",
+        "End Time                  : 2026-12-29 18:57:08",
+        "Total Time(s)             :                  19",
+        "Total Read Count          :             1868928",
+        "Total Write Count         :             1868928",
+        "Total Failed Count        :                   0"
+      ],
+      "error_tail": "",
+      "table": "installments_payments",
+      "config_template": "seatunnel/jobs/ods_installments_payments.conf",
+      "engine": "Apache SeaTunnel 3.1.0 Zeta (seatunnel.sh -e local)",
+      "masks": [
+        "SK_ID_PREV",
+        "SK_ID_CURR"
+      ],
+      "staging": {
+        "path": "/warehouse_hdfs/ods/_staging/V11_HC50K_RUN1_a5f827445d/installments_payments",
+        "rows": 1868928,
+        "file_count": 2,
+        "logical_content_sha256": "1275a9030947ac6e7fcfc6c276a8ca95518b3087ea645306248697f0977ba716",
+        "parquet_set_sha256": "b9df23494b25c75639b364127683fe0f4bb46fd1c367609dcca39aeb31e85f3b",
+        "mask_format_bad_rows": 0,
+        "amount_sums": {
+          "AMT_INSTALMENT": "31770731800.14",
+          "AMT_PAYMENT": "32014149321.02"
+        }
+      },
+      "publish": {
+        "mechanism": "staging_rename_atomic_replace",
+        "staging_path": "/warehouse_hdfs/ods/_staging/V11_HC50K_RUN1_a5f827445d/installments_payments",
+        "target_path": "/warehouse_hdfs/ods/installments_payments/batch_id=KAGGLE-20261229-HC50K",
+        "replaced_existing_partition": true,
+        "staging_visible_to_consumers": false,
+        "published_at": "2026-12-29T10:57:39.614181+00:00"
+      }
+    }
+  },
+  "schema_hash": "6a17bc3223c3da6488504db9a7e832168fc38cad0d19e2d997930efb7ca1a349",
+  "input_manifest_hash": "f7cc231a9239e419b1de3340856c97c85e3612fb0d34c6cec7c3e5b34c074509",
+  "seed": null,
+  "real_core_only": true,
+  "channel_events_included": false,
+  "input_manifest_path": "/warehouse_hdfs/landing/home_credit/KAGGLE-20261229-HC50K/manifest.json",
+  "baseline_path": "/logs/v1_1_t2_load.json",
+  "t2_expected": {
+    "application": {
+      "rows": 50000,
+      "amount_sums": {
+        "AMT_CREDIT": "29984773176.00",
+        "AMT_ANNUITY": "1355330808.00",
+        "AMT_INCOME_TOTAL": "8538276258.33",
+        "AMT_GOODS_PRICE": "26932203463.50"
+      }
+    },
+    "bureau": {
+      "rows": 238223,
+      "amount_sums": {
+        "AMT_CREDIT_SUM": "84233376068.82",
+        "AMT_CREDIT_SUM_DEBT": "27710466533.66",
+        "AMT_CREDIT_SUM_LIMIT": "1023710793.52",
+        "AMT_CREDIT_SUM_OVERDUE": "11038277.55",
+        "AMT_CREDIT_MAX_OVERDUE": "294573500.51",
+        "AMT_ANNUITY": "1130632986.34"
+      }
+    },
+    "previous_application": {
+      "rows": 229287,
+      "amount_sums": {
+        "AMT_ANNUITY": "2846199777.20",
+        "AMT_APPLICATION": "40314603941.66",
+        "AMT_CREDIT": "45143364479.52",
+        "AMT_DOWN_PAYMENT": "720694373.10",
+        "AMT_GOODS_PRICE": "40316921441.66"
+      }
+    },
+    "installments_payments": {
+      "rows": 1868928,
+      "amount_sums": {
+        "AMT_INSTALMENT": "31770731800.14",
+        "AMT_PAYMENT": "32014149321.02"
+      }
+    },
+    "channel_events": {
+      "rows": 0,
+      "amount_sums": {}
+    }
+  },
+  "active_tables": [
+    "application",
+    "bureau",
+    "previous_application",
+    "installments_payments"
+  ],
+  "expected_total_rows": 2386438,
+  "expected_total_rows_all_five": 2386438,
+  "config_hash": "38efaa1b2a49d6f9ee36dc7fccc4a0f16ad23e1ce4314764669a87090cc1ca17",
+  "templates_sha256": {
+    "application": "1bcd5cc8bd6f7143a2c441021976178ee2d576c33a25e8496635c1f2c07b0549",
+    "bureau": "cb6fc4db12c85608f23162b45b0ba6179798c023a918152eeea516d0e01f900a",
+    "previous_application": "a9fcbf9c34256266c2a3abf2338aadfa155f637a04983e279d47d404043ddb26",
+    "installments_payments": "dd8d3ff7eef972346d0612ce6c8b8a6503051bc5e2811cf8b108f0f707a115aa",
+    "channel_events": "adc0385bc14dc56fdaf93dd445025dd5073574b079bf8f56f107548e8bf58639"
+  },
+  "pg_run_id": "5b74c5b3-0312-4fe3-b55e-e880149f9430",
+  "publish": {
+    "application": {
+      "mechanism": "staging_rename_atomic_replace",
+      "staging_path": "/warehouse_hdfs/ods/_staging/V11_HC50K_RUN1_a5f827445d/application",
+      "target_path": "/warehouse_hdfs/ods/application/batch_id=KAGGLE-20261229-HC50K",
+      "replaced_existing_partition": true,
+      "staging_visible_to_consumers": false,
+      "published_at": "2026-12-29T10:57:39.498772+00:00"
+    },
+    "bureau": {
+      "mechanism": "staging_rename_atomic_replace",
+      "staging_path": "/warehouse_hdfs/ods/_staging/V11_HC50K_RUN1_a5f827445d/bureau",
+      "target_path": "/warehouse_hdfs/ods/bureau/batch_id=KAGGLE-20261229-HC50K",
+      "replaced_existing_partition": true,
+      "staging_visible_to_consumers": false,
+      "published_at": "2026-12-29T10:57:39.527534+00:00"
+    },
+    "previous_application": {
+      "mechanism": "staging_rename_atomic_replace",
+      "staging_path": "/warehouse_hdfs/ods/_staging/V11_HC50K_RUN1_a5f827445d/previous_application",
+      "target_path": "/warehouse_hdfs/ods/previous_application/batch_id=KAGGLE-20261229-HC50K",
+      "replaced_existing_partition": true,
+      "staging_visible_to_consumers": false,
+      "published_at": "2026-12-29T10:57:39.553867+00:00"
+    },
+    "installments_payments": {
+      "mechanism": "staging_rename_atomic_replace",
+      "staging_path": "/warehouse_hdfs/ods/_staging/V11_HC50K_RUN1_a5f827445d/installments_payments",
+      "target_path": "/warehouse_hdfs/ods/installments_payments/batch_id=KAGGLE-20261229-HC50K",
+      "replaced_existing_partition": true,
+      "staging_visible_to_consumers": false,
+      "published_at": "2026-12-29T10:57:39.614181+00:00"
+    }
+  },
+  "source_facts": {
+    "application": {
+      "source": "fin-mssql:fin_core.core.application",
+      "rows": 50000,
+      "amount_sums": {
+        "AMT_CREDIT": "29984773176.00",
+        "AMT_ANNUITY": "1355330808.00",
+        "AMT_INCOME_TOTAL": "8538276258.33",
+        "AMT_GOODS_PRICE": "26932203463.50"
+      },
+      "distinct_counts": {
+        "SK_ID_CURR": 50000
+      },
+      "sample_original_keys": [
+        {
+          "SK_ID_CURR": 100002
+        },
+        {
+          "SK_ID_CURR": 100003
+        },
+        {
+          "SK_ID_CURR": 100004
+        }
+      ]
+    },
+    "bureau": {
+      "source": "fin-mssql:fin_core.core.bureau",
+      "rows": 238223,
+      "amount_sums": {
+        "AMT_CREDIT_SUM": "84233376068.82",
+        "AMT_CREDIT_SUM_DEBT": "27710466533.66",
+        "AMT_CREDIT_SUM_LIMIT": "1023710793.52",
+        "AMT_CREDIT_SUM_OVERDUE": "11038277.55",
+        "AMT_CREDIT_MAX_OVERDUE": "294573500.51",
+        "AMT_ANNUITY": "1130632986.34"
+      },
+      "distinct_counts": {
+        "SK_ID_CURR": 42851,
+        "SK_ID_BUREAU": 238223
+      },
+      "sample_original_keys": [
+        {
+          "SK_ID_BUREAU": 5000013,
+          "SK_ID_CURR": 101767
+        },
+        {
+          "SK_ID_BUREAU": 5000015,
+          "SK_ID_CURR": 101767
+        },
+        {
+          "SK_ID_BUREAU": 5000016,
+          "SK_ID_CURR": 101767
+        }
+      ]
+    },
+    "previous_application": {
+      "source": "fin-mssql:fin_core.core.previous_application",
+      "rows": 229287,
+      "amount_sums": {
+        "AMT_ANNUITY": "2846199777.20",
+        "AMT_APPLICATION": "40314603941.66",
+        "AMT_CREDIT": "45143364479.52",
+        "AMT_DOWN_PAYMENT": "720694373.10",
+        "AMT_GOODS_PRICE": "40316921441.66"
+      },
+      "distinct_counts": {
+        "SK_ID_PREV": 229287,
+        "SK_ID_CURR": 47382
+      },
+      "sample_original_keys": [
+        {
+          "SK_ID_PREV": 1000008,
+          "SK_ID_CURR": 152059
+        },
+        {
+          "SK_ID_PREV": 1000025,
+          "SK_ID_CURR": 156331
+        },
+        {
+          "SK_ID_PREV": 1000032,
+          "SK_ID_CURR": 138624
+        }
+      ]
+    },
+    "installments_payments": {
+      "source": "fin-mssql:fin_core.core.installments_payments",
+      "rows": 1868928,
+      "amount_sums": {
+        "AMT_INSTALMENT": "31770731800.14",
+        "AMT_PAYMENT": "32014149321.02"
+      },
+      "distinct_counts": {
+        "SK_ID_PREV": 138253,
+        "SK_ID_CURR": 47484
+      },
+      "sample_original_keys": [
+        {
+          "SK_ID_PREV": 1000008,
+          "NUM_INSTALMENT_NUMBER": 1,
+          "NUM_INSTALMENT_VERSION": "1.0",
+          "SK_ID_CURR": 152059
+        },
+        {
+          "SK_ID_PREV": 1000008,
+          "NUM_INSTALMENT_NUMBER": 2,
+          "NUM_INSTALMENT_VERSION": "1.0",
+          "SK_ID_CURR": 152059
+        },
+        {
+          "SK_ID_PREV": 1000008,
+          "NUM_INSTALMENT_NUMBER": 3,
+          "NUM_INSTALMENT_VERSION": "1.0",
+          "SK_ID_CURR": 152059
+        }
+      ]
+    }
+  },
+  "ods_target": {
+    "application": {
+      "path": "/warehouse_hdfs/ods/application/batch_id=KAGGLE-20261229-HC50K",
+      "rows": 50000,
+      "amount_sums": {
+        "AMT_CREDIT": "29984773176.00",
+        "AMT_ANNUITY": "1355330808.00",
+        "AMT_INCOME_TOTAL": "8538276258.33",
+        "AMT_GOODS_PRICE": "26932203463.50"
+      },
+      "files": [
+        "T_1190246824368144385_3d5e5e5518_0_1_0.parquet"
+      ],
+      "manifest_sha_matches_published": true,
+      "_SUCCESS": true
+    },
+    "bureau": {
+      "path": "/warehouse_hdfs/ods/bureau/batch_id=KAGGLE-20261229-HC50K",
+      "rows": 238223,
+      "amount_sums": {
+        "AMT_CREDIT_SUM": "84233376068.82",
+        "AMT_CREDIT_SUM_DEBT": "27710466533.66",
+        "AMT_CREDIT_SUM_LIMIT": "1023710793.52",
+        "AMT_CREDIT_SUM_OVERDUE": "11038277.55",
+        "AMT_CREDIT_MAX_OVERDUE": "294573500.51",
+        "AMT_ANNUITY": "1130632986.34"
+      },
+      "files": [
+        "T_1190246886284460033_6736c3bce6_0_1_0.parquet"
+      ],
+      "manifest_sha_matches_published": true,
+      "_SUCCESS": true
+    },
+    "previous_application": {
+      "path": "/warehouse_hdfs/ods/previous_application/batch_id=KAGGLE-20261229-HC50K",
+      "rows": 229287,
+      "amount_sums": {
+        "AMT_ANNUITY": "2846199777.20",
+        "AMT_APPLICATION": "40314603941.66",
+        "AMT_CREDIT": "45143364479.52",
+        "AMT_DOWN_PAYMENT": "720694373.10",
+        "AMT_GOODS_PRICE": "40316921441.66"
+      },
+      "files": [
+        "T_1190246954076995585_44c64f8e72_0_1_0.parquet"
+      ],
+      "manifest_sha_matches_published": true,
+      "_SUCCESS": true
+    },
+    "installments_payments": {
+      "path": "/warehouse_hdfs/ods/installments_payments/batch_id=KAGGLE-20261229-HC50K",
+      "rows": 1868928,
+      "amount_sums": {
+        "AMT_INSTALMENT": "31770731800.14",
+        "AMT_PAYMENT": "32014149321.02"
+      },
+      "files": [
+        "T_1190247042438397953_bdfbd645dd_0_1_0.parquet",
+        "T_1190247042438397953_bdfbd645dd_0_1_1.parquet"
+      ],
+      "manifest_sha_matches_published": true,
+      "_SUCCESS": true
+    }
+  },
+  "reconciliation": {
+    "tables": {
+      "application": {
+        "source_rows": 50000,
+        "t2_expected_rows": 50000,
+        "ods_rows": 50000,
+        "diff_ods_minus_source": 0,
+        "diff_ods_minus_t2": 0,
+        "match": true
+      },
+      "bureau": {
+        "source_rows": 238223,
+        "t2_expected_rows": 238223,
+        "ods_rows": 238223,
+        "diff_ods_minus_source": 0,
+        "diff_ods_minus_t2": 0,
+        "match": true
+      },
+      "previous_application": {
+        "source_rows": 229287,
+        "t2_expected_rows": 229287,
+        "ods_rows": 229287,
+        "diff_ods_minus_source": 0,
+        "diff_ods_minus_t2": 0,
+        "match": true
+      },
+      "installments_payments": {
+        "source_rows": 1868928,
+        "t2_expected_rows": 1868928,
+        "ods_rows": 1868928,
+        "diff_ods_minus_source": 0,
+        "diff_ods_minus_t2": 0,
+        "match": true
+      }
+    },
+    "amounts": [
+      {
+        "table": "application",
+        "field": "AMT_CREDIT",
+        "source_sum": "29984773176.00",
+        "t2_sum": "29984773176.00",
+        "ods_sum": "29984773176.00",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "application",
+        "field": "AMT_ANNUITY",
+        "source_sum": "1355330808.00",
+        "t2_sum": "1355330808.00",
+        "ods_sum": "1355330808.00",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "application",
+        "field": "AMT_INCOME_TOTAL",
+        "source_sum": "8538276258.33",
+        "t2_sum": "8538276258.33",
+        "ods_sum": "8538276258.33",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "application",
+        "field": "AMT_GOODS_PRICE",
+        "source_sum": "26932203463.50",
+        "t2_sum": "26932203463.50",
+        "ods_sum": "26932203463.50",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "bureau",
+        "field": "AMT_CREDIT_SUM",
+        "source_sum": "84233376068.82",
+        "t2_sum": "84233376068.82",
+        "ods_sum": "84233376068.82",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "bureau",
+        "field": "AMT_CREDIT_SUM_DEBT",
+        "source_sum": "27710466533.66",
+        "t2_sum": "27710466533.66",
+        "ods_sum": "27710466533.66",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "bureau",
+        "field": "AMT_CREDIT_SUM_LIMIT",
+        "source_sum": "1023710793.52",
+        "t2_sum": "1023710793.52",
+        "ods_sum": "1023710793.52",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "bureau",
+        "field": "AMT_CREDIT_SUM_OVERDUE",
+        "source_sum": "11038277.55",
+        "t2_sum": "11038277.55",
+        "ods_sum": "11038277.55",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "bureau",
+        "field": "AMT_CREDIT_MAX_OVERDUE",
+        "source_sum": "294573500.51",
+        "t2_sum": "294573500.51",
+        "ods_sum": "294573500.51",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "bureau",
+        "field": "AMT_ANNUITY",
+        "source_sum": "1130632986.34",
+        "t2_sum": "1130632986.34",
+        "ods_sum": "1130632986.34",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "previous_application",
+        "field": "AMT_ANNUITY",
+        "source_sum": "2846199777.20",
+        "t2_sum": "2846199777.20",
+        "ods_sum": "2846199777.20",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "previous_application",
+        "field": "AMT_APPLICATION",
+        "source_sum": "40314603941.66",
+        "t2_sum": "40314603941.66",
+        "ods_sum": "40314603941.66",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "previous_application",
+        "field": "AMT_CREDIT",
+        "source_sum": "45143364479.52",
+        "t2_sum": "45143364479.52",
+        "ods_sum": "45143364479.52",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "previous_application",
+        "field": "AMT_DOWN_PAYMENT",
+        "source_sum": "720694373.10",
+        "t2_sum": "720694373.10",
+        "ods_sum": "720694373.10",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "previous_application",
+        "field": "AMT_GOODS_PRICE",
+        "source_sum": "40316921441.66",
+        "t2_sum": "40316921441.66",
+        "ods_sum": "40316921441.66",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "installments_payments",
+        "field": "AMT_INSTALMENT",
+        "source_sum": "31770731800.14",
+        "t2_sum": "31770731800.14",
+        "ods_sum": "31770731800.14",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      },
+      {
+        "table": "installments_payments",
+        "field": "AMT_PAYMENT",
+        "source_sum": "32014149321.02",
+        "t2_sum": "32014149321.02",
+        "ods_sum": "32014149321.02",
+        "diff_ods_minus_source": "0.00",
+        "diff_ods_minus_t2": "0.00",
+        "abs_diff": "0.00",
+        "match": true
+      }
+    ],
+    "all_row_diff_zero": true,
+    "all_amount_diff_zero": true,
+    "total_rows": 2386438,
+    "expected_total_rows": 2386438,
+    "expected_total_rows_active": 2386438,
+    "total_diff_ods_minus_t2": 0
+  },
+  "ods_manifests": {
+    "application": {
+      "rows": 50000,
+      "logical_content_sha256": "3d423686ac5f9d66fd4a7abdcd3469a9419676f3cea98917a8b8e14e45fd377e",
+      "parquet_set_sha256": "41b60b63455f1f8e2ee20a08903662b2309e31210be4e436750a0eb590aec5af",
+      "amount_sums": {
+        "AMT_CREDIT": "29984773176.00",
+        "AMT_ANNUITY": "1355330808.00",
+        "AMT_INCOME_TOTAL": "8538276258.33",
+        "AMT_GOODS_PRICE": "26932203463.50"
+      },
+      "masked_fields": [
+        "SK_ID_CURR"
+      ],
+      "metadata_null_rows": 0,
+      "label_mismatch_rows": 0
+    },
+    "bureau": {
+      "rows": 238223,
+      "logical_content_sha256": "47bc98e9b65c27da2fd14751d6a90f0eb048dbb7c253044ba75f16ebce434700",
+      "parquet_set_sha256": "8227c00d1db0327073f5cef4ee3429beab5a074dc9028b6c64bc1e8c6ba175f1",
+      "amount_sums": {
+        "AMT_CREDIT_SUM": "84233376068.82",
+        "AMT_CREDIT_SUM_DEBT": "27710466533.66",
+        "AMT_CREDIT_SUM_LIMIT": "1023710793.52",
+        "AMT_CREDIT_SUM_OVERDUE": "11038277.55",
+        "AMT_CREDIT_MAX_OVERDUE": "294573500.51",
+        "AMT_ANNUITY": "1130632986.34"
+      },
+      "masked_fields": [
+        "SK_ID_CURR",
+        "SK_ID_BUREAU"
+      ],
+      "metadata_null_rows": 0,
+      "label_mismatch_rows": 0
+    },
+    "previous_application": {
+      "rows": 229287,
+      "logical_content_sha256": "aa74ee5971c3d667440ef3666b952139c0ce6491500a9fde9e2dcdebc9e69d4c",
+      "parquet_set_sha256": "fd640001e29e0c60be2bd78789e6ad268007698c26a53ea5c9e40868bf138298",
+      "amount_sums": {
+        "AMT_ANNUITY": "2846199777.20",
+        "AMT_APPLICATION": "40314603941.66",
+        "AMT_CREDIT": "45143364479.52",
+        "AMT_DOWN_PAYMENT": "720694373.10",
+        "AMT_GOODS_PRICE": "40316921441.66"
+      },
+      "masked_fields": [
+        "SK_ID_PREV",
+        "SK_ID_CURR"
+      ],
+      "metadata_null_rows": 0,
+      "label_mismatch_rows": 0
+    },
+    "installments_payments": {
+      "rows": 1868928,
+      "logical_content_sha256": "1275a9030947ac6e7fcfc6c276a8ca95518b3087ea645306248697f0977ba716",
+      "parquet_set_sha256": "b9df23494b25c75639b364127683fe0f4bb46fd1c367609dcca39aeb31e85f3b",
+      "amount_sums": {
+        "AMT_INSTALMENT": "31770731800.14",
+        "AMT_PAYMENT": "32014149321.02"
+      },
+      "masked_fields": [
+        "SK_ID_PREV",
+        "SK_ID_CURR"
+      ],
+      "metadata_null_rows": 0,
+      "label_mismatch_rows": 0
+    }
+  },
+  "masking_verification": {
+    "join_orphans": {
+      "application": {},
+      "bureau": {
+        "sk_id_curr_not_in_application": 0
+      },
+      "previous_application": {
+        "sk_id_curr_not_in_application": 0
+      },
+      "installments_payments": {
+        "sk_id_curr_not_in_application": 0,
+        "sk_id_prev_not_in_previous_application": 5285
+      }
+    },
+    "distinct_counts": {
+      "application": {
+        "sk_id_curr": 50000
+      },
+      "bureau": {
+        "sk_id_curr": 42851,
+        "sk_id_bureau": 238223
+      },
+      "previous_application": {
+        "sk_id_prev": 229287,
+        "sk_id_curr": 47382
+      },
+      "installments_payments": {
+        "sk_id_prev": 138253,
+        "sk_id_curr": 47484
+      }
+    },
+    "masking": {
+      "application": {
+        "masked_fields": [
+          "SK_ID_CURR"
+        ],
+        "masked_fields_physical": [
+          "sk_id_curr"
+        ],
+        "mask_format_bad_rows": 0,
+        "mask_null_rows": 0,
+        "mask_format_bad_by_field": {
+          "sk_id_curr": 0
+        },
+        "mask_null_by_field": {
+          "sk_id_curr": 0
+        },
+        "samples": [
+          {
+            "field": "SK_ID_CURR",
+            "before": "100002",
+            "after_sha256": "8c6003b59cb38454155b9bb618fb2f74ef990affbeeef77a374d792644fafaf1",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_CURR",
+            "before": "100003",
+            "after_sha256": "4265575da19d042ef252fe5cf13e94c4379b527647a74ad48be188f3b86f90cb",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_CURR",
+            "before": "100004",
+            "after_sha256": "3e7d7ed40349019f50dd7b9982e5b4ceb0b7e9276a3e95821546234168edb694",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          }
+        ],
+        "all_samples_match": true,
+        "plaintext_sample_leak_count": 0
+      },
+      "bureau": {
+        "masked_fields": [
+          "SK_ID_CURR",
+          "SK_ID_BUREAU"
+        ],
+        "masked_fields_physical": [
+          "sk_id_curr",
+          "sk_id_bureau"
+        ],
+        "mask_format_bad_rows": 0,
+        "mask_null_rows": 0,
+        "mask_format_bad_by_field": {
+          "sk_id_curr": 0,
+          "sk_id_bureau": 0
+        },
+        "mask_null_by_field": {
+          "sk_id_curr": 0,
+          "sk_id_bureau": 0
+        },
+        "samples": [
+          {
+            "field": "SK_ID_CURR",
+            "before": "101767",
+            "after_sha256": "5f0abc5bd7a2acbfd3ae7d942fcc686be235ccc4dace25a14738ae2501cf1309",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_BUREAU",
+            "before": "5000013",
+            "after_sha256": "dca10cd95d19533779a689afdebf49c30ee2b8c8f716224a51e44e97bda45bca",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_CURR",
+            "before": "101767",
+            "after_sha256": "5f0abc5bd7a2acbfd3ae7d942fcc686be235ccc4dace25a14738ae2501cf1309",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_BUREAU",
+            "before": "5000015",
+            "after_sha256": "2b4d4a6861100e80cba9eaae107ff6f1a5ed5075323d0a2fae346d4ed85b6b7b",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_CURR",
+            "before": "101767",
+            "after_sha256": "5f0abc5bd7a2acbfd3ae7d942fcc686be235ccc4dace25a14738ae2501cf1309",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_BUREAU",
+            "before": "5000016",
+            "after_sha256": "1a9f1c5accc9b65aedba837f5aac531d44368c252f23dadd88eeef2b2520d8cd",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          }
+        ],
+        "all_samples_match": true,
+        "plaintext_sample_leak_count": 0
+      },
+      "previous_application": {
+        "masked_fields": [
+          "SK_ID_PREV",
+          "SK_ID_CURR"
+        ],
+        "masked_fields_physical": [
+          "sk_id_prev",
+          "sk_id_curr"
+        ],
+        "mask_format_bad_rows": 0,
+        "mask_null_rows": 0,
+        "mask_format_bad_by_field": {
+          "sk_id_prev": 0,
+          "sk_id_curr": 0
+        },
+        "mask_null_by_field": {
+          "sk_id_prev": 0,
+          "sk_id_curr": 0
+        },
+        "samples": [
+          {
+            "field": "SK_ID_PREV",
+            "before": "1000008",
+            "after_sha256": "ff8bab7597fb35ce8bbbc1b93d14da8ba852c1356518009a601cfa89a3a3d976",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_CURR",
+            "before": "152059",
+            "after_sha256": "2f5dbbe00085c0a56b85c11925cbb3f5ab9dffb89fa9f4a8c8b9d644db7a62a5",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_PREV",
+            "before": "1000025",
+            "after_sha256": "58246fe488a920d045857af815585b5752a41169c7ef1d18ddf9674bc5fe6937",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_CURR",
+            "before": "156331",
+            "after_sha256": "16f98cf78ea338089c1f559ca1d07ed7280cc3d53616981a3875abe53ba830ca",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_PREV",
+            "before": "1000032",
+            "after_sha256": "8e293b86986c84352d9ca35ab25662ceb7a586a006cded428cbac0c1933102a4",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_CURR",
+            "before": "138624",
+            "after_sha256": "1dd6bcf2abd2cb807a851596552dc090b25dcce2735701984d6404e187d44eb7",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          }
+        ],
+        "all_samples_match": true,
+        "plaintext_sample_leak_count": 0
+      },
+      "installments_payments": {
+        "masked_fields": [
+          "SK_ID_PREV",
+          "SK_ID_CURR"
+        ],
+        "masked_fields_physical": [
+          "sk_id_prev",
+          "sk_id_curr"
+        ],
+        "mask_format_bad_rows": 0,
+        "mask_null_rows": 0,
+        "mask_format_bad_by_field": {
+          "sk_id_prev": 0,
+          "sk_id_curr": 0
+        },
+        "mask_null_by_field": {
+          "sk_id_prev": 0,
+          "sk_id_curr": 0
+        },
+        "samples": [
+          {
+            "field": "SK_ID_PREV",
+            "before": "1000008",
+            "after_sha256": "ff8bab7597fb35ce8bbbc1b93d14da8ba852c1356518009a601cfa89a3a3d976",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_CURR",
+            "before": "152059",
+            "after_sha256": "2f5dbbe00085c0a56b85c11925cbb3f5ab9dffb89fa9f4a8c8b9d644db7a62a5",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_PREV",
+            "before": "1000008",
+            "after_sha256": "ff8bab7597fb35ce8bbbc1b93d14da8ba852c1356518009a601cfa89a3a3d976",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_CURR",
+            "before": "152059",
+            "after_sha256": "2f5dbbe00085c0a56b85c11925cbb3f5ab9dffb89fa9f4a8c8b9d644db7a62a5",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_PREV",
+            "before": "1000008",
+            "after_sha256": "ff8bab7597fb35ce8bbbc1b93d14da8ba852c1356518009a601cfa89a3a3d976",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          },
+          {
+            "field": "SK_ID_CURR",
+            "before": "152059",
+            "after_sha256": "2f5dbbe00085c0a56b85c11925cbb3f5ab9dffb89fa9f4a8c8b9d644db7a62a5",
+            "salt_version": "finrisk-hash-v1",
+            "present_in_ods": true,
+            "plaintext_value_in_ods": false
+          }
+        ],
+        "all_samples_match": true,
+        "plaintext_sample_leak_count": 0
+      }
+    },
+    "distinct_match_source": {
+      "application": {
+        "SK_ID_CURR": true
+      },
+      "bureau": {
+        "SK_ID_CURR": true,
+        "SK_ID_BUREAU": true
+      },
+      "previous_application": {
+        "SK_ID_PREV": true,
+        "SK_ID_CURR": true
+      },
+      "installments_payments": {
+        "SK_ID_PREV": true,
+        "SK_ID_CURR": true
+      }
+    }
+  },
+  "join_consistency_zero_orphans": false,
+  "join_consistency_declared_real_orphans": {
+    "observed_distinct_installments_sk_id_prev_not_in_previous": 5285,
+    "declared_in_landing_manifest": 5285,
+    "policy": "pre-existing real Home Credit orphan installments rows preserved and disclosed; all other join-key orphans must be zero"
+  },
+  "degraded": false,
+  "core_only_mode": "REAL_SOURCE_CORE_ONLY_NO_CHANNEL_EVENTS",
+  "core_only_note": "KAGGLE_HOME_CREDIT has no channel_events table; pure core 4-table ingest, no synthetic events mixed in",
+  "pg": {
+    "run_id": "5b74c5b3-0312-4fe3-b55e-e880149f9430",
+    "job_name": "seatunnel_ingest",
+    "status": "SUCCEEDED",
+    "exit_code": 0,
+    "rows_read": 2386438,
+    "rows_written": 2386438,
+    "data_origin": "KAGGLE_HOME_CREDIT",
+    "evidence_label": "实测",
+    "ledger_row": {
+      "run_id": "5b74c5b3-0312-4fe3-b55e-e880149f9430",
+      "batch_id": "KAGGLE-20261229-HC50K",
+      "job_name": "seatunnel_ingest",
+      "data_origin": "KAGGLE_HOME_CREDIT",
+      "evidence_label": "实测",
+      "status": "SUCCEEDED",
+      "exit_code": 0,
+      "rows_read": 2386438,
+      "rows_written": 2386438,
+      "source_watermark": "batch:KAGGLE-20261229-HC50K:manifest:f7cc231a9239e419",
+      "quality_status": "PASS",
+      "failed_rule_ids": "[]",
+      "image_digest": "finrisk/fin-etl:1.0.0",
+      "config_hash": "38efaa1b2a49d6f9ee36dc7fccc4a0f16ad23e1ce4314764669a87090cc1ca17",
+      "started_at": "2026-12-29T10:55:53.234435+00:00",
+      "finished_at": "2026-12-29T10:58:14.430501+00:00",
+      "last_heartbeat_at": "2026-12-29T10:58:14.430501+00:00",
+      "target_watermark": "2026-12-29T10:58:14.430501+00:00",
+      "error_summary": null
+    }
+  },
+  "idempotent_partition_layout": {
+    "target_pattern": "warehouse_hdfs/ods/<table>/batch_id=<batch_id>/",
+    "same_batch_partition_replaced": true,
+    "staging_dirs_visible_in_ods_root": false
+  },
+  "finished_at": "2026-12-29T10:58:14.452177+00:00",
+  "elapsed_sec": 141.37
+}

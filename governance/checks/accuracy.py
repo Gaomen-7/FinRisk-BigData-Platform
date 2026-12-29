@@ -66,6 +66,19 @@ def check_acc_002(ctx) -> RuleResult:
     inst_pay = float_numpy(inst, "amt_payment")
     neg_payment = int(np.sum(inst_pay < 0))
     details["ods_installments"]["negative_amt_payment_rows_informational"] = neg_payment
+    if ctx.data_origin == "KAGGLE_HOME_CREDIT":
+        landing = ctx.read_manifest(ctx.landing_dir())
+        declared_zero = int(
+            (landing.get("real_data_quality") or {})
+            .get("accuracy_exceptions", {})
+            .get("amt_instalment_nonpositive_rows", 0) or 0)
+        entry = details["ods_installments"]["amt_instalment"]
+        raw_bad = int(entry["domain_violations"])
+        unexplained = max(0, raw_bad - declared_zero)
+        violations = violations - raw_bad + unexplained
+        entry["raw_domain_violations"] = raw_bad
+        entry["declared_real_nonpositive_rows"] = declared_zero
+        entry["unexplained_domain_violations"] = unexplained
     dwd = ctx.read_dwd("dwd_application", columns=["amt_credit"])
     details["dwd_application"] = _check_app(dwd, "dwd", {"amt_credit": "positive_strict"})
     observed = {"fields": details, "violations": violations}

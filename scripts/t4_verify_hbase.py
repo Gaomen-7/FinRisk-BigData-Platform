@@ -13,6 +13,7 @@ import glob
 import hashlib
 import http.client
 import json
+import os
 import random
 from pathlib import Path
 
@@ -28,8 +29,8 @@ CF_FIELDS = [
     "prev_app_cnt", "prev_refused_cnt", "due_instalment_cnt", "due_dpd_pos_cnt", "due_dpd30_cnt",
     "channel_event_cnt",
 ]
-ORIGIN = "SYNTHETIC_HOME_CREDIT_SEED42"
-LABEL = "模拟"
+ORIGIN = os.environ.get("FIN_DATA_ORIGIN", "SYNTHETIC_HOME_CREDIT_SEED42")
+LABEL = os.environ.get("FIN_EVIDENCE_LABEL", "模拟")
 
 
 def cell_str(v) -> str:

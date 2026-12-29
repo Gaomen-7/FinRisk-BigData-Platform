@@ -95,9 +95,12 @@ def test_t8_e2e_script_checks_console_page_errors_and_same_origin():
 def test_t3_core_only_degradation_mode_present():
     src = _read(SCRIPTS / "run_t3_ingest.py")
     assert '"--core-only"' in src
-    assert 'status="DEGRADED"' in src or "if args.core_only:" in src
+    # Synthetic core-only keeps the historical DEGRADED path; real Kaggle core-only
+    # (no simulated channel_events) is a first-class SUCCEEDED mode.
+    assert ('status="DEGRADED"' in src or "if args.core_only:" in src
+            or "if args.core_only and not result.get(\"real_core_only\")" in src)
     assert "MONGO_UNAVAILABLE_CORE_ONLY" in src
-    assert "core_only=bool(args.core_only)" in src
+    assert "bool(args.core_only)" in src
 
 
 def test_acceptance_all_orchestrator_serial_and_exits_on_failure():

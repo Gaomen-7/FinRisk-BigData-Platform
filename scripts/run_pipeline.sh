@@ -20,6 +20,7 @@ DRILL=0
 DRILL_ID=""
 WITH_INGEST=0
 WITH_WAREHOUSE=0
+CORE_ONLY=0
 SLA_MINUTES="45.0"
 TIM_MODE="historical"
 EXPECTED_CUTOFF_TS=""
@@ -49,6 +50,7 @@ while [ $# -gt 0 ]; do
     --drill-id) [ $# -ge 2 ] || fail_arg "--drill-id requires value"; DRILL_ID="$2"; shift 2 ;;
     --with-ingest) WITH_INGEST=1; shift ;;
     --with-warehouse) WITH_WAREHOUSE=1; shift ;;
+    --core-only) CORE_ONLY=1; shift ;;
     --sla-minutes) [ $# -ge 2 ] || fail_arg "--sla-minutes requires value"; SLA_MINUTES="$2"; shift 2 ;;
     --tim-mode) [ $# -ge 2 ] || fail_arg "--tim-mode requires value"; TIM_MODE="$2"; shift 2 ;;
     --expected-cutoff-ts) [ $# -ge 2 ] || fail_arg "--expected-cutoff-ts requires value"; EXPECTED_CUTOFF_TS="$2"; shift 2 ;;
@@ -212,7 +214,8 @@ if [ "$WITH_INGEST" = "1" ]; then
     exit 1
   fi
   "$PY" "$SCRIPT_DIR/run_t3_ingest.py" --batch-id "$BATCH_ID" --run-tag "${RUN_TAG}_INGEST" \
-    --result-out "${LOG_DIR}/t3_ingest_${RUN_TAG}.json"
+    --result-out "${LOG_DIR}/t3_ingest_${RUN_TAG}.json" \
+    $( [ "$CORE_ONLY" = "1" ] && echo "--core-only" )
   rc=$?
   if [ "$rc" -ne 0 ]; then
     finalize_ledger "FAILED" 1 "" "[]" "ingest stage failed rc=$rc" ""
@@ -228,7 +231,8 @@ if [ "$WITH_WAREHOUSE" = "1" ]; then
     exit 1
   fi
   "$PY" "$SCRIPT_DIR/run_t4_pipeline.py" --batch-id "$BATCH_ID" --stat-date "$STAT_DATE" \
-    --run-tag "${RUN_TAG}_WH" --out "${LOG_DIR}/t4_pipeline_${RUN_TAG}.json"
+    --run-tag "${RUN_TAG}_WH" --out "${LOG_DIR}/t4_pipeline_${RUN_TAG}.json" \
+    $( [ "$CORE_ONLY" = "1" ] && echo "--core-only" )
   rc=$?
   if [ "$rc" -ne 0 ]; then
     finalize_ledger "FAILED" 1 "" "[]" "warehouse stage failed rc=$rc" ""
@@ -243,6 +247,7 @@ GATE_ARGS=(--batch-id "$BATCH_ID" --stat-date "$STAT_DATE" --staging-schema "$ST
   --sla-minutes "$SLA_MINUTES" --tim-mode "$TIM_MODE" --out "$GATE_OUT")
 [ -n "$EXPECTED_CUTOFF_TS" ] && GATE_ARGS+=(--expected-cutoff-ts "$EXPECTED_CUTOFF_TS")
 [ "$DRILL" = "1" ] && GATE_ARGS+=(--drill --drill-id "$LEDGER_BATCH")
+[ "$CORE_ONLY" = "1" ] && GATE_ARGS+=(--core-only)
 if [ -n "$GATE_DB_HOST" ]; then export GATE_DB_HOST; fi
 if [ -n "$GATE_DB_PORT" ]; then export GATE_DB_PORT; fi
 

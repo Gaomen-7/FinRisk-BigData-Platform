@@ -1,0 +1,342 @@
+{
+  "job": "spark_ads",
+  "status": "SUCCEEDED",
+  "batch_id": "KAGGLE-20261229-HC50K",
+  "stat_date": "2026-12-29",
+  "run_tag": "V11_HC50K_RUN1",
+  "data_origin": "KAGGLE_HOME_CREDIT",
+  "evidence_label": "实测",
+  "as_of_ts": "2026-12-29T11:02:30.447097+00:00",
+  "spark_application_id": "local-1798542150109",
+  "portfolio": {
+    "stat_date": "2026-12-29",
+    "data_origin": "KAGGLE_HOME_CREDIT",
+    "evidence_label": "实测",
+    "apply_cnt": 50000,
+    "default_cnt": 4026,
+    "default_rate": "0.08052000",
+    "avg_credit_amt": "599695.4635",
+    "cash_loan_rate": "0.90554000",
+    "annuity_income_ratio": "0.15873923",
+    "bureau_active_per_client": "1.764100",
+    "bureau_overdue_client_rate": "0.01204173",
+    "instalment_dpd_pos_rate": "0.06397333",
+    "instalment_dpd30_rate": "0.00236374",
+    "prev_refuse_rate": "0.17353797",
+    "recon_diff_rate": "0.00000000",
+    "bureau_covered_cnt": 42851,
+    "due_instalment_cnt": 1778116,
+    "prev_app_cnt": 229287,
+    "as_of_ts": "2026-12-29T19:02:30.447097"
+  },
+  "recon": [
+    {
+      "stat_date": "2026-12-29",
+      "source_system": "MSSQL_TO_RAW",
+      "recon_rule_code": "RECON-ROW-CNT",
+      "source_cnt": 50000,
+      "target_cnt": 50000,
+      "cnt_diff": 0,
+      "source_amt": "29984773176.00",
+      "target_amt": "29984773176.00",
+      "amt_diff": "0.00",
+      "recon_status": "PASS",
+      "data_origin": "KAGGLE_HOME_CREDIT",
+      "evidence_label": "实测",
+      "as_of_ts": "2026-12-29T11:02:30.447097+00:00"
+    },
+    {
+      "stat_date": "2026-12-29",
+      "source_system": "MSSQL_TO_RAW",
+      "recon_rule_code": "RECON-AMT-CREDIT",
+      "source_cnt": 50000,
+      "target_cnt": 50000,
+      "cnt_diff": 0,
+      "source_amt": "29984773176.00",
+      "target_amt": "29984773176.00",
+      "amt_diff": "0.00",
+      "recon_status": "PASS",
+      "data_origin": "KAGGLE_HOME_CREDIT",
+      "evidence_label": "实测",
+      "as_of_ts": "2026-12-29T11:02:30.447097+00:00"
+    },
+    {
+      "stat_date": "2026-12-29",
+      "source_system": "RAW_TO_DWD",
+      "recon_rule_code": "RECON-ROW-CNT",
+      "source_cnt": 50000,
+      "target_cnt": 50000,
+      "cnt_diff": 0,
+      "source_amt": "29984773176.00",
+      "target_amt": "29984773176.00",
+      "amt_diff": "0.00",
+      "recon_status": "PASS",
+      "data_origin": "KAGGLE_HOME_CREDIT",
+      "evidence_label": "实测",
+      "as_of_ts": "2026-12-29T11:02:30.447097+00:00"
+    },
+    {
+      "stat_date": "2026-12-29",
+      "source_system": "RAW_TO_DWD",
+      "recon_rule_code": "RECON-AMT-CREDIT",
+      "source_cnt": 50000,
+      "target_cnt": 50000,
+      "cnt_diff": 0,
+      "source_amt": "29984773176.00",
+      "target_amt": "29984773176.00",
+      "amt_diff": "0.00",
+      "recon_status": "PASS",
+      "data_origin": "KAGGLE_HOME_CREDIT",
+      "evidence_label": "实测",
+      "as_of_ts": "2026-12-29T11:02:30.447097+00:00"
+    },
+    {
+      "stat_date": "2026-12-29",
+      "source_system": "DWD_TO_ADS",
+      "recon_rule_code": "RECON-ROW-CNT",
+      "source_cnt": 50000,
+      "target_cnt": 50000,
+      "cnt_diff": 0,
+      "source_amt": "29984773176.00",
+      "target_amt": "29984773176.00",
+      "amt_diff": "0.00",
+      "recon_status": "PASS",
+      "data_origin": "KAGGLE_HOME_CREDIT",
+      "evidence_label": "实测",
+      "as_of_ts": "2026-12-29T11:02:30.447097+00:00"
+    },
+    {
+      "stat_date": "2026-12-29",
+      "source_system": "DWD_TO_ADS",
+      "recon_rule_code": "RECON-AMT-CREDIT",
+      "source_cnt": 50000,
+      "target_cnt": 50000,
+      "cnt_diff": 0,
+      "source_amt": "29984773176.00",
+      "target_amt": "29984773176.00",
+      "amt_diff": "0.00",
+      "recon_status": "PASS",
+      "data_origin": "KAGGLE_HOME_CREDIT",
+      "evidence_label": "实测",
+      "as_of_ts": "2026-12-29T11:02:30.447097+00:00"
+    }
+  ],
+  "recon_diff_rate": "0.00000000",
+  "segments": {
+    "min_sample_threshold": 50,
+    "segment_types": [
+      "AGE_BAND",
+      "INCOME_BAND",
+      "EDUCATION",
+      "REGION_RATING"
+    ],
+    "published_rows": 17,
+    "small_buckets_merged": [],
+    "small_buckets_suppressed": [
+      [
+        "EDUCATION",
+        "Academic degree"
+      ]
+    ],
+    "merged_apply_cnt": 0,
+    "suppressed_apply_cnt": 20,
+    "summary": {
+      "AGE_BAND": {
+        "bucket_count": 5,
+        "apply_cnt_sum": 50000,
+        "min_apply_cnt": 2016,
+        "buckets": {
+          "35-44": 13645,
+          "25-34": 11847,
+          "45-54": 11488,
+          "55+": 11004,
+          "<25": 2016
+        }
+      },
+      "INCOME_BAND": {
+        "bucket_count": 5,
+        "apply_cnt_sum": 50000,
+        "min_apply_cnt": 3741,
+        "buckets": {
+          "100000-149999": 14852,
+          "200000-299999": 10606,
+          "150000-199999": 10408,
+          "<100000": 10393,
+          ">=300000": 3741
+        }
+      },
+      "EDUCATION": {
+        "bucket_count": 4,
+        "apply_cnt_sum": 49980,
+        "min_apply_cnt": 620,
+        "buckets": {
+          "Secondary / secondary special": 35573,
+          "Higher education": 12167,
+          "Incomplete higher": 1620,
+          "Lower secondary": 620
+        }
+      },
+      "REGION_RATING": {
+        "bucket_count": 3,
+        "apply_cnt_sum": 50000,
+        "min_apply_cnt": 5226,
+        "buckets": {
+          "2": 36965,
+          "3": 7809,
+          "1": 5226
+        }
+      }
+    },
+    "excluded_from_segments": {
+      "age_band_null": 0,
+      "income_band_null": 0,
+      "education_segment_null": 0,
+      "region_rating_segment_null": 0
+    }
+  },
+  "outputs": {
+    "ads_portfolio_risk_d": {
+      "manifest_version": "warehouse_partition_manifest.v1",
+      "layer": "ADS",
+      "table": "ads_portfolio_risk_d",
+      "batch_id": "KAGGLE-20261229-HC50K",
+      "stat_date": "2026-12-29",
+      "data_origin": "KAGGLE_HOME_CREDIT",
+      "evidence_label": "实测",
+      "run_tag": "V11_HC50K_RUN1",
+      "spark_application_id": "local-1798542150109",
+      "rows": 1,
+      "columns": [
+        "stat_date",
+        "data_origin",
+        "evidence_label",
+        "apply_cnt",
+        "default_cnt",
+        "default_rate",
+        "avg_credit_amt",
+        "cash_loan_rate",
+        "annuity_income_ratio",
+        "bureau_active_per_client",
+        "bureau_overdue_client_rate",
+        "instalment_dpd_pos_rate",
+        "instalment_dpd30_rate",
+        "prev_refuse_rate",
+        "recon_diff_rate",
+        "bureau_covered_cnt",
+        "due_instalment_cnt",
+        "prev_app_cnt"
+      ],
+      "column_count": 18,
+      "file_count": 1,
+      "logical_content_sha256": "759d9637a2d32c88fee261e1a544082c976fb1fc8f99a4e8c65c58bec2f7bba3",
+      "hash_exclude_columns": [
+        "as_of_ts"
+      ],
+      "amount_sums": {
+        "avg_credit_amt": "599695.46"
+      },
+      "target": "/warehouse_hdfs/ads/ads_portfolio_risk_d/stat_date=2026-12-29/batch_id=KAGGLE-20261229-HC50K",
+      "replaced_existing_partition": true,
+      "published_at": "2026-12-29T11:02:45.030253+00:00"
+    },
+    "ads_recon_check_d": {
+      "manifest_version": "warehouse_partition_manifest.v1",
+      "layer": "ADS",
+      "table": "ads_recon_check_d",
+      "batch_id": "KAGGLE-20261229-HC50K",
+      "stat_date": "2026-12-29",
+      "data_origin": "KAGGLE_HOME_CREDIT",
+      "evidence_label": "实测",
+      "run_tag": "V11_HC50K_RUN1",
+      "spark_application_id": "local-1798542150109",
+      "rows": 6,
+      "columns": [
+        "stat_date",
+        "source_system",
+        "recon_rule_code",
+        "source_cnt",
+        "target_cnt",
+        "cnt_diff",
+        "source_amt",
+        "target_amt",
+        "amt_diff",
+        "recon_status",
+        "data_origin",
+        "evidence_label"
+      ],
+      "column_count": 12,
+      "file_count": 1,
+      "logical_content_sha256": "d6ca7a748511c0bf5d5bfa6fdf36aefa77644e13b6f8ff7f46edc8245be3c040",
+      "hash_exclude_columns": [
+        "as_of_ts"
+      ],
+      "amount_sums": {},
+      "target": "/warehouse_hdfs/ads/ads_recon_check_d/stat_date=2026-12-29/batch_id=KAGGLE-20261229-HC50K",
+      "replaced_existing_partition": true,
+      "published_at": "2026-12-29T11:02:45.073404+00:00"
+    },
+    "dws_risk_segment_d": {
+      "manifest_version": "warehouse_partition_manifest.v1",
+      "layer": "DWS",
+      "table": "dws_risk_segment_d",
+      "batch_id": "KAGGLE-20261229-HC50K",
+      "stat_date": "2026-12-29",
+      "data_origin": "KAGGLE_HOME_CREDIT",
+      "evidence_label": "实测",
+      "run_tag": "V11_HC50K_RUN1",
+      "spark_application_id": "local-1798542150109",
+      "rows": 17,
+      "columns": [
+        "stat_date",
+        "segment_type",
+        "segment_value",
+        "data_origin",
+        "evidence_label",
+        "apply_cnt",
+        "default_cnt",
+        "default_rate",
+        "avg_credit_amt",
+        "cash_loan_rate",
+        "annuity_income_ratio",
+        "bureau_active_per_client",
+        "bureau_overdue_client_rate",
+        "instalment_dpd_pos_rate",
+        "instalment_dpd30_rate",
+        "prev_refuse_rate",
+        "bureau_covered_cnt",
+        "due_instalment_cnt",
+        "prev_app_cnt"
+      ],
+      "column_count": 19,
+      "file_count": 1,
+      "logical_content_sha256": "ae64e12efadc62603358cdad7533a85e067804753467445a87065cd1cca725e5",
+      "hash_exclude_columns": [
+        "as_of_ts"
+      ],
+      "amount_sums": {
+        "avg_credit_amt": "10351508.28"
+      },
+      "target": "/warehouse_hdfs/dws/dws_risk_segment_d/stat_date=2026-12-29/batch_id=KAGGLE-20261229-HC50K",
+      "replaced_existing_partition": true,
+      "published_at": "2026-12-29T11:02:45.123978+00:00"
+    },
+    "dws_segment_suppression_audit": {
+      "rows": 1,
+      "target": "/warehouse_hdfs/dws/_audit/dws_segment_suppression_audit/stat_date=2026-12-29/batch_id=KAGGLE-20261229-HC50K",
+      "logical_content_sha256": "1d81c84cac855901e484373fc2ab6a403571bd0694e1a438a036d68aedf035e3",
+      "columns": [
+        "stat_date",
+        "segment_type",
+        "segment_value",
+        "apply_cnt",
+        "action"
+      ],
+      "data_origin": "KAGGLE_HOME_CREDIT",
+      "evidence_label": "实测",
+      "batch_id": "KAGGLE-20261229-HC50K",
+      "stat_date": "2026-12-29"
+    }
+  },
+  "errors": [],
+  "duration_sec": 15.9
+}

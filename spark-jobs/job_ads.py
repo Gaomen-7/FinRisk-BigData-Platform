@@ -248,6 +248,22 @@ def main() -> int:
                        if c < MIN_SEGMENT_CNT and v not in ("Other", "Unknown")]
         suppressed_pairs = [(t, v) for (t, v), c in all_counts.items()
                             if c < MIN_SEGMENT_CNT and v in ("Other", "Unknown")]
+        # A small bucket is merged into "Other"; if the resulting "Other"
+        # aggregate is still below MIN_SEGMENT_CNT it is dropped by the
+        # published-segment threshold. Record it as SUPPRESSED (not merged)
+        # so the audit identity SUM(published)+suppressed == apply_cnt holds.
+        small_set = set(small_pairs)
+        suppressed_set = set(suppressed_pairs)
+        effective_other = {}
+        for t in SEGMENT_TYPES:
+            base_other = 0 if (t, "Other") in suppressed_set else all_counts.get((t, "Other"), 0)
+            merged_in = sum(c for (tt, v), c in all_counts.items() if tt == t and (tt, v) in small_set)
+            effective_other[t] = base_other + merged_in
+        dropped_after_merge = [p for p in small_pairs if effective_other[p[0]] < MIN_SEGMENT_CNT]
+        if dropped_after_merge:
+            dropped_set = set(dropped_after_merge)
+            small_pairs = [p for p in small_pairs if p not in dropped_set]
+            suppressed_pairs = suppressed_pairs + dropped_after_merge
         pair_schema = T.StructType([T.StructField("segment_type", T.StringType()),
                                     T.StructField("segment_value", T.StringType())])
         small_df = spark.createDataFrame(small_pairs, schema=pair_schema).withColumn("_small", F.lit(1))

@@ -1,0 +1,23 @@
+{
+  "check": "hbase_single_customer_point_lookup_latency",
+  "table": "risk:client_profile_snapshot",
+  "batch_id": "KAGGLE-20261229-HC50K",
+  "data_origin": "KAGGLE_HOME_CREDIT",
+  "evidence_label": "实测",
+  "rows_total": 50000,
+  "sample_size": 500,
+  "warmup": 10,
+  "seed": 20261229,
+  "http_failures": 0,
+  "label_mismatches": 0,
+  "latency_ms": {
+    "min": 0.738,
+    "p50": 1.728,
+    "p95": 2.681,
+    "p99": 3.201,
+    "max": 4.673,
+    "mean": 1.777
+  },
+  "measured_at_utc": "2026-12-29T11:04:53Z",
+  "status": "SUCCEEDED"
+}

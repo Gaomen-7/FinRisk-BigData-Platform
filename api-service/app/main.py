@@ -78,6 +78,17 @@ class Text2SQLRequest(BaseModel):
 
 
 def _labels() -> dict[str, str]:
+    """Latest published mart partition label; env defaults are only a fallback when DB is empty/down."""
+    try:
+        rows = dbmod.mart_pool.query(
+            "SELECT data_origin, evidence_label FROM risk_mart.ads_portfolio_risk_d "
+            "ORDER BY stat_date DESC LIMIT 1"
+        )
+        if rows and rows[0].get("data_origin") and rows[0].get("evidence_label"):
+            return {"data_origin": rows[0]["data_origin"],
+                    "evidence_label": rows[0]["evidence_label"]}
+    except Exception:  # noqa: BLE001 - health/fallback must never fail on label lookup
+        pass
     return {"data_origin": config.AMBIENT_ORIGIN, "evidence_label": config.AMBIENT_LABEL}
 
 

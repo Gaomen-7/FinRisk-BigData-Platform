@@ -143,20 +143,20 @@ def publish_from_spec(spec_path: Path, out_path: Path) -> int:
         fanout_guard = spec["fanout_guard"]
         fanout_guard["preagg_rows_total"] = sum(
             outputs[t]["rows"] for t in ("dwd_preagg_bureau", "dwd_preagg_previous_application",
-                                         "dwd_preagg_installments_payments", "dwd_preagg_channel_events"))
-        rows_written_dwd = sum(outputs[t]["rows"] for t in
-                               ("dwd_application", "dwd_bureau", "dwd_previous_application",
-                                "dwd_installments_payments", "dwd_channel_events"))
+                                         "dwd_preagg_installments_payments", "dwd_preagg_channel_events")
+            if t in outputs)
+        dwd_names = [t for t in ("dwd_application", "dwd_bureau", "dwd_previous_application",
+                                 "dwd_installments_payments", "dwd_channel_events") if t in outputs]
+        rows_written_dwd = sum(outputs[t]["rows"] for t in dwd_names)
         rows_read = spec["rows_read_ods"]
         result = {
             "job": "spark_dwd", "status": "SUCCEEDED" if not errors else "FAILED",
             "batch_id": batch_id, "run_tag": run_tag, "data_origin": sc.ORIGIN, "evidence_label": sc.LABEL,
+            "core_only": sc.CORE_ONLY,
             "spark_application_id": spec["app_id"], "spark_ui_url": spec.get("ui_url"),
             "rows_read_ods": rows_read, "rows_read_ods_total": sum(rows_read.values()),
             "rows_written_dwd_total": rows_written_dwd,
-            "dwd_rows": {t: outputs[t]["rows"] for t in ("dwd_application", "dwd_bureau",
-                                                          "dwd_previous_application",
-                                                          "dwd_installments_payments", "dwd_channel_events")},
+            "dwd_rows": {t: outputs[t]["rows"] for t in dwd_names},
             "audits": spec["audits"], "fanout_guard": fanout_guard, "outputs": outputs,
             "ods_manifest_rows": spec["ods_manifest_rows"], "errors": errors,
             "duration_sec": round(time.time() - t0, 2),
@@ -185,6 +185,7 @@ def main() -> int:
     if args.phase == "publish":
         return publish_from_spec(Path(args.stage_spec), Path(args.out))
     batch_id, run_tag = args.batch_id, args.run_tag
+    core_only = sc.CORE_ONLY
     t0 = time.time()
     spark = sc.build_spark(f"finrisk-t4-dwd-{run_tag}")
     app_id = spark.sparkContext.applicationId
@@ -209,7 +210,10 @@ def main() -> int:
         # ---------- ODS inputs (read-only) ----------
         ods_paths = {}
         ods_manifests = {}
-        for t in ("application", "bureau", "previous_application", "installments_payments", "channel_events"):
+        ods_tables = ["application", "bureau", "previous_application", "installments_payments"]
+        if not core_only:
+            ods_tables.append("channel_events")
+        for t in ods_tables:
             p = sc.ODS_ROOT / t / f"batch_id={batch_id}"
             if not (p / "_SUCCESS").is_file() or not (p / "manifest.json").is_file():
                 raise RuntimeError(f"ODS partition incomplete: {p}")
@@ -221,11 +225,11 @@ def main() -> int:
         df_bur_raw = sc.read_parquet_dir(spark, ods_paths["bureau"])
         df_prev_raw = sc.read_parquet_dir(spark, ods_paths["previous_application"])
         df_inst_raw = sc.read_parquet_dir(spark, ods_paths["installments_payments"])
-        df_chan_raw = sc.read_parquet_dir(spark, ods_paths["channel_events"])
+        df_chan_raw = None if core_only else sc.read_parquet_dir(spark, ods_paths["channel_events"])
         rows_read_ods = {"application": df_app_raw.count(), "bureau": df_bur_raw.count(),
                          "previous_application": df_prev_raw.count(),
                          "installments_payments": df_inst_raw.count(),
-                         "channel_events": df_chan_raw.count()}
+                         "channel_events": 0 if core_only else df_chan_raw.count()}
 
         # ---------- DWD application ----------
         app_dedup, a_audit = dedupe_deterministic(df_app_raw, ["sk_id_curr"])
@@ -385,12 +389,16 @@ def main() -> int:
         }
         inst_target = emit("dwd_installments_payments", inst_dwd, "DWD", INST_SUM_COLS)
 
-        # ---------- DWD channel_events ----------
-        chan_dedup, c_audit = dedupe_deterministic(df_chan_raw, ["event_id"])
-        chan_dwd = trim_cols(chan_dedup, CHANNEL_TRIM_COLS)
-        audits["channel_events"] = {"od_rows": rows_read_ods["channel_events"], **c_audit,
-                                    "rows_out": int(c_audit["rows_kept"])}
-        chan_target = emit("dwd_channel_events", chan_dwd, "DWD", ())
+        # ---------- DWD channel_events (real core-only batches have no channel source) ----------
+        chan_target = None
+        if core_only:
+            audits["channel_events"] = {"mode": "NOT_APPLICABLE_CORE_ONLY", "rows_out": 0}
+        else:
+            chan_dedup, c_audit = dedupe_deterministic(df_chan_raw, ["event_id"])
+            chan_dwd = trim_cols(chan_dedup, CHANNEL_TRIM_COLS)
+            audits["channel_events"] = {"od_rows": rows_read_ods["channel_events"], **c_audit,
+                                        "rows_out": int(c_audit["rows_kept"])}
+            chan_target = emit("dwd_channel_events", chan_dwd, "DWD", ())
 
         # ---------- read back staged DWD (keeps lineage short, memory low) ----------
         a_keys = sc.read_parquet_dir(spark, app_target).select("sk_id_curr").cache()
@@ -406,20 +414,20 @@ def main() -> int:
         bur_dwd = sc.read_parquet_dir(spark, bur_target)
         prev_dwd = sc.read_parquet_dir(spark, prev_target)
         inst_dwd = sc.read_parquet_dir(spark, inst_target)
-        chan_dwd = sc.read_parquet_dir(spark, chan_target)
+        chan_dwd = None if core_only else sc.read_parquet_dir(spark, chan_target)
 
         orphans = {
             "bureau": bur_dwd.join(a_keys, "sk_id_curr", "left_anti").count(),
             "previous_application": prev_dwd.join(a_keys, "sk_id_curr", "left_anti").count(),
             "installments_payments": inst_dwd.join(a_keys, "sk_id_curr", "left_anti").count(),
-            "channel_events": chan_dwd.join(a_keys, "sk_id_curr", "left_anti").count(),
+            "channel_events": 0 if core_only else chan_dwd.join(a_keys, "sk_id_curr", "left_anti").count(),
         }
         audits["orphans_vs_application_scope_A"] = orphans
         audits["distinct_customers"] = {
             "bureau": bur_dwd.join(a_keys, "sk_id_curr", "left_semi").select("sk_id_curr").distinct().count(),
             "previous_application": prev_dwd.join(a_keys, "sk_id_curr", "left_semi").select("sk_id_curr").distinct().count(),
             "installments_payments": inst_dwd.join(a_keys, "sk_id_curr", "left_semi").select("sk_id_curr").distinct().count(),
-            "channel_events": chan_dwd.join(a_keys, "sk_id_curr", "left_semi").select("sk_id_curr").distinct().count(),
+            "channel_events": 0 if core_only else chan_dwd.join(a_keys, "sk_id_curr", "left_semi").select("sk_id_curr").distinct().count(),
         }
 
         # ---------- 1:N -> 1:1 pre-aggregations per SK_ID_CURR (anti fan-out core) ----------
@@ -451,17 +459,29 @@ def main() -> int:
             F.sum("dpd30_flag").cast("bigint").alias("due_dpd30_cnt"),
             F.max(F.when(F.col("is_due") == 1, F.col("dpd_days"))).alias("max_due_dpd_days"),
         )
-        chan_scope = chan_dwd.join(a_keys, "sk_id_curr", "left_semi")
-        agg_chan = chan_scope.groupBy("sk_id_curr").agg(
-            F.count(F.lit(1)).cast("bigint").alias("channel_event_cnt"),
-            F.countDistinct("channel").cast("int").alias("distinct_channel_cnt"),
-            F.round(F.avg("prelim_score"), 6).alias("avg_prelim_score"),
-            F.max("event_day_offset").cast("int").alias("max_event_day_offset"),
-        )
+        if core_only:
+            agg_chan = a_keys.select("sk_id_curr").withColumn(
+                "channel_event_cnt", F.lit(0).cast("bigint")
+            ).withColumn(
+                "distinct_channel_cnt", F.lit(0).cast("int")
+            ).withColumn(
+                "avg_prelim_score", F.lit(None).cast("double")
+            ).withColumn(
+                "max_event_day_offset", F.lit(0).cast("int")
+            )
+        else:
+            chan_scope = chan_dwd.join(a_keys, "sk_id_curr", "left_semi")
+            agg_chan = chan_scope.groupBy("sk_id_curr").agg(
+                F.count(F.lit(1)).cast("bigint").alias("channel_event_cnt"),
+                F.countDistinct("channel").cast("int").alias("distinct_channel_cnt"),
+                F.round(F.avg("prelim_score"), 6).alias("avg_prelim_score"),
+                F.max("event_day_offset").cast("int").alias("max_event_day_offset"),
+            )
         emit("dwd_preagg_bureau", agg_bureau, "DWD_PREAGG")
         emit("dwd_preagg_previous_application", agg_prev, "DWD_PREAGG")
         emit("dwd_preagg_installments_payments", agg_inst, "DWD_PREAGG")
-        emit("dwd_preagg_channel_events", agg_chan, "DWD_PREAGG")
+        if not core_only:
+            emit("dwd_preagg_channel_events", agg_chan, "DWD_PREAGG")
 
         # ---------- dwd_client_wide: exactly 1 row per A customer ----------
         app_core = set_a
@@ -474,7 +494,7 @@ def main() -> int:
             .withColumn("bureau_covered_flag", F.when(F.col("bureau_record_cnt").isNotNull(), 1).otherwise(0))
             .withColumn("prev_covered_flag", F.when(F.col("prev_app_cnt").isNotNull(), 1).otherwise(0))
             .withColumn("instalment_covered_flag", F.when(F.col("total_instalment_cnt").isNotNull(), 1).otherwise(0))
-            .withColumn("channel_covered_flag", F.when(F.col("channel_event_cnt").isNotNull(), 1).otherwise(0))
+            .withColumn("channel_covered_flag", F.lit(0) if core_only else F.when(F.col("channel_event_cnt").isNotNull(), 1).otherwise(0))
         )
         for c in ("bureau_record_cnt", "active_account_cnt", "bureau_has_overdue", "prev_app_cnt",
                   "prev_refused_cnt", "prev_approved_cnt", "prev_canceled_cnt", "prev_unused_cnt",
@@ -596,20 +616,20 @@ def main() -> int:
 
         fanout_guard["preagg_rows_total"] = sum(
             outputs[t]["rows"] for t in ("dwd_preagg_bureau", "dwd_preagg_previous_application",
-                                         "dwd_preagg_installments_payments", "dwd_preagg_channel_events"))
-        rows_written_dwd = sum(outputs[t]["rows"] for t in
-                               ("dwd_application", "dwd_bureau", "dwd_previous_application",
-                                "dwd_installments_payments", "dwd_channel_events"))
+                                         "dwd_preagg_installments_payments", "dwd_preagg_channel_events")
+            if t in outputs)
+        dwd_names = [t for t in ("dwd_application", "dwd_bureau", "dwd_previous_application",
+                                 "dwd_installments_payments", "dwd_channel_events") if t in outputs]
+        rows_written_dwd = sum(outputs[t]["rows"] for t in dwd_names)
         result = {
             "job": "spark_dwd", "status": "SUCCEEDED" if not errors else "FAILED",
             "batch_id": batch_id, "run_tag": run_tag, "data_origin": sc.ORIGIN, "evidence_label": sc.LABEL,
+            "core_only": core_only,
             "spark_application_id": app_id,
             "spark_ui_url": ui_url,
             "rows_read_ods": rows_read_ods, "rows_read_ods_total": sum(rows_read_ods.values()),
             "rows_written_dwd_total": rows_written_dwd,
-            "dwd_rows": {t: outputs[t]["rows"] for t in ("dwd_application", "dwd_bureau",
-                                                          "dwd_previous_application",
-                                                          "dwd_installments_payments", "dwd_channel_events")},
+            "dwd_rows": {t: outputs[t]["rows"] for t in dwd_names},
             "audits": audits, "fanout_guard": fanout_guard, "outputs": outputs,
             "ods_manifest_rows": {k: v.get("rows") for k, v in ods_manifests.items()},
             "errors": errors,
