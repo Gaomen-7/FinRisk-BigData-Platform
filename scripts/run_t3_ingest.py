@@ -499,12 +499,13 @@ def pg_finish(pg_cfg: dict, run_id: str, status: str, exit_code: int,
 
     with psycopg.connect(**pg_cfg) as conn:
         with conn.cursor() as cur:
-            if status == "SUCCEEDED":
+            if status in ("SUCCEEDED", "DEGRADED"):
+                qstatus = "PASS" if status == "SUCCEEDED" else "WARN"
                 cur.execute(
                     "UPDATE public.gov_etl_runs SET status=%s, exit_code=%s, rows_written=%s, "
-                    "quality_status='PASS', finished_at=now(), last_heartbeat_at=now(), "
-                    "target_watermark=now(), error_summary=NULL WHERE run_id=%s",
-                    (status, exit_code, rows_written, run_id),
+                    "quality_status=%s, finished_at=now(), last_heartbeat_at=now(), "
+                    "target_watermark=now(), error_summary=%s WHERE run_id=%s",
+                    (status, exit_code, rows_written, qstatus, error_summary, run_id),
                 )
             else:
                 cur.execute(
@@ -540,7 +541,8 @@ def pg_fetch_row(pg_cfg: dict, run_id: str) -> dict:
     return out
 
 
-def source_facts(env: dict, schema: dict, batch_id: str, origin: str, label: str) -> dict:
+def source_facts(env: dict, schema: dict, batch_id: str, origin: str, label: str,
+                 core_only: bool = False) -> dict:
     """Direct source DB facts: row counts, exact Decimal sums, distinct masked keys, sample IDs."""
     import pymssql
     from pymongo import MongoClient
@@ -592,6 +594,9 @@ def source_facts(env: dict, schema: dict, batch_id: str, origin: str, label: str
     finally:
         conn.close()
 
+    if core_only:
+        return out
+
     mongo_cfg = parse_mongo(env)
     client = MongoClient(mongo_cfg["host"], mongo_cfg["port"], username=mongo_cfg["username"],
                          password=mongo_cfg["password"], authSource="admin",
@@ -641,15 +646,17 @@ def expected_hash_for_key(table: str, key: str, value: Any) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-def verify_ods_keys_and_masks(target_root: Path, schema: dict, batch_id: str, source: dict) -> dict:
+def verify_ods_keys_and_masks(target_root: Path, schema: dict, batch_id: str, source: dict,
+                              tables: list[str] | None = None) -> dict:
     """Stream ODS masked key columns: distinct counts, join orphan checks, sample masking proof."""
     import pyarrow.parquet as pq
 
     app_curr_set: set[str] = set()
     prev_prev_set: set[str] = set()
     result: dict[str, Any] = {"join_orphans": {}, "distinct_counts": {}, "masking": {}}
-    # load in dependency order
-    order = ["application", "bureau", "previous_application", "installments_payments", "channel_events"]
+    # load in dependency order (core-only mode omits channel_events)
+    order = tables if tables is not None else ["application", "bureau", "previous_application",
+                                               "installments_payments", "channel_events"]
     for table in order:
         target = target_root / table / f"batch_id={batch_id}"
         files = sorted(p for p in target.rglob("*.parquet") if p.is_file())
@@ -747,6 +754,9 @@ def main() -> int:
     ap.add_argument("--baseline", default=None,
                     help="T2 load result JSON baseline (default: /logs/t2_load_result_RUN1.json)")
     ap.add_argument("--schema", default=None)
+    ap.add_argument("--core-only", action="store_true",
+                    help="Mongo channel_events unavailable: skip Mongo enrich, ingest core 4 tables only, "
+                         "mark ledger DEGRADED exit 0; last-good channel_events partition is untouched")
     args = ap.parse_args()
 
     env = dict(os.environ)
@@ -764,6 +774,7 @@ def main() -> int:
         "result_version": "t3_ingest_result.v1",
         "run_tag": args.run_tag,
         "batch_id": args.batch_id,
+        "core_only": bool(args.core_only),
         "started_at": started_at,
         "ods_root": str(ods_root),
         "jobs_dir": str(jobs_dir),
@@ -812,8 +823,12 @@ def main() -> int:
             "amount_sums": {},
         }
         result["t2_expected"] = expected
-        expected_total = sum(v["rows"] for v in expected.values())
+        active_tables = [t for t in JOB_ORDER if not (args.core_only and t == "channel_events")]
+        result["active_tables"] = active_tables
+        expected_total_all = sum(v["rows"] for v in expected.values())
+        expected_total = sum(expected[t]["rows"] for t in active_tables)
         result["expected_total_rows"] = expected_total
+        result["expected_total_rows_all_five"] = expected_total_all
         if expected_total <= 0:
             raise RuntimeError("T2 baseline expected rows invalid")
 
@@ -842,7 +857,7 @@ def main() -> int:
         staged: dict[str, dict] = {}
 
         # ---- Phase 1: run SeaTunnel Zeta jobs sequentially into per-run staging ----
-        for table in JOB_ORDER:
+        for table in active_tables:
             staging_table = staging_root / table
             tmp_path = staging_root / "_seatunnel_tmp"
             if table != "channel_events":
@@ -952,9 +967,9 @@ def main() -> int:
                 "amount_sums": st["amount_sums"],
             }
 
-        # ---- Phase 2: atomically replace all 5 target partitions ----
+        # ---- Phase 2: atomically replace all target partitions (4 core in --core-only mode) ----
         publish: dict[str, dict] = {}
-        for table in JOB_ORDER:
+        for table in active_tables:
             target = ods_root / table / f"batch_id={args.batch_id}"
             pub = atomic_publish(staging_root / table, target, ods_root / "_trash", args.run_tag)
             publish[table] = pub
@@ -965,13 +980,13 @@ def main() -> int:
         result["publish"] = publish
 
         # ---- Phase 3: verify published ODS vs source DB vs T2 baseline ----
-        source = source_facts(env, schema, args.batch_id, origin, label)
+        source = source_facts(env, schema, args.batch_id, origin, label, core_only=bool(args.core_only))
         result["source_facts"] = source
         ods_target: dict[str, dict] = {}
         reconciliation: dict[str, Any] = {"tables": {}, "amounts": [], "all_row_diff_zero": True,
                                           "all_amount_diff_zero": True}
         total_rows = 0
-        for table in JOB_ORDER:
+        for table in active_tables:
             target = ods_root / table / f"batch_id={args.batch_id}"
             man = staged[table]
             # verify published files match staged manifest (SHA-256 + _SUCCESS + manifest present)
@@ -1034,7 +1049,8 @@ def main() -> int:
                 if not match:
                     reconciliation["all_amount_diff_zero"] = False
         reconciliation["total_rows"] = total_rows
-        reconciliation["expected_total_rows"] = expected_total
+        reconciliation["expected_total_rows"] = expected_total_all
+        reconciliation["expected_total_rows_active"] = expected_total
         reconciliation["total_diff_ods_minus_t2"] = total_rows - expected_total
         result["ods_target"] = ods_target
         result["reconciliation"] = reconciliation
@@ -1044,7 +1060,8 @@ def main() -> int:
             raise RuntimeError("ODS fixed-point amount reconciliation failed")
 
         # ---- Phase 4: masking & join-key consistency on published ODS ----
-        key_verify = verify_ods_keys_and_masks(ods_root, schema, args.batch_id, source)
+        key_verify = verify_ods_keys_and_masks(ods_root, schema, args.batch_id, source,
+                                               tables=active_tables)
         result["masking_verification"] = key_verify
         # audit assertions
         for table, v in key_verify["masking"].items():
@@ -1061,11 +1078,19 @@ def main() -> int:
         result["join_consistency_zero_orphans"] = True
 
         # ---- Phase 5: finish ledger ----
-        pg_finish(pg_cfg, run_id, "SUCCEEDED", 0, rows_written=total_rows)
+        if args.core_only:
+            pg_finish(pg_cfg, run_id, "DEGRADED", 0, rows_written=total_rows,
+                      error_summary="MONGO_UNAVAILABLE_CORE_ONLY: channel_events enrich skipped; last-good partition preserved")
+            result["degraded"] = True
+            result["degraded_reason"] = "MONGO_UNAVAILABLE_CORE_ONLY"
+            result["degraded_label"] = "渠道事件未采集（降级）；核心四表照常校验"
+            result["channel_events_partition_untouched"] = True
+        else:
+            pg_finish(pg_cfg, run_id, "SUCCEEDED", 0, rows_written=total_rows)
         result["pg"] = {
             "run_id": run_id,
             "job_name": "seatunnel_ingest",
-            "status": "SUCCEEDED",
+            "status": "DEGRADED" if args.core_only else "SUCCEEDED",
             "exit_code": 0,
             "rows_read": expected_total,
             "rows_written": total_rows,
@@ -1079,8 +1104,9 @@ def main() -> int:
             "same_batch_partition_replaced": all(p["replaced_existing_partition"] for p in publish.values()),
             "staging_dirs_visible_in_ods_root": False,
         }
-        log("t3_ingest_done", "T3 SeaTunnel Zeta ODS ingest succeeded", run_tag=args.run_tag,
+        log("t3_ingest_done", "T3 SeaTunnel Zeta ODS ingest finished", run_tag=args.run_tag,
             batch_id=args.batch_id, total_rows=total_rows, run_id=run_id,
+            status=result["pg"]["status"], degraded=bool(args.core_only),
             data_origin=origin, evidence_label=label,
             elapsed_sec=round(time.time() - t_all, 2))
     except Exception as exc:  # noqa: BLE001

@@ -1,0 +1,274 @@
+{
+  "evidence_version": "t8-soak-v1",
+  "generated_at": "2026-12-29T05:47:15.968370+00:00",
+  "started_at_utc": "2026-12-29T05:17:15.968376+00:00",
+  "duration_requested_sec": 1800.0,
+  "duration_actual_sec": 1800.0,
+  "duration_ge_1800": true,
+  "containers": [
+    "fin-pg",
+    "fin-mssql",
+    "fin-mongo",
+    "fin-hbase",
+    "fin-etl",
+    "fin-api",
+    "fin-web"
+  ],
+  "limits_bytes": {
+    "fin-pg": 751619276,
+    "fin-mssql": 2147483648,
+    "fin-mongo": 858993459,
+    "fin-hbase": 1610612736,
+    "fin-etl": 3758096384,
+    "fin-api": 1073741824,
+    "fin-web": 536870912
+  },
+  "limits_sum_bytes": 10737418239,
+  "limits_sum_gib": 10.0,
+  "memory_sampling": {
+    "method": "cgroup v2 memory.current - inactive_file (effective working set)",
+    "samples_rounds": 645,
+    "sample_errors_count": 0,
+    "sample_errors": [],
+    "per_container": {
+      "fin-pg": {
+        "memory_limit_bytes": 751619276,
+        "memory_limit_gib": 0.7,
+        "peak_current_bytes": 134754304,
+        "peak_working_set_bytes": 89763840,
+        "peak_anon_bytes": 33480704,
+        "peak_percent_of_limit": 11.94,
+        "peak_below_85pct": true
+      },
+      "fin-mssql": {
+        "memory_limit_bytes": 2147483648,
+        "memory_limit_gib": 2.0,
+        "peak_current_bytes": 1768452096,
+        "peak_working_set_bytes": 927662080,
+        "peak_anon_bytes": 912171008,
+        "peak_percent_of_limit": 43.2,
+        "peak_below_85pct": true
+      },
+      "fin-mongo": {
+        "memory_limit_bytes": 858993459,
+        "memory_limit_gib": 0.8,
+        "peak_current_bytes": 369156096,
+        "peak_working_set_bytes": 367837184,
+        "peak_anon_bytes": 254705664,
+        "peak_percent_of_limit": 42.82,
+        "peak_below_85pct": true
+      },
+      "fin-hbase": {
+        "memory_limit_bytes": 1610612736,
+        "memory_limit_gib": 1.5,
+        "peak_current_bytes": 997990400,
+        "peak_working_set_bytes": 872017920,
+        "peak_anon_bytes": 765546496,
+        "peak_percent_of_limit": 54.14,
+        "peak_below_85pct": true
+      },
+      "fin-etl": {
+        "memory_limit_bytes": 3758096384,
+        "memory_limit_gib": 3.5,
+        "peak_current_bytes": 542879744,
+        "peak_working_set_bytes": 249208832,
+        "peak_anon_bytes": 38219776,
+        "peak_percent_of_limit": 6.63,
+        "peak_below_85pct": true
+      },
+      "fin-api": {
+        "memory_limit_bytes": 1073741824,
+        "memory_limit_gib": 1.0,
+        "peak_current_bytes": 174137344,
+        "peak_working_set_bytes": 173965312,
+        "peak_anon_bytes": 167800832,
+        "peak_percent_of_limit": 16.2,
+        "peak_below_85pct": true
+      },
+      "fin-web": {
+        "memory_limit_bytes": 536870912,
+        "memory_limit_gib": 0.5,
+        "peak_current_bytes": 25124864,
+        "peak_working_set_bytes": 24989696,
+        "peak_anon_bytes": 19099648,
+        "peak_percent_of_limit": 4.65,
+        "peak_below_85pct": true
+      }
+    },
+    "total_peak_bytes": 2705444864,
+    "total_peak_gib": 2.5196,
+    "total_peak_percent_of_limit": 25.2,
+    "all_containers_peak_below_85pct": true
+  },
+  "requests": {
+    "total": 3720,
+    "ok_expected_200": 3720,
+    "success_rate": 100.0,
+    "unexpected_count": 0,
+    "unexpected_sample": [],
+    "max_latency_ms": 86.45,
+    "endpoints": [
+      "GET /api/health",
+      "GET /api/v1/overview",
+      "GET /api/v1/segments",
+      "GET /api/v1/reconciliation",
+      "GET /api/v1/governance/status",
+      "GET /api/v1/governance/quality?limit=100",
+      "GET /api/v1/lineage?limit=200",
+      "GET /api/v1/customers/137c4036dbc39202184776d7bc409f65447438d0c7f593ffc9f1e4a94a99baa4/profile",
+      "POST /api/v1/text2sql"
+    ],
+    "workers": 1,
+    "pacing_sleep_sec": 0.45
+  },
+  "health": {
+    "checks_total": 60,
+    "final": {
+      "fin-pg": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0,
+        "memory_limit_bytes": 751619276
+      },
+      "fin-mssql": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0,
+        "memory_limit_bytes": 2147483648
+      },
+      "fin-mongo": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0,
+        "memory_limit_bytes": 858993459
+      },
+      "fin-hbase": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0,
+        "memory_limit_bytes": 1610612736
+      },
+      "fin-etl": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0,
+        "memory_limit_bytes": 3758096384
+      },
+      "fin-api": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0,
+        "memory_limit_bytes": 1073741824
+      },
+      "fin-web": {
+        "status": "running",
+        "health": "healthy",
+        "oom_killed": false,
+        "restart_count": 0,
+        "memory_limit_bytes": 536870912
+      }
+    },
+    "all_running_healthy_at_end": true,
+    "oom_killed_at_any_check": false,
+    "restart_observed_any_check": false,
+    "oom_killed_final_false": true,
+    "restart_count_final_zero": true,
+    "health_timeline": [
+      {
+        "fin-pg": {
+          "status": "running",
+          "health": "healthy",
+          "oom_killed": false,
+          "restart_count": 0
+        },
+        "fin-mssql": {
+          "status": "running",
+          "health": "healthy",
+          "oom_killed": false,
+          "restart_count": 0
+        },
+        "fin-mongo": {
+          "status": "running",
+          "health": "healthy",
+          "oom_killed": false,
+          "restart_count": 0
+        },
+        "fin-hbase": {
+          "status": "running",
+          "health": "healthy",
+          "oom_killed": false,
+          "restart_count": 0
+        },
+        "fin-etl": {
+          "status": "running",
+          "health": "healthy",
+          "oom_killed": false,
+          "restart_count": 0
+        },
+        "fin-api": {
+          "status": "running",
+          "health": "healthy",
+          "oom_killed": false,
+          "restart_count": 0
+        },
+        "fin-web": {
+          "status": "running",
+          "health": "healthy",
+          "oom_killed": false,
+          "restart_count": 0
+        }
+      },
+      {
+        "fin-pg": {
+          "status": "running",
+          "health": "healthy",
+          "oom_killed": false,
+          "restart_count": 0
+        },
+        "fin-mssql": {
+          "status": "running",
+          "health": "healthy",
+          "oom_killed": false,
+          "restart_count": 0
+        },
+        "fin-mongo": {
+          "status": "running",
+          "health": "healthy",
+          "oom_killed": false,
+          "restart_count": 0
+        },
+        "fin-hbase": {
+          "status": "running",
+          "health": "healthy",
+          "oom_killed": false,
+          "restart_count": 0
+        },
+        "fin-etl": {
+          "status": "running",
+          "health": "healthy",
+          "oom_killed": false,
+          "restart_count": 0
+        },
+        "fin-api": {
+          "status": "running",
+          "health": "healthy",
+          "oom_killed": false,
+          "restart_count": 0
+        },
+        "fin-web": {
+          "status": "running",
+          "health": "healthy",
+          "oom_killed": false,
+          "restart_count": 0
+        }
+      }
+    ]
+  },
+  "passed": true
+}
