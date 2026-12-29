@@ -1,0 +1,1 @@
+"""FinRisk FastAPI service package (T6)."""
